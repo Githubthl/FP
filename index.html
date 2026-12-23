@@ -935,14 +935,14 @@ function save(){try{renderGuide();inBadge()}catch(e){}
 }
 /* Fanen appen åpner på: eget valg i Innstillinger, ellers Treningsplan når brukeren har lagt inn noe om seg selv, og Individ for helt nye */
 function startTab(){return st.start||((st.prof||{}).niva||st.inj.length||st.goals.length||st.plans.length?'plan':'skader')}
-function ready(){booting=false;dbDone=true;document.body.classList.remove('boot');if(!hd?.ui)setTab(startTab());renderAll();renderBar()}
+function ready(){booting=false;dbDone=true;document.body.classList.remove('boot');if(!hd?.ui){ui.pmode=defMode();setTab(startTab())}renderAll();renderBar()}
 /* Alle data ligger privat per person i data/users/<id>/state. Eierens eldre data i app/state kopieres hit én gang. */
 const NOACC='Fikk ikke kontakt med kontoen din, så dataene dine kan ikke vises akkurat nå. De er ikke slettet. Sjekk at du er logget inn i Claude, og prøv igjen.';
 async function boot(){
   await null;
   if(LOCAL){dbDone=true;let ok=true;try{localStorage.setItem(LOCK+'-t','1');ok=localStorage.getItem(LOCK+'-t')==='1'}catch(e){ok=false}
     status(ok?'Alt er lagret i denne nettleseren.':'Nettleseren tillater ikke lagring. Slå av privat modus, eller bruk en annen nettleser.',ok?'ok':'no');navigator.storage?.persist?.().catch(()=>{});
-    if(!hd?.ui)setTab(startTab());renderAll();renderBar();
+    if(!hd?.ui){ui.pmode=defMode();setTab(startTab())}renderAll();renderBar();
     const last=st.bk?pd(st.bk):null;if((st.plans.length||st.goals.length||st.inj.length)&&(!last||new Date()-last>14*864e5)){toastMsg={h:'<b>Ta en sikkerhetskopi.</b> Dataene dine finnes bare i denne nettleseren.',bk:true};renderToast()}return}
   /* Åpnet som egen fil: lagres i nettleseren. På nett ligger dataene på kontoen, og da vises aldri en tom app når kontoen ikke svarer. */
   if(!window.claude?.use&&location.protocol==='file:'){dbDone=true;status('Lagres bare i denne nettleseren.');renderAll();return}
@@ -1295,7 +1295,7 @@ function selDel(){const ids=[...(ui.sel||[])].filter(id=>{const s=getS(id);retur
   st.saved=st.saved.filter(x=>!own.has(x.id));if(fx.length){st.hid=[...new Set([...(st.hid||[]),...fx])];fx.forEach(swapDisliked)}
   ui.sel=null;save();renderSessions();renderBar();toastMsg={h:`<b>${ids.length===1?'Én økt':ids.length+' økter'} er slettet.</b>${fx.length?' Faste økter kan også hentes tilbake nederst i lista.':''}`,sun:true};renderToast()}
 function selClick(t){let b;
-  if(t.closest('[data-mkown]')){ui.edit=null;ui.pmode='okt';setTab('plan');setPSub('lag');renderPlanner();$('mb').scrollIntoView({block:'start'});$('mb').querySelector('button')?.focus({preventScroll:true});return true}
+  if(t.closest('[data-mkown]')){ui.edit=null;ui.pmode='okt';ui.pmU=true;setTab('plan');setPSub('lag');renderPlanner();$('mb').scrollIntoView({block:'start'});$('mb').querySelector('button')?.focus({preventScroll:true});return true}
   if(t.closest('[data-lselon]')){ui.sel=new Set();ui.le=null;ui.fopen=null;renderSessions();renderBar();return true}
   if(t.closest('[data-lselx]')){ui.sel=null;renderSessions();renderBar();return true}
   if(t.closest('[data-lall]')){const A=[...document.querySelectorAll('#s-list [data-lsel]')].map(x=>x.dataset.lsel),all=A.every(i=>ui.sel.has(i));A.forEach(i=>all?ui.sel.delete(i):ui.sel.add(i));renderSessions();return true}
@@ -2160,7 +2160,7 @@ function renderForm(){
 }
 function renderPlanner(){
   setTimeout(tlxFix);autoRevise();renderWeek();
-  $('p-mode').innerHTML=[['mal','Plan fra målene'],['okt','Én økt'],['kort','Korttidsplan'],['lang','Langtidsplan']].map(([k,t])=>`<button data-pmode="${k}" aria-pressed="${ui.pmode===k}">${t}</button>`).join('');
+  $('p-mode').innerHTML=[['mal','Plan fra målene'],['lang','Langtidsplan'],['kort','Korttidsplan'],['okt','Én økt']].map(([k,t])=>`<button data-pmode="${k}" aria-pressed="${ui.pmode===k}">${t}</button>`).join('');
   for(const k of ['okt','kort'])if(ui.pf.link[k]&&!st.plans.some(p=>p.id===ui.pf.link[k]))ui.pf.link[k]='';
   renderForm();renderGen();renderMB();renderPlans();
 }
@@ -2185,7 +2185,7 @@ function submitForm(){
     const base={mode:f.mode||'dyn',start:g.s,loc:f.locs[0],locs:[...f.locs],...WO,fs:[],ind:true,gm:1};
     if(kd==='kort'){const X=gpAreas(g),lo={...base,days:n,link:X.L?X.L.id:null,ar:X.ar,all:!X.own};if(!doEdit(o=>makeShort(o),lo))makeShort(lo)}
     else{const lo={...base,weeks:Math.ceil(n/7),ar:[],all:true,...(kd==='auto'?{auto:true}:{end:g.e})};if(!doEdit(o=>makeLong(o),lo))makeLong(lo)}
-    f.g=null;f.wkE=false;msg('');renderPlanner();showPlan(edId||st.plans[0]?.id);return}
+    f.g=null;f.wkE=false;ui.pmU=false;msg('');renderPlanner();showPlan(edId||st.plans[0]?.id);return}
   const ind=focTab(m)==='ind',is=ind?indSel(m):[],lk=m!=='lang'&&f.link[m];
   if(ind&&!is.length&&!lk)return msg(goalAreas().length?'Velg minst ett fokusområde.':'Legg inn et mål først, eller velg «Generelt fokus».');
   if(m==='lang'&&!ind&&!f.fs.lang.length)return msg('Velg minst ett fokus.');
@@ -2208,7 +2208,7 @@ function submitForm(){
     const lo={mode:f.mode||'dyn',start,weeks:Math.ceil(days/7),label:f.d.lang==='dato'?'til '+fdl(pd(f.end)):pre[f.d.lang],end:f.d.lang==='dato'?f.end:null,loc:f.locs[0],locs:[...f.locs],...WO,...FO};
     if(!doEdit(o=>makeLong(o),lo))makeLong(lo);
   }
-  f.wkE=false;msg('');renderPlanner();showPlan(edId||st.plans[0]?.id);
+  f.wkE=false;ui.pmU=false;msg('');renderPlanner();showPlan(edId||st.plans[0]?.id);
 }
 
 /* ---------- Øvelsesbibliotek ---------- */
@@ -2687,6 +2687,8 @@ const pin=new ResizeObserver(()=>{hdr.style.top=-(hdr.offsetHeight-nav.offsetHei
 /* Bytte av underfane: innholdet starter øverst, men de festede underfanene blir stående på samme sted */
 function subSwap(fn){const y=scrollY;fn();scrollTo(0,0);const e=document.querySelector('section.on .subtabs');if(e&&y>0)scrollTo(0,Math.min(y,Math.max(0,Math.ceil(e.getBoundingClientRect().top-nav.offsetHeight-6))))}
 /* Underfanene i Treningsplan: Ukeplan, Lag økt/plan og Mine planer. Sist brukte huskes så lenge appen er åpen. */
+/* Lag økt/plan åpner på Korttidsplan når en langtidsplan er i gang eller kommer, ellers på Langtidsplan. Eget valg (ui.pmU) blir stående til en plan er laget. */
+const defMode=()=>st.plans.some(p=>p.type==='lang'&&p.phases.length&&pEnd(p)>=ymd(new Date()))?'kort':'lang';
 function setPSub(k){ui.psub=k;document.querySelectorAll('.subtabs [data-psub]').forEach(b=>b.setAttribute('aria-selected',b.dataset.psub===k));document.querySelectorAll('[data-pp]').forEach(d=>d.hidden=d.dataset.pp!==k);if(k==='mine')tlxFix()}
 /* Etter at en plan er laget eller endret: vis den under Mine planer */
 function showPlan(id){subSwap(()=>setPSub('mine'));ui.ptl=id||null;ptlMark();const e=id&&document.querySelector(`#plan-list [data-key="plan-${CSS.escape(id)}"]`);if(e&&e.getBoundingClientRect().top>innerHeight*.6)e.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
@@ -2819,7 +2821,7 @@ function mbSave(){const m=mbD();if(!mbN(m)){ui.mbM='Legg til minst én øvelse f
   const own={};m.B.forEach(b=>b.it.forEach(x=>{if(EX[x.id].k==='egen')own[x.id]={n:EX[x.id].n,d:EX[x.id].d}}));const mn=mbMin(m),old=m.edit&&st.saved.find(s=>s.id===m.edit);
   const s={id:old?old.id:'mine-'+Date.now(),n:m.n.trim()||(old?old.n:nextName()),t:'Egen økt · '+LN(l),min:mn,kind:l==='basseng'?'basseng':'land',man:1,mine:true,date:new Date().toLocaleDateString('nb-NO'),loc:l,fs:mbFs(m),...(Object.keys(own).length?{own}:{}),b:m.B.filter(b=>b.it.length).map(b=>[b.p==='o'?'Oppvarming':b.p==='a'?'Avslutning':b.r>1?b.r+' runder':'Hoveddel',b.it.map(x=>[x.id,mbDose(x)])]),mbB:JSON.parse(JSON.stringify(m.B.filter(b=>b.it.length)))};
   if(old)st.saved[st.saved.indexOf(old)]=s;else st.saved.push(s);st.mb=mbNew();ui.mbo=s.id;ui.mbp=null;ui.mbM='';ui.open['m-'+s.id]=true;save();renderMB();$('mb').querySelector('.note')?.scrollIntoView({block:'center'})}
-function mbEdit(id){const s=getS(id);if(!s||!s.mbB)return;s.mbB.forEach(b=>b.it.forEach(x=>{if(!EX[x.id]&&s.own&&s.own[x.id])EX[x.id]=ownEx(x.id,s.own[x.id])}));st.mb={n:s.n,edit:id,B:JSON.parse(JSON.stringify(s.mbB))};ui.mbo=null;ui.mbp=null;ui.mbM='';ui.pmode='okt';ui.edit=null;save();setTab('plan');setPSub('lag');renderPlanner();$('mb').scrollIntoView({block:'start'})}
+function mbEdit(id){const s=getS(id);if(!s||!s.mbB)return;s.mbB.forEach(b=>b.it.forEach(x=>{if(!EX[x.id]&&s.own&&s.own[x.id])EX[x.id]=ownEx(x.id,s.own[x.id])}));st.mb={n:s.n,edit:id,B:JSON.parse(JSON.stringify(s.mbB))};ui.mbo=null;ui.mbp=null;ui.mbM='';ui.pmode='okt';ui.pmU=true;ui.edit=null;save();setTab('plan');setPSub('lag');renderPlanner();$('mb').scrollIntoView({block:'start'})}
 function ownSave(at){const n=$('ow-n').value.trim(),d=$('ow-d').value.trim(),o=ui.ow;if(!n){ui.ow={...o,n,d};ui.owM='Skriv et navn.';return false}
   st.own=st.own||[];let id=o.id;if(id){const x=st.own.find(y=>y.id===id);if(x){x.n=n;x.d=d}}else{id='egen-'+Date.now().toString(36);st.own.push({id,n,d})}
   regOwn();st.saved.forEach(s=>{if(s.own&&s.own[id])s.own[id]={n,d}});ui.ow=null;ui.owM='';if(at==='mb'&&ui.mbp&&ui.mbp.at==='sw')swPick(id);else if(at==='mb'&&ui.mbp&&ui.mbp.r!==undefined)mbSwap(id);else if(at==='mb'&&ui.mbp){mbD().B[ui.mbp.b].it.push(mbItem(id));ui.mbp.last=id}save();return true}
@@ -2995,7 +2997,7 @@ function guideClick(t){let b;if(t.closest('[data-gdx]')){st.gd={...(st.gd||{}),x
   if(k==='deg'){setTab('skader');setSub('individ');ui.iz=null;ui.ipe='niva';renderIpe();$('ipe').scrollIntoView({block:'nearest'})}
   else if(k==='mal'){setTab('skader');setSub('mal');if(!st.goals.length)$('goal-add').click()}
   else if(k==='eq')setTab('utstyr');
-  else{ui.edit=null;ui.pmode=gSorted().length?'mal':'okt';setTab('plan');setPSub('lag')}
+  else{ui.edit=null;ui.pmode=gSorted().length?'mal':defMode();ui.pmU=true;setTab('plan');setPSub('lag')}
   return true}
 WIDE.addEventListener('change',()=>{if(dbDone){renderAll();renderBar();renderSet()}});
 function renderAll(){renderGuide();inBadge();applyTheme();renderPhil();migrate();renderSessions();renderPlanner();renderLib();renderInj();renderGoals();renderEq()}
@@ -3059,10 +3061,10 @@ document.addEventListener('click',e=>{
   const ph=t.closest('[data-phil],[data-philreset]');if(ph){const k=ph.dataset.phil;if(k){st.phil={...(st.phil||{})};if(phOn(k))st.phil[k]=false;else delete st.phil[k]}else st.phil={};save();autoRevise();renderPhil();if(k)document.querySelector(`[data-phil="${k}"]`)?.focus({preventScroll:true});return}
   const tl=t.closest('[data-ptl]');if(tl){const id=tl.dataset.ptl,off=ui.ptl===id;ui.ptl=off?null:id;document.querySelectorAll('#plan-list .planc').forEach(c=>{const o=!off&&c.dataset.key==='plan-'+id;c.open=o;ui.open[c.dataset.key]=o});ptlMark();
     if(!off){tlxFix();document.querySelector(`#plan-list [data-key="plan-${CSS.escape(id)}"]`)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}return}
-  const ps=t.closest('[data-psub]');if(ps){subSwap(()=>setPSub(ps.dataset.psub));return}
+  const ps=t.closest('[data-psub]');if(ps){const k=ps.dataset.psub;if(k==='lag'&&!ui.edit&&!ui.pmU&&ui.psub!=='lag'){const m=defMode();if(m!==ui.pmode){ui.pmode=m;renderPlanner()}}subSwap(()=>setPSub(k));return}
   const bs=t.closest('[data-bsub]');if(bs){subSwap(()=>setTab(bs.dataset.bsub));return}
   const gt=t.closest('[data-goto]');if(gt){setTab(gt.dataset.goto);return}
-  const pm=t.closest('[data-pmode]');if(pm){if(ui.edit&&pm.dataset.pmode!==ui.pmode)ui.edit=null;ui.pmode=pm.dataset.pmode;renderPlanner();return}
+  const pm=t.closest('[data-pmode]');if(pm){if(ui.edit&&pm.dataset.pmode!==ui.pmode)ui.edit=null;ui.pmode=pm.dataset.pmode;ui.pmU=true;renderPlanner();return}
   const pht=t.closest('[data-phase]');if(pht){const[id,i]=pht.dataset.phase.split('|');const H=ui.php||(ui.php={}),off=H[id]===+i;if(off)delete H[id];else H[id]=+i;if(id==='ny')renderForm();else renderPlans();tlxFix();document.querySelector(`[data-phase="${CSS.escape(id)}|${i}"]`)?.focus({preventScroll:true});
     if(!off)document.querySelector(`[data-ph="${CSS.escape(id)}|${i}"]`)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'});return}
   const mp=t.closest('[data-mkphase]');if(mp){const[id,i]=mp.dataset.mkphase.split('|');const p=st.plans.find(x=>x.id===id),ph=p.phases[+i];
