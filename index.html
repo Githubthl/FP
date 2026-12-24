@@ -362,7 +362,7 @@ body.hasbar main{padding-bottom:150px}
 <style>
 .subtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;margin:0 0 16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .subtabs{position:sticky;top:calc(var(--nh,46px) + 6px);z-index:15;box-shadow:0 0 0 6px var(--bg)}
-.subtabs[hidden]{display:none}.subtabs.half{grid-template-columns:1fr 1fr}.subtabs.four{grid-template-columns:repeat(4,1fr)}.subtabs.four button{font-size:clamp(11.5px,3.4vw,14px);padding:8px 2px;letter-spacing:.02em}
+.subtabs[hidden]{display:none}.subtabs.half{grid-template-columns:1fr 1fr}.subtabs.four{grid-template-columns:repeat(4,minmax(0,1fr))}.subtabs.four button{font-size:clamp(11.5px,3.4vw,14px);padding:8px 2px;letter-spacing:.02em}
 .subtabs.three button{font-size:clamp(11.5px,3.3vw,14px);padding:8px 2px;letter-spacing:.02em;white-space:nowrap}
 .subtabs.two{grid-template-columns:1fr 1fr auto}.subtabs.two button{font-size:clamp(11.5px,3.4vw,14px);padding:8px clamp(6px,2.4vw,18px);letter-spacing:.02em}
 .ph{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px 16px;margin:0 0 10px}
@@ -506,7 +506,7 @@ button.hdel.hold{background-image:linear-gradient(color-mix(in srgb,var(--bad) 5
 .subtabs button{border:0;border-radius:9px;background:transparent;color:var(--mute);min-height:42px;padding:8px 4px;font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 .subtabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
 .indiv{position:relative;display:grid;gap:6px;padding:10px;margin:0 auto;max-width:720px}
-main:has(section.on[data-sub=individ]){padding-top:10px;padding-bottom:8px}main:has(section.on[data-p=skader]){padding-top:10px}section[data-p=skader] .subtabs{margin-bottom:10px}section[data-p=skader] .subtabs button{min-height:38px;padding-top:4px;padding-bottom:4px}
+main:has(section.on[data-sub=individ]){padding-top:10px;padding-bottom:8px}main:has(section.on:is([data-p=skader],[data-p=utstyr])){padding-top:10px}section:is([data-p=skader],[data-p=utstyr]) .subtabs{margin-bottom:10px}section:is([data-p=skader],[data-p=utstyr]) .subtabs button{min-height:38px;padding-top:4px;padding-bottom:4px}
 /* Figurhøyden følger skjermen, så hele fanen får plass uten rulling */
 .figs{display:flex;justify-content:center;align-items:stretch;gap:2px}
 .figs figure{margin:0;text-align:center;position:relative}.figs svg{display:block;height:clamp(170px,calc(100dvh - 373px),440px);width:auto;max-width:min(38vw,240px);cursor:pointer;-webkit-tap-highlight-color:transparent}.figs .spot:focus-visible{outline:2px solid var(--acc)}
