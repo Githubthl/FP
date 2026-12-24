@@ -313,6 +313,7 @@ section[data-p]{display:none}section[data-p].on{display:block}
 .rj.r{background:var(--rr);color:var(--rt);border-color:transparent;min-height:36px;padding:6px 12px;font-size:15px;margin-left:22px}.rj.r b{font-weight:600}
 .rj.nx{font-size:20px;border-width:2px;border-color:var(--ri)}.rj.r.nx{margin-left:0;font-size:19px;padding:10px 12px}
 .rj>*{position:relative;z-index:1}.rj::before{content:"";position:absolute;inset:0;width:0;background:color-mix(in srgb,var(--acc) 55%,transparent)}.rj.go::before{width:100%;transition:width 3s linear}
+.rj:has(.rcv){cursor:pointer;flex-wrap:wrap}.rcv{flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.6}.rj.xo .rcv{transform:rotate(180deg)}.rxd{flex:1 0 100%;font-size:16px;line-height:1.45;font-weight:400;padding:2px 0 4px}.rxd p{margin:0 0 6px}.rxd .rls{margin:0 0 6px}.rxd .rvl{min-height:44px;justify-items:start}.rj .rxd b{flex:none}
 #run.paus .rj{cursor:pointer;touch-action:pan-y}
 .rdn .rj{color:var(--rm)}
 .rct{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--rl);flex:none}
@@ -4160,7 +4161,7 @@ function ciClick(b){const[a,d,i,op,v,n]=b.dataset.ci.split('|'),run=a==='run',H=
 function runGo(i,ok,over=0){const x=R.st[R.i];if(ok&&!x.prep){R.ok[R.i]=1;setRec(x,R.i)}
   if(ok&&x.am&&i>x.am.z&&R.am<x.am.lim){i=x.am.a;R.amr++}
   i=Math.max(0,i);if(i<=R.i&&!(x.am&&i>=x.am.a))for(const k in R.ok)if(+k>=i)delete R.ok[k];
-  if(i>=R.st.length){runFinish();return}
+  R.xo=null;if(i>=R.st.length){runFinish();return}
   const y=R.st[i];if(!y.am||!x.am||y.am.a!==x.am.a){R.am=0;R.amr=1}
   R.i=i;R.e=over;R.bp=0;R.hf=0;R.msg='';runKeep();runRender();if(R.on)runTell()}
 function runTick(){if(!R)return;const now=Date.now(),d=now-R.last;R.last=now;if(!R.on||R.fin){runPaint();return}
@@ -4179,7 +4180,11 @@ function runPaint(){const q=k=>document.getElementById(k);if(!R||!q('r-clk'))ret
   if(x.am)set('r-am',`Runde ${R.amr} · ${runT1(x.am.lim-R.am)} igjen av ${x.am.lim/60000} min`);
   q('r-pr').style.width=(R.el+L.ms?R.el/(R.el+L.ms)*100:0)+'%'}
 const runAmt=x=>x.rest?(x.v<=120000?Math.round(x.v/1000)+' s':secTxt(x.v)):x.t===1&&!/lengde/.test(x.dose)?x.dose.replace(/^(\d+(?:\s*[–-]\s*\d+)?(?:\s*[×x]\s*\d+)?)/,'$1 rep'):x.dose.replace(/, hvil resten av minuttet/,'');
-const runRow=(x,i,nx)=>`<li class="rj${x.rest?' r':''}${nx?' nx':''}" data-rj="${i}" ${R.on?'':'tabindex="0" role="button" aria-label="'+esc(x.n)+'. Hold inne i 3 sekunder for å starte her"'}>${i<R.i?`<em aria-label="${R.ok[i]?'Gjort':'Hoppet over'}">${R.ok[i]?'✓':'–'}</em>`:nx?'<em style="width:auto;font-size:14px">Neste</em>':''}<b>${esc(x.n)}</b><span>${esc(runAmt(x))}</span></li>`;
+/* Kort trykk på et trinn viser beskrivelsen (R.xo = trinnet som er åpent). Hold inne på pause starter derfra. */
+const runX=x=>!x.rest&&!x.prep&&!!(x.ds||lastHTML(x)),runXH=x=>{const E=EX[x.id];return`<div class="rxd">${x.ds?`<p>${esc(x.ds)}</p>`:''}${lastHTML(x)}${E&&E.k!=='egen'?`<p><a href="${esc(vurl(E))}" target="_blank" rel="noopener" data-r="vid" class="rvl" aria-label="Se video av ${esc(x.n)}">${VID}</a></p>`:''}</div>`};
+function runTog(i){const x=R&&R.st[i];if(!x||!runX(x))return;const o=R.xo;R.xo=o===i?null:i;for(const k of uq([o,i])){const e=k==null?null:$('run').querySelector(`[data-rj="${k}"]`);if(!e)continue;const on=R.xo===k,d=e.querySelector('.rxd');e.classList.toggle('xo',on);e.setAttribute('aria-expanded',on);if(d&&!on)d.remove();if(!d&&on)e.insertAdjacentHTML('beforeend',runXH(R.st[k]))}
+  const e=$('run').querySelector(`[data-rj="${i}"]`),s=$('r-sc');if(R.xo===i&&e&&s){const a=e.getBoundingClientRect(),b=s.getBoundingClientRect();if(a.bottom>b.bottom-68)s.scrollTop+=Math.min(a.bottom-b.bottom+76,a.top-b.top)}}
+const runRow=(x,i,nx)=>`<li class="rj${x.rest?' r':''}${nx?' nx':''}${R.xo===i?' xo':''}" data-rj="${i}" ${R.on&&!runX(x)?'':`tabindex="0" role="button" ${runX(x)?`aria-expanded="${R.xo===i}" `:''}aria-label="${esc(x.n)}, ${esc(runAmt(x))}.${runX(x)?' Trykk for beskrivelse.':''}${R.on?'':' Hold inne i 3 sekunder for å starte her.'}"`}>${i<R.i?`<em aria-label="${R.ok[i]?'Gjort':'Hoppet over'}">${R.ok[i]?'✓':'–'}</em>`:nx?'<em style="width:auto;font-size:14px">Neste</em>':''}<b>${esc(x.n)}</b><span>${esc(runAmt(x))}</span>${runX(x)?'<svg class="rcv" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.500L6 8l3.500-3.500"/></svg>':''}${R.xo===i&&runX(x)?runXH(x):''}</li>`;
 const runHd=x=>x.r?`Runde ${x.r} av ${x.rr}`:x.b.split(/\s*[·(]/)[0];
 function runList(a,z,nx){let h='',p=a>1&&a<=R.st.length?runHd(R.st[a-1])+R.st[a-1].b:'';if(a<=1)p='';for(let i=a;i<z;i++){const x=R.st[i];if(x.prep)continue;const k=runHd(x)+x.b;if(k!==p){h+=`<li class="rhd">${esc(runHd(x))}</li>`;p=k}h+=runRow(x,i,i===nx)}return h}
 function runRender(){const e=runEl();if(!R)return;
@@ -4222,21 +4227,22 @@ function runDone(){runBeep(R.st[R.i+1]&&!R.st[R.i+1].rest?990:560,.3);runGo(R.i+
 function runHold(b){runHEnd();runHB=b;void b.offsetWidth;b.classList.add('go');runHT=setTimeout(()=>{const i=+b.dataset.rj;runHT=null;runHB=null;if(b.dataset.rbin!==undefined){runDrop();return}const x=R.st[i];R.nw=0;R.on=true;R.last=Date.now();runAudio();runWake(true);runBeep(990,.3);if(x.am)R.am=0;runGo(i,false)},3000)}
 /* Forkaster gjennomføringen: ingenting krysses av eller lagres, og økta blir liggende i plan og bibliotek */
 function runDrop(){const n=R.n;runClose();toastMsg={h:`<b>${esc(n)} er forkastet.</b> Ingenting er lagret, og du kan starte økta på nytt senere.`};renderToast()}
-function runHEnd(){if(runHT&&runHB&&runHB.dataset.rbin!==undefined&&R){R.msg='Hold inne søppelkurven i 3 sekunder for å forkaste økta.';runNote();setTimeout(()=>{if(R&&/^Hold inne søp/.test(R.msg)){R.msg='';runNote()}},3000)}if(runHT)clearTimeout(runHT);runHT=null;if(runHB)runHB.classList.remove('go');runHB=null}
+let runHD=0,runHM=null;
+function runHEnd(){clearTimeout(runHM);if(runHT&&runHB&&runHB.dataset.rbin!==undefined&&R){R.msg='Hold inne søppelkurven i 3 sekunder for å forkaste økta.';runNote();setTimeout(()=>{if(R&&/^Hold inne søp/.test(R.msg)){R.msg='';runNote()}},3000)}if(runHT)clearTimeout(runHT);runHT=null;if(runHB)runHB.classList.remove('go');runHB=null}
 function runBind(e){
-  e.addEventListener('click',v=>{v.stopPropagation();const c=v.target.closest('[data-rs],[data-ci]');if(c&&R){if(c.dataset.rs)rsClick(c);else{ciClick(c);const y=$('run').querySelector('.rsc').scrollTop,q=c.dataset.ci;runRender();$('run').querySelector('.rsc').scrollTop=y;$('run').querySelector(`[data-ci="${CSS.escape(q)}"]`)?.focus({preventScroll:true})}return}const b=v.target.closest('[data-r]');if(b)runAct(b.dataset.r)});
+  e.addEventListener('click',v=>{v.stopPropagation();const c=v.target.closest('[data-rs],[data-ci]');if(c&&R){if(c.dataset.rs)rsClick(c);else{ciClick(c);const y=$('run').querySelector('.rsc').scrollTop,q=c.dataset.ci;runRender();$('run').querySelector('.rsc').scrollTop=y;$('run').querySelector(`[data-ci="${CSS.escape(q)}"]`)?.focus({preventScroll:true})}return}const b=v.target.closest('[data-r]');if(b){runAct(b.dataset.r);return}const j=v.target.closest('[data-rj]');if(j&&R&&Date.now()-runHD<500)runTog(+j.dataset.rj)});
   e.addEventListener('input',v=>{if(v.target.dataset.ri)setInput(v.target)});e.addEventListener('focusin',v=>{if(v.target.dataset.ri)v.target.select()});
-  e.addEventListener('pointerdown',v=>{const b=v.target.closest('[data-rj],[data-rbin]');if(!b||!R||v.button)return;if(R.on){R.msg='Trykk Pause først. Da kan du starte fra et annet trinn.';runNote();setTimeout(()=>{if(R&&/^Trykk Pause/.test(R.msg)){R.msg='';runNote()}},3000);return}runHP=[v.clientX,v.clientY];runHold(b)});
-  e.addEventListener('pointermove',v=>{if(runHB&&Math.hypot(v.clientX-runHP[0],v.clientY-runHP[1])>12)runHEnd()});
+  e.addEventListener('pointerdown',v=>{const b=v.target.closest('[data-rj],[data-rbin]');if(!b||!R||v.button||v.target.closest('a'))return;runHD=Date.now();if(R.on){/* først når noen holder inne, ikke ved et kort trykk */clearTimeout(runHM);runHP=[v.clientX,v.clientY];runHM=setTimeout(()=>{if(!R||!R.on)return;R.msg='Trykk Pause først. Da kan du starte fra et annet trinn.';runNote();setTimeout(()=>{if(R&&/^Trykk Pause/.test(R.msg)){R.msg='';runNote()}},3000)},700);return}runHP=[v.clientX,v.clientY];runHold(b)});
+  e.addEventListener('pointermove',v=>{if((runHB||runHM)&&runHP&&Math.hypot(v.clientX-runHP[0],v.clientY-runHP[1])>12)runHEnd()});
   for(const k of['pointerup','pointercancel','pointerleave'])e.addEventListener(k,runHEnd);
   e.addEventListener('contextmenu',v=>{if(v.target.closest('[data-rj],[data-rbin]'))v.preventDefault()});
   e.addEventListener('scroll',v=>{if(v.target.id!=='r-sc'||!R)return;runHEnd();const b=$('r-bk');if(b)b.hidden=Math.abs(v.target.scrollTop-runTop())<60},true)}
 document.addEventListener('keydown',v=>{if(!R||$('run')?.hidden)return;const j=v.target.closest?.('[data-rj],[data-rbin]');
-  if(j&&!R.on&&(v.key===' '||v.key==='Enter')){v.preventDefault();v.stopPropagation();if(!v.repeat)runHold(j);return}
+  if(j&&(v.key===' '||v.key==='Enter')){if(v.target.closest('a'))return;v.preventDefault();v.stopPropagation();if(v.repeat)return;if(R.on){if(j.dataset.rj)runTog(+j.dataset.rj)}else{runHD=Date.now();runHold(j)}return}
   if(v.key==='Tab'){const f=[...$('run').querySelectorAll('button:not([hidden]),a[href],input,[tabindex="0"]')];if(!f.length)return;const i=f.indexOf(document.activeElement);if(v.shiftKey?i<=0:i===f.length-1||i<0){v.preventDefault();f[v.shiftKey?f.length-1:0].focus()}return}
   if(R.fin){if(v.key==='Escape')runClose();return}if(v.repeat)return;const tg=v.target.closest?.('#run button,#run a')&&!v.target.closest('.rct');
   const k={' ':R.on?'pause':'play',ArrowRight:'next',ArrowLeft:'prev',Escape:'x',Enter:R.on&&R.st[R.i].t?'done':''}[v.key];if(k&&!(tg&&(v.key===' '||v.key==='Enter'))){v.preventDefault();v.stopPropagation();runAct(k);$('run')?.querySelector('.rct .p')?.focus({preventScroll:true})}},true);
-document.addEventListener('keyup',()=>runHEnd());
+document.addEventListener('keyup',v=>{const j=(v.key===' '||v.key==='Enter')&&runHB&&runHB.dataset.rj?+runHB.dataset.rj:null;runHEnd();if(j!==null&&Date.now()-runHD<500)runTog(j)});
 document.addEventListener('visibilitychange',()=>{if(!R||R.fin)return;if(document.hidden)runKeep();else runWake(true)});
 addEventListener('resize',()=>{if(R&&!R.fin&&$('r-sc'))runSnap()});addEventListener('pagehide',runKeep);
 try{speechSynthesis?.getVoices?.()}catch(e){}
