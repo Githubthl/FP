@@ -436,7 +436,7 @@ button.hdel.hold{background-image:linear-gradient(color-mix(in srgb,var(--bad) 5
 .sr{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .sess summary.sc{display:block}.sch{display:flex;align-items:flex-start;gap:8px;min-width:0}.sch>div:first-child{flex:1;min-width:0}.sess .sch h3{font-size:20px;line-height:1.25;overflow-wrap:anywhere}.sct{display:flex;align-items:center;gap:0;flex:none;margin:-6px -8px 0 0}.sct .ltools{margin:0;gap:0}.sct .ltools button,.sct .ico{width:40px;height:44px;min-height:44px;border:0;background:transparent}
 .sci{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin-top:4px}.sci .mi{width:24px;height:24px;background:transparent!important;box-shadow:none!important;margin:0!important}.sci .mi svg{width:22px;height:22px}.sci .micons{margin:0;gap:5px}.sci small{font-size:13.5px;color:var(--mute)}.sci .pl{padding-right:7px;border-right:1px solid var(--line)}
-.scb{display:flex;align-items:center;gap:8px;margin-top:10px}.dur{flex:1 1 0;min-width:0;min-height:46px;padding:0 8px;border-radius:12px;font-size:15px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:7px}.dur.go{flex-grow:1.35;background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}.dur svg{width:15px;height:15px;fill:currentColor;flex:none}
+.scb{display:flex;align-items:center;gap:8px;margin-top:10px}.dur{flex:1 1 0;min-width:0;min-height:46px;padding:0 8px;border-radius:12px;font-size:15px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:7px}.dur.go{flex-grow:1.35;background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}.sess:not([open])>summary .dur[data-mini]{display:none}.dur svg{width:15px;height:15px;fill:currentColor;flex:none}
 .scb .pick{flex:none;width:46px;min-height:46px;margin:0;padding:0;justify-content:center;border-radius:12px}.scb .pick .wch{width:21px;height:21px}.pick.onw{color:var(--ok)}
 .scn{margin:8px 0 0;font-size:14px;line-height:1.4;color:var(--mute)}
 .dayx .sess.sess[data-key]{border:0!important;padding:4px 6px!important;animation:none!important}.dayx .sch{align-items:center}.dayx .sct{margin:0 -6px 0 0}.dayx .sci{margin:0}.dayx .sct .pick{width:44px;min-height:44px;border:0;margin:0;padding:0;justify-content:center;background:transparent}.dayx .sct .pick[aria-pressed=true]{background:var(--acc)}.dayx .sct .pick .wch{width:21px;height:21px}.dayx .dur{font-size:14.5px;gap:5px;padding:0 6px}
@@ -3645,8 +3645,9 @@ const runIs=(id,key)=>{const x=runSaved();return!!x&&x.id===id&&(key==='po'&&ui.
 function runEl(){let e=$('run');if(!e){e=document.createElement('div');e.id='run';e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');document.body.append(e);runBind(e)}return e}
 function runStart(b){const id=b.dataset.start,s=getS(id);if(!s)return;if(runIs(id,b.dataset.skey)){runBack();return}if(toastMsg&&toastMsg.run){toastMsg=null;renderToast()}const L=runSteps(s,b.dataset.sloc,b.dataset.slock==='1',b.dataset.sadj?JSON.parse(b.dataset.sadj):null);if(!L||!L.length)return;
   const po=b.dataset.skey==='po'&&ui.po?ui.po.split('|'):null;
-  R={id,n:s.n,st:[{n:'Gjør deg klar',prep:1,t:0,v:10000,dose:'',ds:''},...L],i:0,e:0,el:0,am:0,amr:1,on:true,ok:{},last:Date.now(),mini:s.mini?1:0,day:po&&st.plans.some(x=>x.id===po[0])?[po[0],po[1]]:null,di:po?(q=>{const d=q&&dayOf(q,po[1]);return d?dayIds(q,d).indexOf(po[2]):-1})(st.plans.find(x=>x.id===po[0])):-1};
-  runAudio();runWake(true);runOpen();runTell()}
+  R={id,n:s.n,st:[{n:'Gjør deg klar',prep:1,t:0,v:10000,dose:'',ds:''},...L],i:0,e:0,el:0,am:0,amr:1,on:false,nw:1,ok:{},last:Date.now(),mini:s.mini?1:0,day:po&&st.plans.some(x=>x.id===po[0])?[po[0],po[1]]:null,di:po?(q=>{const d=q&&dayOf(q,po[1]);return d?dayIds(q,d).indexOf(po[2]):-1})(st.plans.find(x=>x.id===po[0])):-1};
+  /* nw = ikke startet: ingenting går før brukeren trykker Start i dashbordet */
+  runOpen()}
 function runOpen(){const e=runEl();e.hidden=false;document.documentElement.style.overflow='hidden';runRender();clearInterval(runT);runT=setInterval(runTick,100);e.querySelector('.rct .p')?.focus({preventScroll:true})}
 /* X: lukker dashbordet med en gang. Økta legges på pause og kan fortsettes derfra i tre timer. */
 function runHide(){if(!R)return;if(R.fin||R.el<3000){runClose();return}const n=R.n;R.on=false;R.hid=1;runKeep();const k=RS;runClose();RS=k;try{localStorage.setItem(RKEY,JSON.stringify(k))}catch(e){}renderAll();runTip(n)}
@@ -3654,7 +3655,7 @@ const runTip=n=>{toastMsg={h:`<b>${esc(n)} er satt på pause.</b> Du kan fortset
 function runBack(){const x=runSaved();if(!x)return;toastMsg=null;renderToast();R={...x,hid:0,on:true,last:Date.now(),msg:''};runAudio();runWake(true);runOpen();runTell()}
 function runClose(){RS=null;clearInterval(runT);runWake(false);try{speechSynthesis.cancel()}catch(e){}R=null;try{localStorage.removeItem(RKEY)}catch(e){}const e=$('run');if(e){e.hidden=true;e.innerHTML=''}document.documentElement.style.overflow='';renderAll()}
 function runPause(m){if(!R||R.fin)return;R.on=false;R.msg=m||'';runKeep();runRender();runSay('Pause.')}
-function runGoOn(){if(!R||R.fin)return;R.on=true;R.msg='';R.last=Date.now();runAudio();runWake(true);runRender()}
+function runGoOn(){if(!R||R.fin)return;const nw=R.nw;R.nw=0;R.on=true;R.msg='';R.last=Date.now();runAudio();runWake(true);runRender();if(nw)runTell()}
 /* Går til et steg. ok = steget som forlates, er gjennomført */
 function runGo(i,ok,over=0){const x=R.st[R.i];if(ok&&!x.prep)R.ok[R.i]=1;
   if(ok&&x.am&&i>x.am.z&&R.am<x.am.lim){i=x.am.a;R.amr++}
@@ -3690,11 +3691,11 @@ function runRender(){const e=runEl();if(!R)return;
   <section class="rnow" id="r-now"><div class="rtg"><span id="r-am">${esc(x.prep?R.n:runHd(x))}${!x.prep&&x.r&&/^(styrke|mage|intervaller|mobilitet)/i.test(x.b)?' · '+esc(x.b.split(/\s*·/)[0]):''}</span><button data-r="voi" aria-pressed="${W.voi&&!nov}" aria-label="Stemme" title="${nov?'Fant ingen norsk stemme på denne enheten':'Stemme'}">${W.voi&&!nov?RI.voi:RI.voix}</button><button data-r="snd" aria-pressed="${W.snd}" aria-label="Pip" title="Pip">${W.snd?RI.snd:RI.sndx}</button></div>
   <h2 class="rnm">${esc(x.n)}${ex===x?vid:''}</h2>${x.t===0&&d.tail?`<p class="rtl">${esc(d.tail)}</p>`:''}
   <div class="rbig${big.length>4?' l':''}"><span id="r-big">${esc(big||'')}</span>${x.t?`<small>${esc(d.tail)}</small>`:`<small id="r-un">${runTU(x.v-R.e)}</small>`}</div>${x.t===0?'<div class="rbar"><i id="r-bar"></i></div>':''}
-  <p class="rmsg" id="r-msg" role="status"></p>${!R.on?'<p class="rhk"><b>På pause.</b> Hold inne et trinn i 3 sekunder for å starte derfra.</p>':''}
+  <p class="rmsg" id="r-msg" role="status"></p>${R.nw?'<p class="rhk">Trykk Start når du er klar.</p>':!R.on?'<p class="rhk"><b>På pause.</b> Hold inne et trinn i 3 sekunder for å starte derfra.</p>':''}
   ${ex?`<p class="rds">${x.rest||x.prep?`<b>${x.prep?'Først':'Neste'}: ${esc(ex.n)}, ${esc(runAmt(ex))}.</b>${vid} `:''}${esc(ex.ds)}</p>`:''}</section>
   <ol class="rnx" aria-label="Neste trinn">${y?runList(R.i+1,R.st.length,R.i+1):'<li class="rhd">Dette er siste trinn</li>'}</ol><div class="rsp" id="r-sp" aria-hidden="true"></div></div>
   <button class="rbk" data-r="now" id="r-bk" hidden>Tilbake til nå</button>
-  <div class="rct"><button class="s" data-r="prev" aria-label="Forrige trinn">${RI.prev}</button>${!R.on?`<button class="s rbin" data-rbin aria-label="Forkast økta: hold inne i 3 sekunder" title="Hold inne i 3 sekunder for å forkaste økta">${BIN}</button><button class="p" data-r="play">${RI.play}Fortsett</button>`:x.t?`<button class="s" data-r="pause" aria-label="Pause" title="Pause">${RI.paus}</button><button class="p" data-r="done">Ferdig</button>`:`<button class="p" data-r="pause">${RI.paus}Pause</button>`}<button class="s" data-r="next" aria-label="Neste trinn">${RI.next}</button></div>`;
+  <div class="rct"><button class="s" data-r="prev" aria-label="Forrige trinn"${R.nw?' disabled':''}>${RI.prev}</button>${R.nw?`<button class="p" data-r="play">${RI.play}Start</button>`:!R.on?`<button class="s rbin" data-rbin aria-label="Forkast økta: hold inne i 3 sekunder" title="Hold inne i 3 sekunder for å forkaste økta">${BIN}</button><button class="p" data-r="play">${RI.play}Fortsett</button>`:x.t?`<button class="s" data-r="pause" aria-label="Pause" title="Pause">${RI.paus}</button><button class="p" data-r="done">Ferdig</button>`:`<button class="p" data-r="pause">${RI.paus}Pause</button>`}<button class="s" data-r="next" aria-label="Neste trinn">${RI.next}</button></div>`;
   runNote();runPaint();runSnap()}
 /* Nåværende trinn øverst: gjennomførte trinn ligger over og synes bare når brukeren ruller opp */
 const runWide=()=>matchMedia('(min-width:700px)').matches;
@@ -3716,7 +3717,7 @@ function runAct(k){const x=R&&R.st[R.i];if(!R)return;
   else if(k==='snd'||k==='voi'){const w=runSet();st.run={snd:w.snd,voi:w.voi,[k]:!w[k]};save();if(k==='voi'&&w.voi)try{speechSynthesis.cancel()}catch(e){}const t=$('r-sc').scrollTop;runRender();$('r-sc').scrollTop=t;if(k==='voi'&&!w.voi)runSay('Stemmen er på.');if(k==='snd'&&!w.snd){runAudio();runBeep(740,.13)}}}
 function runDone(){runBeep(R.st[R.i+1]&&!R.st[R.i+1].rest?990:560,.3);runGo(R.i+1,true)}
 /* Hold inne i 3 sekunder på et trinn mens økta er på pause */
-function runHold(b){runHEnd();runHB=b;void b.offsetWidth;b.classList.add('go');runHT=setTimeout(()=>{const i=+b.dataset.rj;runHT=null;runHB=null;if(b.dataset.rbin!==undefined){runDrop();return}const x=R.st[i];R.on=true;R.last=Date.now();runAudio();runWake(true);runBeep(990,.3);if(x.am)R.am=0;runGo(i,false)},3000)}
+function runHold(b){runHEnd();runHB=b;void b.offsetWidth;b.classList.add('go');runHT=setTimeout(()=>{const i=+b.dataset.rj;runHT=null;runHB=null;if(b.dataset.rbin!==undefined){runDrop();return}const x=R.st[i];R.nw=0;R.on=true;R.last=Date.now();runAudio();runWake(true);runBeep(990,.3);if(x.am)R.am=0;runGo(i,false)},3000)}
 /* Forkaster gjennomføringen: ingenting krysses av eller lagres, og økta blir liggende i plan og bibliotek */
 function runDrop(){const n=R.n;runClose();toastMsg={h:`<b>${esc(n)} er forkastet.</b> Ingenting er lagret, og du kan starte økta på nytt senere.`};renderToast()}
 function runHEnd(){if(runHT&&runHB&&runHB.dataset.rbin!==undefined&&R){R.msg='Hold inne søppelkurven i 3 sekunder for å forkaste økta.';runNote();setTimeout(()=>{if(R&&/^Hold inne søp/.test(R.msg)){R.msg='';runNote()}},3000)}if(runHT)clearTimeout(runHT);runHT=null;if(runHB)runHB.classList.remove('go');runHB=null}
@@ -3804,7 +3805,7 @@ document.addEventListener('pointerout',e=>{if(holdB&&e.target.closest('.hold')==
 document.addEventListener('contextmenu',e=>{if(e.target.closest('.hold'))e.preventDefault()});
 document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('.hold');if(b&&(e.key===' '||e.key==='Enter')){e.preventDefault();if(!e.repeat)holdStart(b)}});
 document.addEventListener('keyup',e=>{if(holdB&&(e.key===' '||e.key==='Enter'))holdEnd()});
-document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('.eqin')){ui.eqIn=d.open;return}if(d.matches&&d.matches('.gmore')){ui.goalMore=d.open;return}if(d.matches&&d.matches('details[data-key]')){ui.open[d.dataset.key]=d.open;if(!d.open&&ui.ptl&&d.dataset.key==='plan-'+ui.ptl){ui.ptl=null;ptlMark()}}},true);
+document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('.eqin')){ui.eqIn=d.open;return}if(d.matches&&d.matches('.gmore')){ui.goalMore=d.open;return}if(d.matches&&d.matches('details[data-key]')){ui.open[d.dataset.key]=d.open;/* lukkes økta mens kortversjonen vises, viser forsiden hele økta igjen */if(!d.open&&ui.mini&&d.matches('.sess')&&ui.mini.startsWith(d.dataset.key+'|')){ui.mini=null;if(ui.tab==='okter')renderSessions();else if($('g-out').contains(d)||ui.tab==='plan')renderGen()}if(!d.open&&ui.ptl&&d.dataset.key==='plan-'+ui.ptl){ui.ptl=null;ptlMark()}}},true);
 document.addEventListener('input',e=>{
   const t=e.target;
   if(t.id==='pf-start'){const f=ui.pf,m=ui.pmode;f.start=t.value;if(m!=='okt'&&f.d[m]!=='dato')f.end=presetEnd(m,f.start,f.d[m]);syncDates();return}
