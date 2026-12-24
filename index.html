@@ -186,7 +186,9 @@ section[data-p]{display:none}section[data-p].on{display:block}
 @keyframes dxin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.dayx{animation:none}}
 .dfb{margin:12px 0 0}.dfb .small{margin:0 0 6px}.dfb .pills{margin:0;gap:8px}.dfb .pills button{min-height:44px}.dfb .dfr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.dfb .dfr button{min-height:44px;margin:0;padding:4px 6px;font-size:14.5px}.dfb button[aria-expanded=true]{border-color:var(--ink);font-weight:700}.dfp{margin:10px 0 0;padding:12px;border-radius:12px;background:var(--bg)}.dfp p{margin:0 0 8px;font-size:15px;line-height:1.45}.tod:has(.dayx) .dfb{display:none}
-.ask{padding:14px 16px;margin:0 0 14px}.ask h3{margin:0 0 8px;font-size:18px}.pfs h3{margin:0 0 6px;font-size:19px}.pfs dl{margin:0 0 6px}.pfs dl>div{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.pfs dt{color:var(--mute);font-size:15px}.pfs dd{margin:0;font-weight:600;font-size:16px;line-height:1.35}.pfs small{display:block;font-weight:400;font-size:14px;color:var(--mute);margin-top:2px}.pfx{margin:0 0 14px}.pfx>summary{min-height:46px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:12px;font-weight:600;cursor:pointer;list-style:none}.pfx>summary::-webkit-details-marker{display:none}.pfx>summary::after{content:"▾";margin-left:8px}.pfx[open]>summary{margin-bottom:14px}.pfx[open]>summary::after{content:"▴"}
+.ask{padding:14px 16px;margin:0 0 14px}.ask h3{margin:0 0 8px;font-size:18px}.ukt{display:flex;gap:22px;margin:4px 0 12px}.ukt b{display:block;font-size:24px;line-height:1.15}.ukt span{font-size:14px;color:var(--mute)}.uks .pills+.pills{margin-top:6px}
+.fuo{padding:12px;border-radius:12px;background:var(--bg);margin:0 0 14px}.fuo p{margin:0 0 8px}
+.pfs h3{margin:0 0 6px;font-size:19px}.pfs dl{margin:0 0 6px}.pfs dl>div{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.pfs dt{color:var(--mute);font-size:15px}.pfs dd{margin:0;font-weight:600;font-size:16px;line-height:1.35}.pfs small{display:block;font-weight:400;font-size:14px;color:var(--mute);margin-top:2px}.pfx{margin:0 0 14px}.pfx>summary{min-height:46px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:12px;font-weight:600;cursor:pointer;list-style:none}.pfx>summary::-webkit-details-marker{display:none}.pfx>summary::after{content:"▾";margin-left:8px}.pfx[open]>summary{margin-bottom:14px}.pfx[open]>summary::after{content:"▴"}
 .tst{margin:12px 0 0;padding:12px;border-radius:12px;background:var(--bg)}.tst p{margin:0 0 8px;font-size:15px;line-height:1.45}.tst .askf{margin:0 0 6px}.tod:has(.dayx) .tst{display:none}
 .gcv{margin:4px 0 14px}.gcv h4{margin:0 0 2px;font-size:16px}.gcv p{margin:0 0 6px;font-size:15px;line-height:1.45}.gcv svg{display:block;width:100%;max-width:460px;height:auto;overflow:visible}.gcv text{font-size:12px;fill:var(--mute)}.gcv text.v{fill:var(--ink);font-weight:700}.gcv .gl{stroke:light-dark(#2a78d6,#3987e5);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.gcv .gt{stroke:var(--mute);stroke-width:1.5;stroke-dasharray:4 4;fill:none}.gcv .gp{fill:light-dark(#2a78d6,#3987e5);stroke:var(--card);stroke-width:2}.gcv .gh{fill:transparent;cursor:pointer}.gcv .gb{stroke:var(--line)}
 .askf{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}.askf textarea{min-height:48px;max-height:160px;resize:none;border-radius:12px;line-height:1.4;field-sizing:content}.askf button{min-height:48px;margin:0}.askx{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.askx button{margin:0;min-height:40px;font-size:14px;border-radius:999px}
@@ -235,6 +237,7 @@ section[data-p]{display:none}section[data-p].on{display:block}
   <div data-pp="uke">
   <h2 class="sr">Coach</h2>
   <div id="s-today"></div>
+  <div id="s-uke"></div>
   <div id="s-ask"></div>
   <div id="s-coach"></div>
   <div id="s-busy"></div>
@@ -454,7 +457,7 @@ button.hdel.hold{background-image:linear-gradient(color-mix(in srgb,var(--bad) 5
 :root{--cl:light-dark(#d97757,#e08a6d);--clok:light-dark(#2f9e5f,#5fd18f)}
 [data-ais]{--a:var(--line)}[data-ais=no],[data-ais=run],[data-ais=fs]{--a:var(--cl)}[data-ais=ok]{--a:var(--clok)}
 .sess[data-ais]:not([data-ais=""]),.schip[data-ais]:not([data-ais=""]),.irow[data-ais]:not([data-ais=""]),.card.inj[data-ais]:not([data-ais=""]),.cor[data-ais]:not([data-ais=""]),.indl[data-ais]:not([data-ais=""]){border:2px solid var(--a)!important}
-.sess[data-ais=ok],.irow[data-ais=ok],.card.inj[data-ais=ok],.schip[data-ais=ok],.cor[data-ais=ok],.indl[data-ais=ok]{border:1px solid var(--line)!important}.schip[data-ais=ok] .sn::after{content:"✓";color:var(--clok);font-weight:700;margin-left:6px;display:inline-block}
+[data-ais=ok][data-ais=ok]:is(.sess,.irow,.card,.schip,.cor,.indl){border:1px solid var(--line)!important}.schip[data-ais=ok] .sn::after{content:"✓";color:var(--clok);font-weight:700;margin-left:6px;display:inline-block}
 :not(:has([data-ais=no]:not(i),[data-ais=fs]:not(i),[data-ais=run]:not(i)))>.aileg{display:none}
 .kai[data-ais]:not([data-ais=""]){border-left:4px solid var(--a);padding-left:12px}.kai[data-ais=ok]{border-left-color:var(--line)}#s-list .sess[data-ais]{border:1px solid var(--line)!important;animation:none!important}
 [data-ais=run]:not(.aib):not(i){animation:aip 1.6s ease-in-out infinite}@keyframes aip{50%{border-color:color-mix(in srgb,var(--cl) 30%,transparent)}}
@@ -1022,14 +1025,14 @@ async function boot(){
   document.body.classList.add('boot');status('Henter dataene dine …','wait');
   for(let i=0;i<20&&!window.claude?.use;i++)await zz(400);
   if(!window.claude?.use){$('boot-t').textContent=NOACC;$('boot-b').hidden=false;status('Ikke lastet');return}
-  window.claude.use('sample').then(async x=>{sampleNS=x;if(!x)return;for(let i=0;i<60&&!dbDone;i++)await zz(500);renderPhil();renderAll();coDraw();aiTouch();coRep()}).catch(()=>{});
+  window.claude.use('sample').then(async x=>{sampleNS=x;if(!x)return;for(let i=0;i<60&&!dbDone;i++)await zz(500);renderPhil();renderAll();coDraw();aiTouch();coRep();nCheck(1)}).catch(()=>{});
   window.claude.use('downloads').then(x=>{dlNS=x;renderBar()}).catch(()=>{});
   const slow=setTimeout(()=>{$('boot-t').textContent='Det tar lengre tid enn vanlig å hente dataene dine. Vent litt, eller last siden på nytt.'},10000);
   const fail=t=>{clearTimeout(slow);$('boot-t').textContent=t;$('boot-b').hidden=false;status('Ikke lastet')};
   let u=null,id=null;for(const w of[0,1000,2500,5000]){await zz(w);try{const[a,b]=await Promise.race([Promise.all([window.claude.use('db'),window.claude.use('user')]),zz(12000).then(()=>{throw 0})]);db=a;u=b;id=u&&await u.id()}catch(e){}if(db&&id)break}
   if(!db||!id){db=null;fail(NOACC);return}
   try{
-    const ref=db.doc('data/users/'+id+'/state'),own=await u.isOwner();isOwn=own===true;lsKey=LSK+'-'+id;
+    nB='data/users/'+id+'/';const ref=db.doc(nB+'state'),own=await u.isOwner();isOwn=own===true;lsKey=LSK+'-'+id;
     let sn=null;for(const w of[0,1500,4000]){await zz(w);try{sn=await ref.get();if(sn.exists||!(sn.metadata&&sn.metadata.fromCache))break;sn=null}catch(e){sn=null}}if(!sn)throw 0;
     if(sn.exists){setState(sn.data());myRef=ref;loaded=true}
     else if(own===false){setState(null);myRef=ref;loaded=true}
@@ -1043,7 +1046,7 @@ $('boot-b').addEventListener('click',()=>boot());boot();
 
 /* ---------- Individuelle prinsipper: vurdering av økter, notater og slutninger ----------
    Lagres i st.ind = {on, sr:{øktid:1|-1}, log:[{id,at,src,sn,txt,sum,fx,un,health,ai,on}]} */
-let sampleNS=null;
+let sampleNS=null,nB='';
 function saveInd(){indC=null;save()}
 const sRate=id=>st.ind.sr[id]||0,sDis=id=>(st.hid||[]).includes(id)||st.ind.sr[id]===-1&&!(ui.fb&&ui.fb.id===id); /* økta blir stående til notatet er lagret, hoppet over eller angret */
 /* Mislikte faste økter byttes med neste på lista, så de andre dagene ikke flytter seg */
@@ -1146,7 +1149,7 @@ ${cat}
 Utstyr: ${Object.entries(EQ).map(([k,v])=>k+'='+v).join(', ')}`}
 async function interpret(txt,src,s){if(sampleNS)coHold(6e4);
   if(sampleNS){const ac=new AbortController(),to=setTimeout(()=>ac.abort(),90000);
-    try{const a=await sampleNS(indPrompt(txt,src,s),{modelTier:'default',cache:false,signal:ac.signal}),x=a.text,j=JSON.parse(x.slice(x.indexOf('{'),x.lastIndexOf('}')+1));
+    try{const a=ui.nA&&src!==0&&txt===ui.nA.txt?{text:await nAsk('')}:await sampleNS(indPrompt(txt,src,s),{modelTier:'default',cache:false,signal:ac.signal}),x=a.text,j=JSON.parse(x.slice(x.indexOf('{'),x.lastIndexOf('}')+1));
       if(!j||!Array.isArray(j.effects))throw 0;
       return{sum:String(j.summary||'').slice(0,300),fx:cleanFx(j.effects),un:(Array.isArray(j.cannot)?j.cannot:[]).filter(x=>typeof x==='string').slice(0,5).map(x=>x.slice(0,200)),health:j.health===true,ai:true}}
     catch(e){}finally{clearTimeout(to)}}
@@ -2090,7 +2093,11 @@ ${cArr(st.chat).length?`\nTidligere i samtalen:\n${st.chat.slice(-5).map(x=>`Per
 Personen skriver nå: ${JSON.stringify(q)}
 
 Du kan foreslå endringer i appen. Personen må trykke på forslaget før noe skjer, så skriv aldri at noe alt er gjort. Foreslå bare det som hjelper akkurat nå, høyst tre. Mulige forslag:
-{"t":"lett","dato":"ÅÅÅÅ-MM-DD"} lettere økt den dagen
+${chTypes()}
+Hvert forslag skal også ha "tx": knappetekst på 2–7 ord som sier hva som skjer, for eksempel «Gjør dagens økt lettere».
+
+Svar bare med gyldig JSON: {"svar":"teksten til personen","forslag":[]}`}
+const chTypes=()=>`{"t":"lett","dato":"ÅÅÅÅ-MM-DD"} lettere økt den dagen
 {"t":"kort","dato":"","min":15} kortere økt: 15, 30, 45 eller 60
 {"t":"vondt","dato":"","sted":"${Object.keys(ARN).join('|')}"} bytter øvelser som belaster stedet den dagen
 {"t":"ny","dato":"","min":30,"info":"hva økta skal inneholde"} ny økt den dagen
@@ -2101,10 +2108,7 @@ Du kan foreslå endringer i appen. Personen må trykke på forslaget før noe sk
 {"t":"nyskade","navn":"","sted":"","status":"vond|forsiktig","notat":""}
 {"t":"onske","tekst":"varig ønske for treningen, i jeg-form"}
 {"t":"vurder"} ny vurdering av planen
-Datoer må være blant de neste 10 dagene. Skade-id: ${st.inj.map(i=>`${i.id} = ${i.n}`).join(', ')||'ingen'}. Øvelse-id finner du bare her: ${uq(chDays0().flatMap(s=>s.b.flatMap(b=>b[1].map(x=>x[0])))).filter(i=>EX[i]).map(i=>`${i} = ${EX[i].n}`).join(', ')||'ingen'}.
-Hvert forslag skal også ha "tx": knappetekst på 2–7 ord som sier hva som skjer, for eksempel «Gjør dagens økt lettere».
-
-Svar bare med gyldig JSON: {"svar":"teksten til personen","forslag":[]}`}
+Datoer må være blant de neste 10 dagene. Skade-id: ${st.inj.map(i=>`${i.id} = ${i.n}`).join(', ')||'ingen'}. Øvelse-id finner du bare her: ${uq(chDays0().flatMap(s=>s.b.flatMap(b=>b[1].map(x=>x[0])))).filter(i=>EX[i]).map(i=>`${i} = ${EX[i].n}`).join(', ')||'ingen'}. Hvert forslag må ha "tx": knappetekst på 2–7 ord.`;
 const chDays0=()=>{const o=[];for(let i=0;i<10;i++){const t=ymd(addD(new Date(),i)),p=winnerAt(t),d=p&&dayOf(p,t);if(d)o.push(...dayIds(p,d).map(getS).filter(Boolean))}return o};
 /* Økta på en dag som kan endres: den lengste som ikke er registrert */
 function chDay(t){const T=ymd(new Date()),p=/^\d{4}-\d\d-\d\d$/.test(t)&&t>=T&&t<=ymd(addD(new Date(),9))?winnerAt(t):null,d=p&&dayOf(p,t);if(!d)return null;const L=dayIds(p,d).map((id,i)=>({i,s:getS(id)})).filter(x=>x.s&&!lgR(p,t,x.i)).sort((a,b)=>b.s.min-a.s.min);return{p,d,x:L[0]||null,n:dayIds(p,d).length}}
@@ -2136,7 +2140,7 @@ function chDo(f){const q=f.dato&&chDay(f.dato),old='Dagen er endret siden coache
   if(f.t==='onske'){addNote(f.tekst,'egen').then(afterInd);return''}
   if(f.t==='vurder'){const p=coPlan();if(!p)return old;delete tkF.stop;coQueue([p.id]);return''}return old}
 const chSnap=()=>JSON.stringify({plans:st.plans,saved:st.saved,r:st.r,inj:st.inj,ind:st.ind,form:cArr(st.form)});
-function chClick(t){if(t.closest('[data-chun]')){if(chUn){const u=JSON.parse(chUn.s),x=cArr(st.chat).find(y=>y.at===chUn.at);if(chUn.t==='vurder'){ui.coq=[];if(coAC)coAC.abort()}else Object.assign(st,u);if(x&&x.f[chUn.j])delete x.f[chUn.j].ok;chUn=null;indC=null;save()}toastMsg=null;renderToast();renderAll();return true}
+function chClick(t){if(t.closest('[data-chun]')){if(chUn){const u=JSON.parse(chUn.s),x=chUn.u?null:cArr(st.chat).find(y=>y.at===chUn.at),W=chUn.u&&ukGet(chUn.u);if(W&&W.f)delete W.f.ok;if(chUn.t==='vurder'){ui.coq=[];if(coAC)coAC.abort()}else Object.assign(st,u);if(x&&x.f[chUn.j])delete x.f[chUn.j].ok;chUn=null;indC=null;save()}toastMsg=null;renderToast();renderAll();return true}
   const b=t.closest('[data-ch]');if(!b)return false;const[k,i,j]=b.dataset.ch.split('|');
   if(k==='send')chSend($('ask-t').value);else if(k==='eks')chSend(i);else if(k==='stopp'){if(chAC)chAC.abort()}
   else if(k==='tom'){st.chat=[];save();renderAsk()}
@@ -2171,7 +2175,7 @@ function renderWeek(){
   if(used.length===1)h=h.replace(/<div class="wsrc">[^<]*<\/div>/,'');
   const lead=$('s-week-lead');if(lead)lead.hidden=used.length>1;if(lead)lead.textContent=real.length?'Basert på '+(real.length===1?real[0]:real.slice(0,-1).join(', ')+' og '+real[real.length-1]):(st.base?'Ingen plan ennå. Forslag fra 15-minuttersøktene.':'Ingen plan ennå. Lag din første økt eller plan under.');
   $('s-busy').innerHTML=dbDone?effHTML()+busyHTML():'';
-  $('s-today').innerHTML=dbDone?tod:'';if(dbDone){renderAsk();renderSpm()}$('s-week').innerHTML=(dbDone?aiLeg():'')+h;$('s-week-new').hidden=st.plans.length>0;{const tom=!st.plans.length&&!st.base;for(const k of['s-week','s-week-h'])$(k).hidden=tom;if(tom&&lead)lead.hidden=true}
+  $('s-today').innerHTML=dbDone?tod:'';if(dbDone){renderUk();renderAsk();renderSpm()}$('s-week').innerHTML=(dbDone?aiLeg():'')+h;$('s-week-new').hidden=st.plans.length>0;{const tom=!st.plans.length&&!st.base;for(const k of['s-week','s-week-h'])$(k).hidden=tom;if(tom&&lead)lead.hidden=true}
 }
 const pEnd=p=>p.type==='kort'?p.days[p.days.length-1].d:p.phases[p.phases.length-1].e;
 function editPlan(id){
@@ -2607,7 +2611,7 @@ function coPhases(p,F){const f=coFra(p),E=pEnd(p);return F.map((x,i)=>{const s=x
 let coAC=null;
 const coErr=e=>({not_granted:'Claude har ikke fått lov til å svare i appen. Trykk på knappen igjen og velg å tillate det.',rate_limited:e&&e.reason==='usage_limit'?'Claude-kvoten din er brukt opp for nå. Prøv igjen senere.':'For mange spørsmål til Claude på kort tid, eller kvoten er brukt opp. Vent litt og prøv igjen.',cancelled:'Vurderingen ble avbrutt.',avbrutt:'Vurderingen ble avbrutt.',slutt:'Planen har ingen dager igjen å endre.',svar:'Claude ga et svar appen ikke kunne bruke. Prøv igjen.',langt:'Svaret fra Claude ble for langt eller tok for lang tid. Prøv igjen.',session_expired:'Du må logge inn i Claude på nytt.',sampling_disabled:'Claude er ikke tilgjengelig for denne kontoen.',refused:'Claude ville ikke svare på dette. Endre teksten i mål eller skader, og prøv igjen.',empty_completion:'Claude ga et tomt svar. Prøv igjen.'})[e&&e.code]||(e&&e.code==='upstream_error'?'Mistet kontakten med Claude underveis. Det som var ferdig, er tatt vare på. La siden stå åpen og prøv igjen.':'Fikk ikke svar fra Claude. Prøv igjen.');
 /* Ingen egen tidsgrense: Claude-visningen avslutter selv kall som tar for lang tid (truncated). Blir svaret avkortet, prøves det én gang til med mindre tenketid. */
-async function coAsk(input,tier,one){const ac=coAC=new AbortController(),tx=ui.co&&ui.co.tx;let w=0;const go=x=>sampleNS(input,{modelTier:tier,cache:false,signal:ac.signal,...x,onText:()=>{if(!w&&ui.co){w=1;ui.co.tx=tx+'. Claude skriver svaret';coTx()}}});
+async function coAsk(input,tier,one){if(ui.nA)return nAsk(input,tier);const ac=coAC=new AbortController(),tx=ui.co&&ui.co.tx;let w=0;const go=x=>sampleNS(input,{modelTier:tier,cache:false,signal:ac.signal,...x,onText:()=>{if(!w&&ui.co){w=1;ui.co.tx=tx+'. Claude skriver svaret';coTx()}}});
   let a;try{a=await go({effort:'medium'})}catch(e){if(!e||e.code!=='upstream_error'||ac.signal.aborted)throw e;/* forbindelsen brøt, ofte fordi skjermen sovnet: vent til siden vises, og prøv én gang til */if(ui.co){ui.co.tx=tx+'. Mistet kontakten, prøver igjen';coTx()}await coSeen(ac.signal);w=0;a=await go({effort:'low',modelTier:'default'})}
   if(a.truncated&&!one){w=0;if(ui.co){ui.co.tx=tx+'. Prøver igjen med kortere svar';coTx()}a=await go({effort:'low'})}if(a.truncated)throw{code:'langt'};return a.text}
 const coSeen=sg=>new Promise((r,j)=>{const t=()=>{if(sg.aborted){off();j({code:'cancelled'})}else if(!document.hidden){off();setTimeout(r,1500)}},off=()=>{document.removeEventListener('visibilitychange',t);sg.removeEventListener('abort',t)};document.addEventListener('visibilitychange',t);sg.addEventListener('abort',t);t()});
@@ -2755,6 +2759,86 @@ function aiSt(k,x){if(!coOn()||!x)return'';
   const p=st.plans.find(q=>q.id===s.plan);if(p&&ui.co&&ui.co.pid===p.id)return'run';if(s.ai&&(s.sg===sgNow()||p&&p.ai&&!plOld(p)))return'ok';const r=rvOf(s);return r&&r.sg===sgNow()?'ok':'no'}
 const aiGet=(k,id)=>k==='p'?st.plans.find(x=>x.id===id):k==='i'?st.inj.find(x=>x.id===id):k==='g'?st.goals.find(x=>x.id===id):k==='n'?st.ind.log.find(x=>x.id===id):getS(id);
 const AIT={no:['Ikke vurdert','Ikke vurdert av Claude. Trykk for å vurdere.'],run:['Vurderes','Claude vurderer nå.'],fs:['Se forslag','Claude har et forslag. Trykk for å se det.'],ok:['Vurdert','Vurdert av Claude. Trykk for å se.']};
+/* ---------- Vurdering om natta ----------
+   Bestillingen ligger ved siden av state: natt = {v,st:'bestilt'|'ferdig'|'brukt'|'avbestilt',at,sg,jobs:[{n,k,id,navn,sig,ids}]} og natt_<n> = {k,navn,sporsmal:[tekst],svar:[objekt]}.
+   En planlagt oppgave i Claude svarer kl. 23.41 norsk tid og setter st til ferdig. Neste gang appen åpnes, spilles svarene av gjennom de vanlige funksjonene (coAsk → nAsk), så alt kontrolleres på samme måte som når Claude svarer med en gang.
+   Er grunnlaget endret siden bestillingen, brukes ikke svaret. */
+const nRef=n=>db.doc(nB+'natt'+(n?'_'+n:''));
+const nOn=()=>coOn()&&!!db&&!!nB&&loaded;
+const nWait=()=>!!(ui.nb&&ui.nb.st==='bestilt'&&Date.now()-Date.parse(ui.nb.at)<108e6);
+const nHas=k=>nWait()&&ui.nb.jobs.some(j=>j.k+'|'+j.id===k);
+/* Neste kjøring: 23.41 i Oslo, vist i klokka der brukeren er */
+function nNext(){const f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Oslo',hour:'2-digit',hourCycle:'h23'}),d=new Date();d.setSeconds(0,0);d.setMinutes(41);for(let i=0;i<30;i++){const x=new Date(+d+i*36e5);if(+x>Date.now()+6e4&&+f.format(x)===23)return x}return d}
+const nKl=d=>`${ymd(d)===ymd(new Date())?'i dag':ymd(d)===ymd(addD(new Date(),1))?'i morgen':dayN(ymd(d))} kl. ${pad(d.getHours())}.${pad(d.getMinutes())}`;
+const pSigN=p=>hsh(JSON.stringify([pEnd(p),coWk(p),pLocs(p),edFoc(p.opt||p)]));
+/* Planens to spørsmål. Øktene bygger på strategien i det første svaret. */
+function nPlan(p){const f=coFra(p),W=coWk(p),left=p.type==='kort'?new Set(p.days.filter(d=>d.d>=f).map(d=>(pd(d.d).getDay()+6)%7)):null,slots=W.map((m,i)=>m&&(!left||left.has(i))?{k:WKN[i],min:m,locs:m<=MINI&&pLocs(p).some(l=>l!=='basseng')?pLocs(p).filter(l=>l!=='basseng'):pLocs(p),wd:i}:null).filter(Boolean),n=p.type==='lang'?8:clamp(Math.ceil(nDays(f,pEnd(p))/7),1,12);
+  return[coStratPrompt(p),coSessPrompt(slots,{ctx:coCtx(p),uker:n,info:`Strategien din er svaret du ga på det forrige spørsmålet. Følg den. ${p.type==='lang'?'Øktene gjelder den første fasen i strategien, eller fasen som går nå hvis "faser" var null. "uker" beskriver de første ukene i den fasen.':`Øktene gjelder hele perioden ${f} til ${pEnd(p)}. Treningsuka gjentas med økningen i "uker".`}`})]}
+async function nOrder(K){if(!nOn()||ui.nBusy)return;const X=fuBuild().filter(x=>K.includes(fuK(x))),L=[];ui.nBusy=1;ui.nE='';fuDraw();
+  try{for(const x of X){const a={k:x.k,id:x.id,navn:cTx(fuName(x),90)};
+      if(x.k==='i'){const i=st.inj.find(y=>y.id===x.id);if(i&&aiSt('i',i))L.push([{...a,sig:injSig(i)},[injPrompt(i)]])}
+      else if(x.k==='n'){const e=st.ind.log.find(y=>y.id===x.id);if(e&&!e.ai)L.push([{...a,sig:e.txt},[indPrompt(e.txt,e.src,null)]])}
+      else if(x.k==='g')L.push([{...a,sig:gvSig()},[gPrompt()]]);
+      else if(x.k==='p'){const p=st.plans.find(y=>y.id===x.id);if(p&&coFra(p)<=pEnd(p))L.push([{...a,sig:pSigN(p)},nPlan(p)])}
+      else{const pl=X.filter(y=>y.k==='p').map(y=>y.id),I=fuSess().filter(i=>!pl.includes((getS(i)||{}).plan)).slice(0,28);for(let i=0;i<I.length;i+=7){const G=I.slice(i,i+7);L.push([{...a,ids:G.map(s=>[s,kbH(getS(s))])},[rvPrompt(G.map((s,n)=>['okt'+(n+1),getS(s)]))]])}}}
+    if(!L.length)throw 0;
+    for(let n=0;n<L.length;n++)await nRef(n+1).set({k:L[n][0].k,navn:L[n][0].navn,sporsmal:L[n][1]});
+    const nb={v:1,st:'bestilt',at:new Date().toISOString(),sg:coSig(),jobs:L.map(([a],i)=>({n:i+1,...a}))};await nRef().set(nb);ui.nb=nb;const d=nNext();toastMsg={h:`<b>Bestilt.</b> Claude starter ${nKl(d)}. Du kan lukke appen. Åpne den etterpå, så ligger vurderingen klar.`};renderToast();const m=toastMsg;setTimeout(()=>{if(toastMsg===m){toastMsg=null;renderToast()}},9e3)
+  }catch(e){if(e)console.error(e);ui.nE=e?'Bestillingen ble ikke lagret. Prøv igjen, eller vurder nå.':'Det er ikke noe å vurdere her.'}
+  ui.nBusy=0;fuDraw();coDraw();renderWeek()}
+async function nStop(){if(!ui.nb)return;const o=ui.nb;ui.nb={...o,st:'avbestilt'};try{await nRef().set(ui.nb)}catch(e){ui.nb=o;ui.nE='Bestillingen ble ikke avbestilt. Prøv igjen.'}fuDraw();coDraw();renderWeek()}
+/* Svarene fra natta i tur og orden. Finner appen feil, spør den Claude om å rette dem nå. Går ikke det, brukes det som besto kontrollen. */
+async function nAsk(inp,tier){const A=ui.nA,rep=Array.isArray(inp)&&inp.length>1;if(rep){ui.nA=null;try{return await coAsk(inp,tier,1)}catch(e){return A.last}finally{ui.nA=A}}
+  const t=Array.isArray(inp)?inp[0].content:inp,i=A.k==='p'?/Oppgave: Vurder helheten/.test(t)?0:1:0,s=A.svar[i];if(!s)throw{code:'svar'};return A.last=JSON.stringify(s)}
+let nT=0;
+async function nCheck(force){if(!nOn()||ui.nUse||!force&&Date.now()-nT<12e4)return;nT=Date.now();let s;try{s=await nRef().get()}catch(e){return}if(!s.exists)return;const nb=JSON.parse(JSON.stringify(s.data()));if(nb.v!==1||!Array.isArray(nb.jobs))return;ui.nb=nb;
+  if(nb.st==='ferdig'){for(let i=0;i<40&&(ui.fuR||ui.co||ui.con||R||(ui.coj||[]).length);i++)await new Promise(r=>setTimeout(r,3e3));if(!ui.fuR&&!ui.co&&!R)await nUse(nb)}else{coDraw();renderWeek()}}
+const nFresh=(j,nb)=>{if(j.k==='i'){const i=st.inj.find(x=>x.id===j.id);return!!i&&injSig(i)===j.sig&&!((i.kart||{}).ai&&i.kart.ai.at>nb.at)}if(j.k==='n'){const e=st.ind.log.find(x=>x.id===j.id);return!!e&&!e.ai&&e.txt===j.sig}if(j.k==='g')return gvSig()===j.sig&&!(st.gv&&st.gv.at>nb.at);
+  if(j.k==='p'){const p=st.plans.find(x=>x.id===j.id),D=coSt().drafts[j.id];return!!p&&coSig()===nb.sg&&pSigN(p)===j.sig&&!(p.ai&&p.ai.at>nb.at)&&!(D&&D.at>nb.at)}
+  return coSig()===nb.sg&&j.ids.every(([i,h])=>{const s=getS(i);return s&&kbH(s)===h})};
+async function nUse(nb){ui.nUse=1;const ok=[],bad=[],F=new Map(nb.jobs.map(j=>[j.n,nFresh(j,nb)]));delete coSt().part;coDraw();
+  for(const j of nb.jobs){let r='gammel';if(F.get(j.n)){r='feil';try{const s=await nRef(j.n).get(),d=s.exists?s.data():{},sv=cArr(d.svar).map(x=>typeof x==='string'?(q=>{try{return coJson(q)}catch(e){return null}})(x):x);if(sv.length&&sv.every(x=>x&&typeof x==='object')){ui.nA={k:j.k,svar:sv,txt:j.k==='n'?j.sig:null};const c=coSt().app;coSt().app=false;
+          if(j.k==='s'){const I=j.ids.map(x=>x[0]);await coRev(I);r=I.some(i=>rvOf(getS(i)))?'ok':'feil'}else r=await fuStep(j,'alt');coSt().app=c}}catch(e){console.error(e)}ui.nA=null}
+    (r==='ok'||r==='hopp'?ok:bad).push({k:j.k,id:j.id,navn:j.navn,r})}
+  tkF={};ui.coE='';ui.coEr={};delete coSt().err;st.natt={at:nb.at,ferdig:nb.ferdig||'',ok:uq(ok.map(x=>x.navn)),bad:bad.map(x=>({k:x.k,id:x.id,navn:x.navn,r:x.r==='gammel'?'gammel':'feil'}))};save();const u={...nb,st:'brukt'};ui.nb=u;try{await nRef().set(u)}catch(e){}
+  ui.nUse=0;renderInj();renderGoals();renderPlanner();coDraw();aiPaint();fuDraw()}
+/* Kortet i Coach: bestilt, klart eller ikke gjort */
+function nCard(){if(!coOn())return'';if(ui.nUse)return`<div class="card adc">${coSpin('Henter vurderingen fra i natt')}</div>`;
+  if(nWait())return`<div class="card adc"><h3>Bestilt til i natt</h3><p>${ui.nb.jobs.map(j=>esc(j.navn)).filter((x,i,a)=>a.indexOf(x)===i).join('<br>')}</p><p class="small">Claude starter ${nKl(nNext())}. Du kan lukke appen.</p><div class="pills"><button data-natt="na">Vurder nå i stedet</button><button data-natt="av">Avbestill</button></div></div>`;
+  if(ui.nb&&ui.nb.st==='bestilt')return`<div class="card adc"><h3>Vurderingen i natt ble ikke gjort</h3><p>Dette kan skje hvis Claude-kvoten var brukt opp.</p><div class="pills"><button class="btn-acc" data-natt="na">Vurder nå</button><button data-natt="igjen">Prøv igjen i natt</button><button data-natt="av">Avbestill</button></div></div>`;
+  const N=st.natt;if(!N)return'';const D=coDr();return`<div class="card adc"><h3>${N.ok.length?'Vurderingen fra i natt er klar':'Vurderingen fra i natt kunne ikke brukes'}</h3>${N.ok.length?`<p>Vurdert: ${esc(N.ok.join(', '))}.</p>`:''}${N.bad.length?`<p>${N.bad.some(x=>x.r==='gammel')?`Endret eller vurdert etter at du bestilte: ${esc(N.bad.filter(x=>x.r==='gammel').map(x=>x.navn).join(', '))}. `:''}${N.bad.some(x=>x.r!=='gammel')?`Svaret besto ikke kontrollen: ${esc(N.bad.filter(x=>x.r!=='gammel').map(x=>x.navn).join(', '))}.`:''}</p>`:''}<div class="pills">${D.length?`<button class="btn-acc" data-co="vis">${D.length>1?'Se forslagene':'Se forslaget'}</button>`:''}${N.bad.length?'<button data-natt="rest">Velg hva som skal vurderes</button>':''}<button data-natt="ok">Lukk</button></div></div>`}
+function nClick(t){const b=t.closest('[data-natt]');if(!b)return false;const k=b.dataset.natt,J=ui.nb?uq(ui.nb.jobs.map(j=>j.k+'|'+j.id)):[];
+  if(k==='av')nStop();else if(k==='igjen')nOrder(J);else if(k==='ok'){delete st.natt;save();coDraw()}
+  else if(k==='na'){nStop().then(()=>{if(ui.nb.st!=='avbestilt')return;delete coSt().full;ui.fuV=J;fuOpen();fuRun('alt')})}
+  else if(k==='rest'){ui.fuV=uq(st.natt.bad.map(x=>x.k+'|'+x.id));delete st.natt;save();coDraw();fuOpen()}return true}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)nCheck()});
+/* ---------- Ukesoppsummering ----------
+   Vises fra søndag når dagens økt er unnagjort, ellers fra mandag, til og med onsdag. Tallene regnes av appen. Claude skriver hva som virker og foreslår én endring.
+   st.uker = [{u:mandagen,at,s:tallene,t,v:[],f:forslag,h:hvorfor,x:lukket}], de siste 12. */
+function ukMon(){const n=new Date(),w=(n.getDay()+6)%7,t=ymd(n);if(w===6){const p=winnerAt(t),d=p&&dayOf(p,t);if(d&&dayIds(p,d).every((_,i)=>isOpt(p,d,i)||lgR(p,t,i)))return ymd(mon(n))}return w<=2?ymd(addD(mon(n),-7)):''}
+function ukStat(m){const e=ymd(addD(pd(m),6)),L=[];for(const p of st.plans)for(const x of dueAll(p))if(x.t>=m&&x.t<=e&&winnerAt(x.t)===p&&!x.mv)L.push({...x,l:((p.log||{})[x.t]||{})[x.i]});
+  const D=L.filter(x=>/[fm]/.test(x.r)),X=hiA().filter(h=>h.d>=m&&h.d<=e&&!h.k),sm={},put=(d,q)=>{for(const[i,v]of Object.entries(q||{}))if(st.inj.some(y=>y.id===i))sm[i]=Math.max(sm[i]??0,v)};
+  for(const x of D)put(x.t,(x.l||{}).sm);for(const h of X)put(h.d,h.sm);
+  const best={},was={},val=([r,k])=>k!=null?k*(1+(r||1)/30):r||0;for(const h of hiA())for(const[i,S]of cArr(h.s)){const B=h.d>=m&&h.d<=e?best:h.d<m?was:null;if(!B)continue;for(const s of S)if(!B[i]||val(s)>val(B[i]))B[i]=s}
+  const pr=Object.keys(best).filter(i=>was[i]&&EX[i]&&(best[i][1]==null)===(was[i][1]==null)&&val(best[i])>val(was[i])).map(i=>({n:EX[i].n,a:setTx([was[i]]),b:setTx([best[i]])})).slice(0,4);
+  const ts=st.goals.flatMap(g=>cArr(g.log).filter(x=>x.d>=m&&x.d<=e).map(x=>({n:tsN(g),v:x.v,s:(gStat(g)||{}).t||''})));
+  return{plan:L.filter(x=>!x.cu).length,gjort:D.filter(x=>!x.cu).length,min:D.reduce((a,x)=>a+((x.l||{}).m||x.M),0)+X.reduce((a,h)=>a+(h.min||0),0),ekstra:X.length+D.filter(x=>x.cu).length,tung:D.filter(x=>(x.l||{}).e===3).length,ukjent:L.filter(x=>!x.r&&!x.cu).length,sm,pr,ts}}
+const ukGet=m=>cArr(st.uker).find(x=>x.u===m);
+function ukCard(){const m=ukMon();if(!m)return'';const U=ukGet(m);if(U&&U.x)return'';const s=ukStat(m);if(!s.plan&&!s.min)return'';const e=addD(pd(m),6),sm=Object.entries(s.sm).filter(([,v])=>v>0).map(([i,v])=>`${esc((st.inj.find(y=>y.id===i)||{}).n)} ${v}`),b=(v,t)=>`<div><b>${v}</b><span>${t}</span></div>`;
+  return`<section class="card adc uks" aria-labelledby="uk-h"><h3 id="uk-h">Uke ${isoW(m)}</h3><p class="small">${esc(rng(m,ymd(e)))}</p><div class="ukt">${b(`${s.gjort} av ${s.plan}`,'økter')}${b(s.min,'minutter')}${sm.length?b(Math.max(...Object.values(s.sm)),'mest smerte'):''}</div>
+  ${s.pr.length?`<p><b>Framgang</b><br>${s.pr.map(x=>`${esc(x.n)}: ${esc(x.a)} → ${esc(x.b)}`).join('<br>')}</p>`:''}${s.ts.length?`<p><b>Tester</b><br>${s.ts.map(x=>`${esc(x.n)}: ${esc(x.v)}. ${esc(x.s)}`).join('<br>')}</p>`:''}${sm.length?`<p><b>Høyeste smerte, 0–10</b><br>${sm.join(', ')}</p>`:''}${s.ukjent?`<p class="small">${s.ukjent} ${s.ukjent===1?'økt er':'økter er'} ikke registrert.</p>`:''}
+  ${U&&U.t?`<p>${esc(U.t)}</p>${cArr(U.v).length?`<p><b>Dette virker</b><br>${U.v.map(esc).join('<br>')}</p>`:''}${U.h?`<p><b>Én endring til neste uke</b><br>${esc(U.h)}</p>`:''}${U.f?U.f.ok?`<p class="chf"><span class="done">✓ ${esc(U.f.tx)}</span></p>`:`<div class="chf"><button data-uk="gjor|${m}">${esc(U.f.tx)}</button></div>`:''}`:coOn()?ui.ukB?coSpin('Coachen ser på uka'):`${ui.ukE?`<p class="khint">${esc(ui.ukE)}</p>`:''}<div class="pills"><button class="btn-acc" data-uk="les|${m}">Få coachens vurdering</button></div>`:''}
+  <div class="pills"><button data-uk="lukk|${m}">Lukk</button></div></section>`}
+async function ukAsk(m){if(!coOn()||ui.ukB)return;ui.ukB=1;ui.ukE='';renderUk();return coLock(async()=>{ui.co={one:1,tx:'Oppsummerer uka'};const s=ukStat(m);
+  try{const j=coJson(await coAsk(`${CORE}\n\n<data>\n${JSON.stringify({...coCtx(coPlan()),de_neste_10_dagene:chDays()})}\n</data>\n\nUke ${isoW(m)}, ${m} til ${ymd(addD(pd(m),6))}, er over. Appen har regnet ut: ${JSON.stringify({planlagte_okter:s.plan,gjort:s.gjort,ikke_registrert:s.ukjent,minutter:s.min,ekstra_okter:s.ekstra,foltes_tung:s.tung,hoyeste_smerte:Object.fromEntries(Object.entries(s.sm).map(([i,v])=>[(st.inj.find(y=>y.id===i)||{}).n,v])),framgang:s.pr,tester:s.ts})}. Tallene vises for personen, så ikke gjenta dem.\n\nOppsummer uka ærlig og vennlig. Pek på det som virker, bare når loggen viser det. Velg så den ene endringen som betyr mest neste uke. Er alt bra, kan endringen være å fortsette likt. Er lite gjort, gjør uka lettere å gjennomføre, og ikke legg til mer.\nEndringen kan ha et forslag appen kan utføre. Bruk ett av disse, eller null:\n${chTypes()}\n\nJSON: {"tekst":"2–3 setninger","virker":["høyst 2 korte setninger, eller tom liste"],"endring":"1–2 setninger: hva og hvorfor","forslag":null}`,'default')),t=cTx(j.tekst,600);if(!t)throw{code:'svar'};
+    st.uker=[...cArr(st.uker).filter(x=>x.u!==m),{u:m,at:new Date().toISOString(),s,t,v:cArr(j.virker).map(x=>cTx(x,200)).filter(Boolean).slice(0,2),h:cTx(j.endring,350),f:chOk(j.forslag)}].slice(-12);save()
+  }catch(e){tkF['u|'+m]=coFail(e,'uke');ui.ukE=ui.coE;ui.coE=''}finally{ui.co=null;coAC=null}}).then(()=>{ui.ukB=0;renderUk();aiPaint()})}
+function renderUk(){setH($('s-uke'),dbDone?ukCard():'')}
+function ukClick(t){const b=t.closest('[data-uk]');if(!b)return false;const[k,m]=b.dataset.uk.split('|'),U=ukGet(m);
+  if(k==='les'){coSt().no=false;delete tkF['u|'+m];ukAsk(m)}
+  else if(k==='lukk'){if(U)U.x=1;else st.uker=[...cArr(st.uker),{u:m,at:new Date().toISOString(),s:ukStat(m),x:1}].slice(-12);save();renderUk()}
+  else if(k==='gjor'&&U&&U.f&&!U.f.ok){const s=chSnap(),e=chDo(U.f);if(e)toastMsg={h:esc(e)};else{U.f.ok=1;chUn={s,u:m,t:U.f.t};save();toastMsg={h:`<b>${esc(U.f.tx)}:</b> ${U.f.t==='vurder'?'vurderingen er i gang.':'gjort.'}`,cun:1}}renderToast();dayRefresh()}
+  return true}
 /* Eget stjernesymbol for Claude-behandling, hake når den er ferdig */
 const AIS='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="k" d="M12 3v18M3 12h18M5.600 5.600l12.800 12.800M18.400 5.600L5.600 18.400"/><path class="h" d="M5 12.500l4.500 4.500L19 7.500"/></svg>';
 const aiA=(k,x)=>{const a=aiSt(k,x);return a?` data-aik="${k}|${esc(x.id)}" data-ais="${a}"`:''};
@@ -2763,15 +2847,17 @@ function aiPaint(){$('status').toggleAttribute('data-ai',!!(ui.co||ui.fuR));for(
 /* Forklaringen over listene */
 const aiLeg=()=>coOn()?'<p class="aileg"><span><i data-ais="no"></i>Ikke vurdert av Claude ennå</span></p>':'';
 /* ---------- Vurdering av mål og av økter Claude ikke har laget selv ---------- */
+const gPrompt=()=>`${CORE}\n\n${coEv()}\n\n<data>\n${JSON.stringify(coCtx(coPlan()))}\n</data>\n\nVurder hvert mål opp mot de andre målene, skadene, nivået, utstyret, tida og fristen. Si hva som skal til, hva som kan stå i veien, og om målet bør justeres eller måles på en annen måte. Mangler det tall, frist eller målemåte som ville gjort målet tydeligere, si hva.\nJSON: {"maal":[{"id":"mål-id","status":"realistisk|krevende|usikkert","tekst":"2–3 setninger","rad":"ett konkret råd, eller tom"}]}\nTa med alle målene.`.replace(/\\\n/g,'\n');
+const rvPrompt=L=>[CORE,coEv(),`<data>\n${JSON.stringify(coCtx(coPlan()))}\n</data>`,`Vurder disse øktene opp mot hele grunnlaget. Du skal ikke lage dem på nytt.\n${L.map(([k,s])=>`${k}: ${s.min} min, sted ${s.loc||'valgfritt'}: ${s.b.map(([t,it])=>`${t}: ${it.map(x=>`${EX[x[0]]?EX[x[0]].n:(exO(x[0])||{}).n||x[0]} ${x[1]}`).join(', ')}`).join('; ')}`).join('\n')}`,`JSON: {"okter":[{"k":"okt1","dom":"passer|juster|unngå","tekst":"2–3 setninger: hva økta gir for målene, hvordan den virker på skadene, og hva som eventuelt bør endres og hvorfor"}]}`].join('\n\n');
 function coGoals(){if(!coOn()||ui.gvB||!st.goals.some(g=>gName(g)))return Promise.resolve();ui.gvB=1;aiPaint();return coLock(async()=>{const sg=gvSig();ui.co={one:1,tx:'Vurderer målene'};
-  try{const j=coJson(await coAsk(`${CORE}\n\n${coEv()}\n\n<data>\n${JSON.stringify(coCtx(coPlan()))}\n</data>\n\nVurder hvert mål opp mot de andre målene, skadene, nivået, utstyret, tida og fristen. Si hva som skal til, hva som kan stå i veien, og om målet bør justeres eller måles på en annen måte. Mangler det tall, frist eller målemåte som ville gjort målet tydeligere, si hva.\nJSON: {"maal":[{"id":"mål-id","status":"realistisk|krevende|usikkert","tekst":"2–3 setninger","rad":"ett konkret råd, eller tom"}]}\nTa med alle målene.`.replace(/\\\n/g,'\n'),'complex')),m={};
+  try{const j=coJson(await coAsk(gPrompt(),'complex')),m={};
     for(const x of cArr(j.maal))if(x&&st.goals.some(g=>g.id===x.id))m[x.id]={s:['realistisk','krevende','usikkert'].includes(x.status)?x.status:'usikkert',t:cTx(x.tekst,500),r:cTx(x.rad,250)};if(!Object.keys(m).length)throw{code:'svar'};for(const g of st.goals)if(gName(g)&&!m[g.id])m[g.id]={s:'usikkert',t:'Claude ga ingen egen kommentar til dette målet.',r:''};st.gv={sg,at:new Date().toISOString(),m};save()
   }catch(e){tkF['g|'+sg]=coFail(e,'mål')}finally{ui.co=null;coAC=null}}).then(()=>{ui.gvB=0;aiIdle('#goal-list',renderGoals);aiPaint()})}
 const aiIdle=(q,f)=>{const a=document.activeElement;if(!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.closest(q)))f()};
 const gvHTML=x=>{const a=aiSt('g',x),r=st.gv&&st.gv.m[x.id];if(!a)return'';return`<div class="kres kai"${aiA('g',x)}><div class="aih"><h4>Vurdering fra Claude</h4></div>${r?`<p><b>${wkCap(r.s)}.</b> ${esc(r.t)}</p>${r.r?`<p>${esc(r.r)}</p>`:''}`:'<p class="small">Målet vurderes sammen med de andre målene, skadene, utstyret og tida di.</p>'}</div>`};
 /* Økter fra regler, faste økter og økter brukeren har laget selv: Claude vurderer dem, men endrer dem ikke */
 function coRev(ids){ids=ids.filter(i=>getS(i)&&!coBusy(i)).slice(0,7);if(!coOn()||!ids.length)return Promise.resolve();ui.coj=[...(ui.coj||[]),...ids];coShow();const nav=ids.map(i=>[i,kbH(getS(i))]);return coLock(async()=>{const sg=coSig();ui.co={one:1,tx:ids.length>1?'Vurderer øktene':'Vurderer økta'};
-  try{const L=ids.map((i,n)=>[`okt${n+1}`,getS(i)]).filter(x=>x[1]),j=coJson(await coAsk([CORE,coEv(),`<data>\n${JSON.stringify(coCtx(coPlan()))}\n</data>`,`Vurder disse øktene opp mot hele grunnlaget. Du skal ikke lage dem på nytt.\n${L.map(([k,s])=>`${k}: ${s.min} min, sted ${s.loc||'valgfritt'}: ${s.b.map(([t,it])=>`${t}: ${it.map(x=>`${EX[x[0]]?EX[x[0]].n:(exO(x[0])||{}).n||x[0]} ${x[1]}`).join(', ')}`).join('; ')}`).join('\n')}`,`JSON: {"okter":[{"k":"okt1","dom":"passer|juster|unngå","tekst":"2–3 setninger: hva økta gir for målene, hvordan den virker på skadene, og hva som eventuelt bør endres og hvorfor"}]}`].join('\n\n'),'default'));let n=0;
+  try{const L=ids.map((i,n)=>[`okt${n+1}`,getS(i)]).filter(x=>x[1]),j=coJson(await coAsk(rvPrompt(L),'default'));let n=0;
     for(const x of cArr(j.okter)){const q=L.find(y=>x&&y[0]===x.k);if(!q||!x.tekst)continue;const id=q[1].id,s=getS(id),h=(nav.find(y=>y[0]===id)||[])[1];if(!s||kbH(s)!==h)continue;const rv={h,sg,at:new Date().toISOString(),v:['passer','juster','unngå'].includes(x.dom)?x.dom:'juster',t:cTx(x.tekst,500)},i=st.saved.findIndex(y=>y.id===id);if(i>=0)st.saved[i]={...st.saved[i],rv};else{st.rv=st.rv||{};st.rv[id]=rv}n++}
     if(!n)throw{code:'svar'};save()
   }catch(e){const c=coFail(e);ids.forEach(i=>tkF['s|'+i+sg]=c)}finally{ui.co=null;coAC=null}}).then(()=>{ui.coj=(ui.coj||[]).filter(i=>!ids.includes(i));coShow()})}
@@ -2789,7 +2875,9 @@ function aiTouch(){sgC=null;requestAnimationFrame(aiPaint);if(!coOn())return;/* 
 function aiTick(){if(!coOn()||!dbDone)return;const C=coSt(),later=n=>{clearTimeout(tkT);tkT=setTimeout(aiTick,n)};if(C.auto===false||C.no||tkF.stop)return;
   const a=document.activeElement;if(C.full&&C.full.st==='run'&&!ui.fuR&&!document.hidden&&!R){if(Date.now()-Date.parse(C.full.at)<864e5)return void fuRun();C.full.st='pause'}
   if(ui.fuR||document.hidden||R||ui.co||ui.con||(ui.coj||[]).length||a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=='checkbox')return later(15e3);
+  if(nWait()||ui.nUse)return later(12e4);
   const sg=coSig();
+  {const m=ukMon(),U=m&&ukGet(m);if(m&&!(U&&(U.t||U.x))&&!tkF['u|'+m]){const s=ukStat(m);if(s.min&&!s.ukjent){if(!aiBud(1))return;return void ukAsk(m)}}}
   const I=st.inj.find(i=>i.n&&aiSt('i',i)==='no'&&!tkF['i|'+i.id+injSig(i)]);if(I){if(!aiBud(1))return;return void injAI(I,1)}
   const N=st.ind.on!==false&&st.ind.log.find(e=>e.on!==false&&aiSt('n',e)==='no'&&!tkF['n|'+e.id]);if(N){if(!aiBud(1))return;return void coNote(N)}
   if(st.goals.some(g=>aiSt('g',g)==='no')&&!tkF['g|'+gvSig()]){if(!aiBud(1))return;return void coGoals()}
@@ -2818,7 +2906,7 @@ async function fuRun(m){if(ui.fuR||!coOn())return;const C=coSt();if(m||!C.full||
   ui.fuR=0;ui.fuS=0;save();fuDraw();aiPaint();const F=coSt().full;if(F&&F.st==='ferdig'&&!$('full')?.open){toastMsg={h:'<b>Vurderingen er ferdig.</b>'+(coDr().length?` Claude har forslag til ${coDr().length===1?'én plan':coDr().length+' planer'}.`:''),fu:1};renderToast()}}
 function fuStop(){ui.fuS=1;ui.coq=[];ui.coX=Date.now();if(coAC)coAC.abort()}
 function fuEl(){let d=$('full');if(!d){d=document.createElement('dialog');d.id='full';d.className='fud';d.setAttribute('aria-labelledby','fu-h');document.body.append(d);d.addEventListener('close',()=>{ui.fuV=null;const C=coOn()?coSt():null;if(C&&C.full&&C.full.st==='ferdig'){delete C.full;save()}});d.addEventListener('click',e=>{const b=e.target.closest('[data-fu]'),k=b?b.dataset.fu:e.target===d?'x':'';if(!k)return;
-  if(k==='x')d.close();else if(k==='valgt')fuRun('alt');else if(k==='v-alt'){ui.fuV=fuBuild().map(fuK);fuDraw()}else if(k==='v-no'){ui.fuV=fuBuild().filter(x=>fuSt(x)==='no').map(fuK);fuDraw()}else if(k==='v-0'){ui.fuV=[];fuDraw()}else if(k==='stop1'){ui.coq=[];ui.coX=Date.now();if(coAC)coAC.abort()}else if(k==='go')fuRun();else if(k==='stop')fuStop();else if(k==='ny'){delete coSt().full;save();fuDraw()}else if(k==='hopp'){const x=(coSt().full||{L:[]}).L.find(y=>y.s==='feil');if(x)x.s='hopp';fuRun()}else if(k==='se'){d.close();const D=coDr();if(D.length)plShow(D[0].id)}})}return d}
+  if(k==='x')d.close();else if(k==='valgt')fuRun('alt');else if(k==='natt')nOrder([...ui.fuV]);else if(k==='nav')nStop();else if(k==='v-alt'){ui.fuV=fuBuild().map(fuK);fuDraw()}else if(k==='v-no'){ui.fuV=fuBuild().filter(x=>fuSt(x)==='no').map(fuK);fuDraw()}else if(k==='v-0'){ui.fuV=[];fuDraw()}else if(k==='stop1'){ui.coq=[];ui.coX=Date.now();if(coAC)coAC.abort()}else if(k==='go')fuRun();else if(k==='stop')fuStop();else if(k==='ny'){delete coSt().full;save();fuDraw()}else if(k==='hopp'){const x=(coSt().full||{L:[]}).L.find(y=>y.s==='feil');if(x)x.s='hopp';fuRun()}else if(k==='se'){d.close();const D=coDr();if(D.length)plShow(D[0].id)}})}return d}
 function fuOpen(){$('stx').hidden=true;const d=fuEl();if(!d.open)d.showModal();fuDraw()}
 const fuPos=F=>{const n=F.L.filter(x=>x.s==='ok'||x.s==='hopp').length;return Math.min(n+1,F.L.length)};
 const fuK=x=>x.k+'|'+x.id;
@@ -2840,9 +2928,10 @@ function fuDraw(){aiPaint();const d=$('full');if(!d||!d.open){clearInterval(fuT)
     +`<div class="pills">${run?'<button data-fu="stop">Sett på pause</button>':F.st==='ferdig'?`${D?'<button class="btn-acc" data-fu="se">Se forslagene</button>':''}<button data-fu="ny">Ny vurdering</button>`:`<button class="btn-acc" data-fu="go">Fortsett</button>${F.L.some(x=>x.s==='feil')?'<button data-fu="hopp">Hopp over steget</button>':''}<button data-fu="ny">Start på nytt</button>`}</div>`;d.scrollTop=y;return}
   const L=fuBuild(),V=fuPick(L),no=L.filter(x=>fuSt(x)==='no').map(fuK),same=(a,b)=>a.length===b.length&&a.every(k=>b.includes(k)),q=(ui.coq||[]).map(i=>st.plans.find(p=>p.id===i)).filter(Boolean);
   d.innerHTML=hd(ui.co?'Claude vurderer':'Hva skal Claude vurdere?')+(ui.co?`<div class="funow"><i class="cosp" aria-hidden="true"></i><div><b>${ui.co.pid?esc(pn(st.plans.find(p=>p.id===ui.co.pid))):ui.injB?esc((st.inj.find(i=>i.id===ui.injB)||{}).n||'Skade'):ui.gvB?'Målene':'Økter og øvelser'}</b><small>${fuNow()}</small>${q.length?`<small>Deretter: ${q.map(p=>esc(pn(p))).join(', ')}</small>`:''}</div><button data-fu="stop1">Avbryt</button></div><h3>Vurder mer</h3>`:'')
-  +`<p>Huk av det du vil ha vurdert. Claude tar det i denne rekkefølgen, så helse og mål er avklart før planene.</p><div class="fuq" role="group" aria-label="Velg raskt"><button data-fu="v-no" aria-pressed="${!!no.length&&same(V,no)}"${no.length?'':' disabled'}>Oransje</button><button data-fu="v-alt" aria-pressed="${V.length===L.length}">Alle</button><button data-fu="v-0" aria-pressed="${!V.length}">Ingen</button></div>`
+  +(nWait()?`<div class="fuo"><p><b>Bestilt til i natt:</b> ${esc(uq(ui.nb.jobs.map(j=>j.navn)).join(', '))}</p><p class="small">Claude starter ${nKl(nNext())}. En ny bestilling erstatter denne.</p><button data-fu="nav">Avbestill</button></div>`:'')
+  +`<p>Huk av én, flere eller alle. Claude tar dem i denne rekkefølgen, så helse og mål er avklart før planene.</p><div class="fuq" role="group" aria-label="Velg raskt"><button data-fu="v-no" aria-pressed="${!!no.length&&same(V,no)}"${no.length?'':' disabled'}>Oransje</button><button data-fu="v-alt" aria-pressed="${V.length===L.length}">Alle</button><button data-fu="v-0" aria-pressed="${!V.length}">Ingen</button></div>`
   +grp(L,x=>`<li><label class="fuc" data-ais="${fuSt(x)}"><input type="checkbox" data-fuv="${esc(fuK(x))}"${V.includes(fuK(x))?' checked':''}><span>${esc(fuName(x))}</span></label></li>`)
-  +`<p class="small">Planer tar lengst tid og bruker mest av Claude-kvoten din.</p><div class="pills"><button class="btn-acc" data-fu="valgt"${V.length?'':' disabled'}>${V.length?`Vurder ${V.length} ${V.length===1?'valgt':'valgte'}`:'Huk av minst én'}</button></div>`;d.scrollTop=y}
+  +`${ui.nE?`<p class="khint" role="alert">${esc(ui.nE)}</p>`:''}<div class="pills"><button class="btn-acc" data-fu="valgt"${V.length?'':' disabled'}>${V.length?`Vurder ${V.length} nå`:'Huk av minst én'}</button>${nOn()?`<button data-fu="natt"${V.length&&!ui.nBusy?'':' disabled'}>${ui.nBusy?'Bestiller …':'Vurder i natt'}</button>`:''}</div><p class="small"><b>Nå:</b> appen må være åpen til det er ferdig.${nOn()?` <b>I natt:</b> starter ${nKl(nNext())}, og du kan lukke appen.`:''} Planer tar lengst tid og bruker mest av Claude-kvoten din.</p>`;d.scrollTop=y}
 document.addEventListener('change',e=>{const b=e.target.closest('[data-fuv]');if(!b)return;const k=b.dataset.fuv,V=fuPick(fuBuild());ui.fuV=b.checked?[...V,k]:V.filter(x=>x!==k);fuDraw();document.querySelector(`#full [data-fuv="${CSS.escape(k)}"]`)?.focus()});
 /* Skyen: kort trykk viser status, hold inne åpner komplett vurdering */
 {const b=$('status');let t=null,held=0;const off=()=>{clearTimeout(t);t=null;b.classList.remove('hld')};
@@ -2870,10 +2959,11 @@ const coNow=()=>{const p=ui.co&&st.plans.find(x=>x.id===ui.co.pid),n=ui.con||1;r
 function coStat(p){const q=(ui.coq||[]).indexOf(p.id),C=coSt();if(ui.co&&ui.co.pid===p.id)return['Vurderes nå','now'];if(ui.con&&q>=0)return[q?`Venter, nummer ${q+1} i køen`:'Neste i køen','que'];if((ui.coEr||{})[p.id])return[ui.coEr[p.id],'err'];if(C.drafts[p.id])return['Forslag klart. Se det og velg om det skal brukes.','rdy'];if(p.ai){const d=coDue(p);return[`Vurdert ${fdl(pd(p.ai.at.slice(0,10)))}.${d?' '+d:''}`,'']}return['','']}
 const coSpin=tx=>`<div class="cospin" role="status"><i aria-hidden="true"></i><div><b>${coNow()}</b><span>${esc(tx)} …</span></div></div><p class="small">Det kan ta noen minutter. <span class="cowk">${coWTx()}</span></p><div class="pills"><button data-co="stop">Avbryt</button></div>`;
 /* Kort øverst i Ukeplan. Vises bare når det er noe å gjøre. */
-function coCard(){if(!coOn())return'';const C=coSt(),p=coPlan();if(ui.co||ui.con||ui.fuR)return'';/* pågående vurdering vises rundt skyen og i planen, ikke her */
+function coCard(){if(!coOn())return'';const n=nCard();return n+(st.natt&&!ui.nUse&&!nWait()?'':coCard0())}
+function coCard0(){const C=coSt(),p=coPlan();if(ui.co||ui.con||ui.fuR)return'';/* pågående vurdering vises rundt skyen og i planen, ikke her */
 {const D=coDr();if(D.length){const x=C.drafts[D[0].id].S.sum;return`<div class="card adc"><h3>${D.length>1?`Claude har forslag til ${D.length} planer`:`Claude foreslår endringer i ${esc(pn(D[0]))}`}</h3><p>${D.length>1?D.map(p=>esc(pn(p))).join('<br>'):esc(x.slice(0,220))+(x.length>220?' …':'')}</p><div class="pills"><button class="btn-acc" data-co="vis">${D.length>1?'Se forslagene':'Se forslaget'}</button></div></div>`}}
   if(ui.coE)return`<div class="card adc"><p>${esc(ui.coE)}</p><div class="pills"><button class="btn-acc" data-co="run">Prøv igjen</button></div></div>`;
-  if(C.no)return`<div class="card adc"><p>Claude har ikke lov til å svare i appen, så ingenting blir vurdert.</p><div class="pills"><button class="btn-acc" data-co="tillat">Prøv igjen</button></div></div>`;if(C.auto!==false&&!aiLeft())return'<p class="small aimx">Dagens automatiske vurderinger er brukt opp. Trykk på symbolet på en økt, plan, skade eller et mål for å vurdere det nå.</p>';return''}
+  if(C.no)return`<div class="card adc"><p>Claude har ikke lov til å svare i appen, så ingenting blir vurdert.</p><div class="pills"><button class="btn-acc" data-co="tillat">Prøv igjen</button></div></div>`;if(C.auto!==false&&!aiLeft())return'<p class="small aimx">Dagens automatiske vurderinger er brukt opp. Trykk på symbolet på en økt, plan, skade eller et mål for å vurdere det nå, eller hold inne på skyen for å bestille til i natt.</p>';return''}
 /* Første del vises, resten foldes ut */
 const coSec=(h,b)=>!b?'':h==='Vurdering'?`<div class="cosum">${b}</div>`:`<details class="cofd" data-key="cs-${esc(h)}"${ui.open['cs-'+h]?' open':''}><summary>${h}</summary>${b}</details>`;
 /* Eldre tekster fra Claude kan begynne med «Uke 1:», regnet fra planens start */
@@ -2892,7 +2982,7 @@ function coBody(A,F,ok,uker,wk,uf){const G=new Map(st.goals.map(g=>[g.id,g])),C=
 function plAI(p){if(!coOn())return'';const D=coSt().drafts[p.id],A=p.ai,I=esc(p.id),q=(ui.coq||[]).indexOf(p.id);
   if(ui.co&&ui.co.pid===p.id)return`<div class="pai">${coSpin(ui.co.tx)}</div>`;
   if(ui.con&&q>=0)return`<div class="pai"><p>Venter på tur. ${q?`${q} ${q===1?'plan':'planer'} foran i køen.`:'Neste i køen.'}</p></div>`;
-  let h=(ui.coEr||{})[p.id]?`<div class="pai"><p class="khint">${esc(ui.coEr[p.id])}</p><div class="pills"><button class="btn-acc" data-co="run|${I}">Prøv igjen</button></div></div>`:'';
+  let h=nHas('p|'+p.id)?`<div class="pai"><p class="small">Bestilt til i natt. Claude starter ${nKl(nNext())}.</p></div>`:(ui.coEr||{})[p.id]?`<div class="pai"><p class="khint">${esc(ui.coEr[p.id])}</p><div class="pills"><button class="btn-acc" data-co="run|${I}">Prøv igjen</button></div></div>`:'';
   if(D)return h+`<div class="pai paid"><h4>Forslag fra Claude</h4><p>Ingenting er endret ennå. ${D.S.faser&&p.type==='lang'?'Forslaget gir nye faser og ':'Forslaget gir '}${Object.keys(D.ok).length} nye økter fra ${fdl(pd(D.f))}.${Object.keys(D.ok).length<D.n?' Resten av dagene beholder øktene de har.':''}</p><div class="pills"><button class="btn-acc" data-co="ja|${I}">Bruk forslaget</button><button data-co="nei|${I}">Behold planen som den er</button></div>${coBody(D.S,D.S.faser&&p.type==='lang'?coPhases(p,D.S.faser):null,Object.entries(D.ok),D.uker,'',D.f)}</div>`;
   if(!A)return h;const f=coFra(p),hh=p.type==='lang'?p.phases[Math.max(0,p.phases.findIndex(x=>f>=x.s&&f<=x.e))]:null,d=coDue(p),k='pai-'+p.id;
   return h+`<details class="pai" data-key="${esc(k)}"${ui.open[k]?' open':''}><summary>Vurdering fra Claude<small>${fdl(pd(A.at.slice(0,10)))}</small></summary>${d?`<p class="khint">${esc(d)} <button class="linkish" data-co="run|${I}">Vurder på nytt</button></p>`:''}${cArr(A.hull).length?`<p class="khint">${A.hull.length===1?'Én dag':A.hull.length+' dager'} i uka har ikke økt fra Claude ennå. <button class="linkish" data-co="hull|${I}">Lag ${A.hull.length===1?'den':'dem'} nå</button></p>`:A.n<A.av?`<p class="small">${A.av-A.n} av ${A.av} dager bruker appens egne økter, fordi forslaget ikke besto kontrollen.</p>`:''}${coBody(A,null,[],(hh?hh.uker:A.uker)||[],p.id,hh?hh.uf:A.fra)}</details>`}
@@ -3826,7 +3916,7 @@ document.addEventListener('click',e=>{
   const mp=t.closest('[data-mkphase]');if(mp){const[id,i]=mp.dataset.mkphase.split('|');const p=st.plans.find(x=>x.id===id),ph=p.phases[+i];
     makeShort({mode:p.mode||'dyn',start:ph.s,days:ph.w*7,loc:p.loc,locs:pLocs(p),fs:[],link:p.id,daily:p.daily!==false,nLong:Math.min(5,p.per),len:p.len||30,lens:p.lens,rest:p.rest||[6],...(p.wk?wkOpt(p.wk):{}),...(ph.ar?{ind:true,ar:[...ph.ar],fs:[]}:{})});renderPlans();showPlan(st.plans[0]?.id);return}
   if(t.closest('[data-runres]')){runBack();return}
-  if(aiClick(t,e)||coClick(t)||effClick(t)||dfClick(t)||tsClick(t)||chClick(t)||spClick(t))return;
+  if(aiClick(t,e)||coClick(t)||effClick(t)||dfClick(t)||tsClick(t)||nClick(t)||ukClick(t)||chClick(t)||spClick(t))return;
   if(wkClick(t))return;
   if(eqClick(t))return;
   if(busyClick(t)||wishClick(t)||swClick(t)||mbClick(t)){e.preventDefault();return}
