@@ -144,6 +144,16 @@ section[data-p]{display:none}section[data-p].on{display:block}
 .chk input{width:22px;height:22px;flex:none;accent-color:var(--acc)}
 .tl{display:flex;height:30px;border-radius:8px;overflow:hidden;margin:12px 0 4px}
 .tl div{border-right:2px solid var(--card);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff}
+.planc>summary{grid-template-columns:minmax(0,1fr) auto!important;align-items:center;gap:4px 10px!important;cursor:pointer}.planc>summary h3{grid-column:1!important;font-size:18px!important;white-space:normal!important;overflow-wrap:anywhere}.planc>summary .chv{grid-column:2;grid-row:1;width:20px;height:20px;stroke:var(--ink);transition:transform .15s}.planc[open]>summary .chv{transform:rotate(180deg)}.planc>summary .pright{min-height:24px}.planc:not([open])>summary .pright>button{display:none}.plb{grid-column:1/-1;margin:4px 0 6px}
+.plb,.arb2 i,.sgl i{display:block;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.plb u,.arb2 u,.sgl u{display:block;height:100%;border-radius:4px;background:var(--acc)}
+.pstg{display:grid;grid-template-columns:repeat(auto-fit,minmax(38px,1fr));gap:4px;margin:12px 0 14px}#plan-list{overflow-anchor:none}.pstg button{display:grid;justify-items:center;align-content:center;min-width:0;min-height:50px;margin:0;padding:4px 0;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);line-height:1.2}.pstg b{font-size:16px}.pstg small{font-size:11px;letter-spacing:-.02em;color:var(--mute);white-space:nowrap}.pstg .fb{background:var(--bg)}.pstg .nu{border-color:var(--acc)}.pstg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--card)}.pstg button[aria-pressed=true] small{color:inherit}
+.pdel h4{margin:0;font-size:19px;color:var(--ink)}.pdel.wk h4{margin:0;font-size:19px;color:var(--ink)}.pdel p{margin:4px 0 10px}.pdel>button{margin:12px 0 0}.planc h5{margin:20px 0 8px;font-size:15px;font-weight:700}
+.phw{display:flex;gap:4px;margin:4px 0 6px}.phw span{flex:1;min-width:0;max-width:84px;display:grid;justify-items:center;padding:6px 0;border-radius:8px;font-size:15px;font-weight:700;line-height:1.2;background:color-mix(in srgb,var(--acc) 38%,var(--card));border:2px solid transparent}.phw small{font-size:10.5px;font-weight:500}.phw .li,.phl i{background:color-mix(in srgb,var(--acc) 12%,var(--card))}.phw .nu{border-color:var(--ink)}.phw .fb{opacity:.6}.phl{display:flex;align-items:center;gap:7px}.phl i{width:14px;height:14px;border-radius:4px;border:1px solid var(--line)}
+.arb2,.sgl,.tsl{list-style:none;margin:0;padding:0;display:grid;gap:8px}.arb2 li{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14.5px;line-height:1.25}.arb2 b{min-width:18px;text-align:right}
+.sgl{gap:14px}.sgl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;font-size:14.5px}.sgl i{grid-column:1/-1}.sgl b,.sgl small:last-child{text-align:right}.sgl small{font-size:12.5px;color:var(--mute)}.tsl li{padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:14.5px}
+.wkm{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:460px}.wkm div{display:grid;justify-items:center;gap:1px}.wkm span{display:flex;align-items:flex-end;width:100%;height:52px;border-radius:8px;background:var(--bg);overflow:hidden}.wkm u{display:block;width:100%;background:color-mix(in srgb,var(--acc) 55%,var(--card))}.wkm b{font-size:14.5px}.wkm small{font-size:12px;color:var(--mute)}
+.plin{margin:18px 0 0;border-top:1px solid var(--line)}.plin>summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0;font-size:15px;font-weight:700;cursor:pointer;list-style:none}.plin>summary::-webkit-details-marker{display:none}.plin[open]>summary .chv{transform:rotate(180deg)}.plin .pills{margin:0 0 8px}.plin p{margin:0 0 10px}.planc>.pai{margin-top:18px}
+@media (min-width:820px){.planc>summary h3{font-size:21px!important}.arb2,.sgl{grid-template-columns:1fr 1fr;column-gap:32px}.tsl{grid-template-columns:1fr 1fr}}
 .phase{border-left:4px solid var(--line);padding:2px 0 2px 12px;margin:16px 0}
 .phase.now{border-left-color:var(--acc)}
 .phase.spec{border-left-color:var(--acc)}
@@ -401,10 +411,10 @@ body.hasbar main{padding-bottom:150px}
 .sess summary:has(.ltools){grid-template-columns:minmax(0,1fr) auto auto;column-gap:8px}.sess summary:has(.ltools) h3{font-size:19px}.sess summary:has(.ltools) .min{font-size:16px}
 .dc,.thead{display:none!important}
 @media (min-width:820px){.dc{display:block!important}.thead{display:flex!important;align-items:center;gap:2px;margin:4px 0 6px}.thead>div{flex:1;min-width:0;display:grid;gap:16px;padding:0 13px;font-size:12.5px;font-weight:600;color:var(--mute)}.thead>i{flex:none;width:42px}
-.rw .irow.tg,.rw .irow.ti{display:grid;gap:16px;align-items:center;padding:10px 12px;min-height:52px}
-.tg>div,.irow.tg{grid-template-columns:28px 62px minmax(0,2.2fr) minmax(0,1.3fr) minmax(0,1.2fr) minmax(0,2fr) 16px}.ti>div,.irow.ti{grid-template-columns:28px minmax(0,1.2fr) 92px minmax(0,2fr) minmax(0,2fr) 16px}
-.irow.tg b,.irow.ti b{white-space:normal;font-size:15px;line-height:1.3}.irow.tg b small{display:none}.irow.tg em{justify-self:start}.irow.ti>i.lg{display:none}.irow .ist{display:flex;align-items:center;gap:7px;color:var(--ink)}.ist .lg{flex:none}
-.irow.tg>span,.irow.ti>span{font-size:13.5px;line-height:1.35;white-space:normal;color:var(--ink)}.irow .dc.txt{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}.due small{display:block;font-size:12.5px;color:var(--mute)}
+.rw .irow.tg{display:grid;gap:16px;align-items:center;padding:10px 12px;min-height:52px}
+.tg>div,.irow.tg{grid-template-columns:28px 62px minmax(0,2.2fr) minmax(0,1.3fr) minmax(0,1.2fr) minmax(0,2fr) 16px}
+.irow.tg b{white-space:normal;font-size:15px;line-height:1.3}.irow.tg b small{display:none}.irow.tg em{justify-self:start}
+.irow.tg>span{font-size:13.5px;line-height:1.35;white-space:normal;color:var(--ink)}.irow .dc.txt{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}.due small{display:block;font-size:12.5px;color:var(--mute)}
 .card.inj{max-width:860px}}
 .hdel *{pointer-events:none}
 .sds{margin-top:10px;display:grid;gap:6px}.sdr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center}.sdr>span{font-size:14.5px}.inj .sds .sdr label{display:flex;flex-direction:row;align-items:center;gap:8px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;margin:0;font-size:15px;color:var(--ink)}.inj .sds .sdr label:has(:checked){border-color:var(--acc);background:var(--acc2)}.inj .sds .sdr input{flex:none;min-width:20px;padding:0;width:20px;height:20px;margin:0;accent-color:var(--acc)}
@@ -424,7 +434,7 @@ button.hdel.hold{background-image:linear-gradient(color-mix(in srgb,var(--bad) 5
 .garb{margin-top:12px}.gacs{display:grid;gap:6px;margin-top:6px}.gac{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:4px 4px 4px 12px;min-height:46px}.gac>span{flex:1;min-width:0}.gac b{display:block;font-size:14.5px}.gac small{display:block;font-size:12.5px;color:var(--mute)}.gac button{border:0;background:transparent;font-size:20px;min-width:42px;min-height:42px;color:var(--mute)}.gadd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.gadd select{min-height:44px;max-width:100%}
 .ftabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.ftabs button{border:0;border-radius:9px;background:transparent;color:var(--mute);min-height:42px;padding:6px 4px;font-size:14px;font-weight:600}.ftabs button[aria-selected=true]{background:var(--acc);color:#fff}
 @media (min-width:820px){.garea.garea{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px}.garea .ga{margin:0}}
-.garea{display:grid;gap:6px}.fopt.ga{border:1.5px solid var(--line);background:var(--card);padding:8px 12px}.fopt.ga[aria-checked=true]{border-color:var(--acc);background:var(--acc2)}.ga .ft{min-width:0}.ga b{display:block;font-size:15px}.ga small{display:block;font-size:12.5px;line-height:1.35;color:var(--mute)}.ga .cb{flex:none}.gall{display:flex;justify-content:space-between;margin-top:8px}
+.garea{display:grid;gap:6px}.folt{margin:10px 2px 0!important}.folb{margin-top:4px}.folm{margin-top:10px}.folm>.folt{margin:0 2px 8px!important}.fopt.ga{border:1.5px solid var(--line);background:var(--card);padding:8px 12px}.fopt.ga[aria-checked=true]{border-color:var(--acc);background:var(--acc2)}.ga .ft{min-width:0}.ga b{display:block;font-size:15px}.ga small{display:block;font-size:12.5px;line-height:1.35;color:var(--mute)}.ga .cb{flex:none}.gall{display:flex;justify-content:space-between;margin-top:8px}
 .srate{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}.srl{font-weight:600;font-size:14.5px}
 .fb,.indin{flex:1 1 100%;display:grid;gap:8px}.fb label,.indin label{font-size:14.5px;font-weight:600}.fb p,.indin p{margin:0}
 .indin,.indsum{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px;margin-top:8px}.indsum h4,.indlh{margin:0 0 6px;font-size:16px}.indlh{margin:16px 2px 8px}
@@ -440,7 +450,7 @@ button.hdel.hold{background-image:linear-gradient(color-mix(in srgb,var(--bad) 5
 .cospin{display:flex;gap:12px;align-items:center;margin-bottom:8px}.cospin i{width:26px;height:26px;flex:none;border-radius:50%;border:3px solid var(--line);border-top-color:var(--acc);animation:cosp 1s linear infinite}.cospin b,.cospin span{display:block}.cospin span{color:var(--mute);font-size:14.5px}@keyframes cosp{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){.cospin i{animation-duration:4s}}
 .cot{display:grid;grid-template-columns:minmax(0,1fr) 84px auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.cot b,.cot .small{display:block}.cot input{width:84px;min-height:44px}.cot button{min-height:44px;padding:0 12px}.cosw{display:flex;gap:14px;align-items:flex-start;justify-content:space-between}
 .cor{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;margin:0 0 8px;padding:4px 10px 4px 0}.cor label{flex:1;min-width:0;display:flex;gap:12px;align-items:center;min-height:52px;padding:6px 0 6px 12px;cursor:pointer}.cor input{width:22px;height:22px;flex:none;accent-color:var(--acc)}.cor b,.cor small{display:block}.cor small{color:var(--mute);font-size:14px;line-height:1.35;margin-top:2px}.cor>button{min-height:44px;padding:0 14px}.cor.now{background:color-mix(in srgb,var(--cl) 10%,transparent)}.cor.now small{color:inherit;font-weight:600}.cor .cosp{display:inline-block;width:13px;height:13px;margin-right:6px;vertical-align:-1px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--acc);animation:cosp 1s linear infinite}.fopt.ga[aria-checked=true],.fbtn[aria-pressed=true],.gpo button[aria-pressed=true]{border-color:var(--ink)!important;box-shadow:none!important}
-.ex .dkm{flex:none;margin:0;color:var(--mute)}.linkish.dka{padding:4px 6px;font-size:13.5px;min-height:28px}.exb .exr .exa{margin-left:auto}.dfr{grid-template-columns:1fr 1fr!important}.dfk{display:inline-flex;align-items:center;justify-content:center;gap:7px}.dfk svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.dfb .dfk[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--card);font-weight:700}.dfb .dfk.en{min-height:44px;padding:0 16px;margin:0}.dfb .dft{margin:8px 0 0}
+.ex .dkm{flex:none;margin:0;color:var(--mute)}.linkish.dka{padding:4px 6px;font-size:13.5px;min-height:28px}.exb .exr .exa{margin-left:auto}.pick.dko svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.dayx .sct .pick.dko[aria-pressed=true]{background:var(--ink);color:var(--card)}
 .exa{display:inline-flex;gap:6px;justify-self:end}.thb.dkb[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--card)}.dkm{display:inline-block;width:18px;height:18px;margin-left:6px;vertical-align:-3px}.dkm svg,.dks svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.dks{display:grid;justify-items:start;gap:8px;margin:0 0 14px}.dks p .linkish{padding:0 2px;font-size:inherit}.dks button{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:46px;margin:0;border-radius:12px;font-weight:600}.dks button svg{width:21px;height:21px}.dks button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--card)}.dks p{margin:0!important}@media(max-width:480px){.fbar .lcnt{padding:0 9px;gap:5px}.fbar .lcnt svg{flex:none;width:18px;height:18px}}
 .ex-card .thx{justify-self:end}@media(max-width:480px){.ex-card{grid-template-columns:minmax(0,1fr) auto!important}.ex-card .thx{order:0}}
 .lcnt{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:12px;font-weight:600}.lcnt svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}.lcnt.dn svg{transform:rotate(180deg)}.lcnt[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--card)}
@@ -525,7 +535,7 @@ main:has(section.on[data-sub=individ]){padding-top:10px;padding-bottom:8px}main:
 .sth{margin:0;font-size:13.5px;line-height:1.4;color:var(--mute)}.ist.aktiv{background:#c81e25;color:#fff}.ist.vond{background:#b9500a;color:#fff}.ist.forsiktig{background:#f2c200;color:#111}.ist.bedring{background:#cfe89a;color:#1c2b00}.adv{font-size:13.5px;line-height:1.4;color:light-dark(#8a3b00,#ffbe8a)}
 .fl{font-size:14.5px;font-weight:600}.arl{margin:0}.arl b{font-size:15.5px}
 .ipo button{min-height:38px;padding:4px 12px;font-size:14px}
-.irow b small{display:block;font-weight:400;font-size:12.5px;line-height:1.25;color:var(--mute);overflow:hidden;text-overflow:ellipsis}.irow.gr{min-height:38px;padding-top:4px;padding-bottom:4px;margin-bottom:4px}.irow.gr b{line-height:1.2;font-size:14.5px}
+.irow b small{display:block;font-weight:400;font-size:12.5px;line-height:1.25;color:var(--mute);overflow:hidden;text-overflow:ellipsis}.irow.gr{min-height:44px;padding-top:8px;padding-bottom:8px}.irow.gr b{line-height:1.3;font-size:15px;white-space:normal;overflow:visible;overflow-wrap:anywhere}.irow.gr b small{overflow:visible;font-size:13px;line-height:1.35;margin-top:1px}.thead.tg>i{display:none}
 .goal{gap:14px}.gsum{margin:0;padding:10px 12px;border-radius:10px;background:light-dark(#eaf3fd,#1b2c3f);font-size:14.5px;line-height:1.4}.gst{display:grid;gap:6px;min-width:0}.goal label,.gl{font-size:14.5px!important;font-weight:600;color:var(--ink)!important}.goal label input{font-weight:400}
 .optl,.reql{font-style:normal;font-weight:500;font-size:12px;color:var(--mute);margin-left:4px}.reql{color:light-dark(#b03a00,#ff9a66);font-weight:700}.gh{margin:0;font-size:13px;line-height:1.4;color:var(--mute)}.gerr{margin:0;font-size:13.5px;font-weight:600;color:light-dark(#a8161b,#ff9a9d)}.gerr[hidden]{display:none}
 .gpri{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.gpri button{padding:0;font-weight:700}.gpri button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}.gends{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
@@ -539,6 +549,12 @@ main:has(section.on[data-sub=individ]){padding-top:10px;padding-bottom:8px}main:
 .mus>*{fill:light-dark(#d6e8fa,#24425f);stroke:light-dark(#86b4e3,#4f7fae);stroke-width:.8}
 .mus>.mx{fill:light-dark(#b2d3f3,#2d5277)}
 .det path{fill:none;stroke:light-dark(#86b4e3,#4f7fae);stroke-width:.8;stroke-linecap:round}
+.injw{display:grid;gap:14px}.injf{padding:12px;margin:0;min-width:0}.injh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 2px 8px}.injh b{font-size:18px;flex:none;max-width:50%}.injh span{font-size:13px;line-height:1.3;color:var(--mute);text-align:right;max-width:190px}
+#inj-fig .figs{justify-content:space-evenly}/* figuren gir plass til radene under, så alle skadene vises uten rulling */#inj-fig .figs svg{height:min(88vw,clamp(200px,calc(100dvh - 292px - var(--n,3)*50px),420px));width:auto;max-width:42vw;overflow:visible}#inj-fig .spot text{font-size:17px;font-weight:700;text-anchor:middle;fill:#111;pointer-events:none}#inj-fig .spot.aktiv text,#inj-fig .spot.bra text{fill:#fff}#inj-fig .spot.dim{opacity:.5}#inj-fig .spot:focus{outline:none}#inj-fig .spot:focus-visible .core{stroke:var(--acc);stroke-width:4}#inj-fig .spot.sel .core{stroke:var(--ink);stroke-width:3}#inj-fig .ring[hidden]{display:none}#inj-fig .ring{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:6 5}
+#inj-ipe{display:grid;gap:10px;margin:10px 0 0;padding:12px;border-radius:12px;background:var(--bg)}#inj-ipe[hidden]{display:none}#inj-ipe p{margin:0}
+.inr{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px;color:#111;background:#f2c200}.inr.aktiv{background:#d11f25;color:#fff}.inr.vond{background:#ee6a10}.inr.bedring{background:#94c832}.inr.bra{background:#1a7f3f;color:#fff}
+.irow.ij{padding:8px 12px;min-height:46px}.injm{margin-top:4px}.irow.ij b{white-space:normal;overflow:visible;line-height:1.3;font-size:16px}.irow.ij b small{font-size:13.5px;line-height:1.4;margin-top:2px;overflow:visible}.irow.ij .ist{font-weight:600;color:var(--ink)}
+@media (min-width:820px){#inj-fig .figs svg{height:420px!important}.injw{grid-template-columns:minmax(0,440px) minmax(0,1fr);align-items:start}}
 .spot{cursor:pointer}.spot .core{fill:#e0262b}.spot .halo{fill:#e0262b;opacity:.28}
 .spot.vond .core{fill:#ee6a10}.spot.vond .halo{fill:#ee6a10;opacity:.28}.spot.forsiktig .core{fill:#f2c200}.spot.forsiktig .halo{fill:#f2c200;opacity:.35}.spot.bedring .core{fill:#94c832}.spot.bedring .halo{fill:#94c832;opacity:.3}.spot .core{stroke:#fff;stroke-width:1.5}
 .spot.bra .core{fill:#1f9d4d}.spot.bra .halo{fill:#1f9d4d;opacity:.25}
@@ -581,9 +597,9 @@ main:has(section.on[data-sub=individ]){padding-top:10px;padding-bottom:8px}main:
   <div class="card indiv"><div id="prof-top"></div><div id="body-fig"></div><div id="prof"></div><div id="ipe" hidden></div></div>
   </div>
   <div data-ip="skader" hidden>
-  <p class="small ihint">Mest alvorlig øverst. Trykk for å endre.</p>
-  <div id="inj-list"></div>
-  <button class="btn-acc" id="inj-add">Legg til skade</button>
+  <div class="injw"><div class="card injf"><div id="inj-fig"></div><div id="inj-ipe" hidden></div></div>
+  <div><div id="inj-list"></div>
+  <button class="btn-acc" id="inj-add">Legg til skade</button></div></div>
   </div>
   <div data-ip="mal" hidden>
   <p class="small ihint">1 er viktigst. Trykk på et mål for å endre det.</p>
@@ -1322,6 +1338,8 @@ function kgEst(e,old,dose,l){if(!mbHasKg(e))return null;const own=lastKg(e.id);i
 function kgDose(d,old,e,l){d=String(d);const k=kgEst(e,old,d,l),so=(d.match(/,\s*så .*$/)||[''])[0],A=d.replace(/,\s*så .*$/,'').split(' · ').filter((x,i)=>!i||!/\d\s*kg\b/.test(x));if(!k)return[A.join(' · ')+so,''];A.splice(1,0,`${k.s==='sist'||k.s==='plan'?'':'ca. '}${kg(k.v)} kg`);return[A.join(' · ')+so,k.s]}
 const KGT={sist:'Vekta er den du brukte sist.',plan:'Vekta er den øktene dine ellers starter med.',claude:'Vekta er et forslag fra Claude. Du skal ha 2–3 reps igjen.',anslag:'Vekta er anslått litt lavt. Du skal ha 2–3 reps igjen.'};
 const dkFix=(r,id,dose,s,E,pool,used,l)=>{if(!dkEx(id)&&!(r.e&&dkEx(r.e.id)))return r;const x=dkSub(EX[id]?id:r.e.id,s,E,pool,used,l),e=EX[id]||r.e;if(!x)return{...r,dose,flag:'indiskré, men fant ingen god erstatning',keep:1};used.add(x.c.id);const[d2,ks]=kgDose(dkDose(dose,e,x.c),mbHasKg(e)&&kgLo(dose)!=null?{...e,_k:kgLo(dose)}:e,x.c,l);return{e:x.c,from:e,why:'indiskré',ai:x.ai,dose:d2,ks,...(r.man?{man:1}:{})}};
+/* Øyet i en åpnet økt i Coach og Plan, ved siden av klokka. Fra ui.po: plan|dato|økt */
+function dkPick(s){const[a,d,sid]=String(ui.po||'').split('|'),p=st.plans.find(x=>x.id===a);let k='lib|'+s.id;if(p){const D=dayOf(p,d),i=D?dayIds(p,D).indexOf(sid):-1;if(i<0)return'';k=`dag|${a}|${d}|${i}`}const on=isDk(s),t=on?'Diskré økt. Trykk for å slå av':'Gjør økta diskré';return`<button class="pick dko" data-dks="${esc(k)}" aria-pressed="${on}" aria-label="Diskré økt" title="${t}">${DKI}</button>`}
 /* Bryteren i redigeringen. k = hvor: lib|økt, dag|plan|dato|nr eller mb */
 const dkSw=(on,k,tx)=>`<div class="dks"><button data-dks="${esc(k)}" aria-pressed="${on}">${DKI}<span>Diskré økt</span></button><p class="small">${tx}</p></div>`;
 function dkTxt(s){const n=uq(s.b.flatMap(b=>b[1].map(x=>x[0]))).filter(dkEx).length,N=Object.keys(st.dk||{}).length;return!N?'Du har ikke merket noen øvelser som indiskré ennå. Åpne økta, trykk på en øvelse og så på øyet, eller gjør det under Bibliotek → Øvelser.':isDk(s)?n?`${n===1?'Én øvelse er byttet':n+' øvelser er byttet'} ut med ${n===1?'en diskré':'diskré'}.`:'Økta har ingen indiskré øvelser.':n?`${n===1?'Én øvelse':n+' øvelser'} blir byttet ut.`:'Økta har ingen indiskré øvelser.'}
@@ -1339,7 +1357,7 @@ function dkAsk(b,id){const c=b.closest('.sess[data-key]'),k=c&&c.dataset.key;if(
 function dkClick(t,ev){let b=t.closest('[data-dkx]');
   if(b){if(b.closest('summary')&&ev)ev.preventDefault();const id=b.dataset.dkx,inS=b.closest('.sess[data-key]');st.dk={...(st.dk||{})};if(st.dk[id])delete st.dk[id];else st.dk[id]=1;ui.repD=(ui.repD||[]).filter(x=>x!==id);save();coRep();if(inS&&st.dk[id])dkAsk(b,id);if(ui.tab==='ovelser')renderLib();else if(ui.tab==='okter')renderSessions();if(ui.tab==='plan'){dayRefresh();if(ui.genIds)renderGen()}[...document.querySelectorAll(`[data-dkx="${CSS.escape(id)}"]`)].find(x=>x.getClientRects().length)?.focus({preventScroll:true});return true}
   if(t.closest('[data-dkf]')){ui.lf.dk=!ui.lf.dk;ui.libN=40;renderLib();return true}
-  b=t.closest('[data-dks]');if(!b)return false;const K=b.dataset.dks,[k,a,d,i]=K.split('|'),set=dkSet;if(toastMsg&&toastMsg.dk){toastMsg=null;renderToast()}
+  b=t.closest('[data-dks]');if(!b)return false;if(b.closest('summary')&&ev)ev.preventDefault();const K=b.dataset.dks,[k,a,d,i]=K.split('|'),set=dkSet;if(toastMsg&&toastMsg.dk){toastMsg=null;renderToast()}
   if(k==='mb'){const m=mbD();if(m.dk)delete m.dk;else m.dk=1;save();renderMB()}
   else if(k==='lib'){const s=getS(a);if(s){set(s,!isDk(s));save();coRep();if(ui.tab==='plan')dayRefresh();else renderSessions()}}
   else{const p=st.plans.find(x=>x.id===a),D=p&&dayOf(p,d),s=D&&getS(dayIds(p,D)[+i]);if(!s)return true;const base=getS(D.it[+i]);
@@ -1378,9 +1396,10 @@ function sessCard(s,p,key,extra='',loc=ui.loc,lock=false,adj=null,tools='',panel
   p=applyAdj(p,adj);
   const open=ui.open[key]?' open':'',pk=!!ui.picks[x.id],sl=shownLoc(s,loc,lock,p),reh=String(s.id).startsWith('rehab-'),onw=x.garmin&&!pk;
   const pick=`<button class="pick${onw?' onw':''}" data-pick="${esc(x.id)}" data-ploc="${esc(loc)}" data-plock="${lock?1:0}" data-padj="${adj?esc(JSON.stringify(adj)):''}" aria-pressed="${pk}" aria-label="${pk?'Valgt for klokka':onw?'Ligger på klokka. Send på nytt':'Send til klokka'}" title="${pk?'Valgt for klokka':onw?'Ligger på klokka. Trykk for å sende på nytt':'Send til klokka'}">${pickHTML(pk)}</button>`;
+  const dkO=po&&!reh?dkPick(s):'';
   /* Under en dag i planen står navn, varighet og sted alt på dagen, så de gjentas ikke her */
   const ic=reh?`<small>${esc(sessTxt(s,loc,lock,p))}</small>`:`${po?'':`<span class="micons pl">${mi(locIcon(sl),LN(sl))}</span>`}${po?'':`<span class="sff">${esc(sfN(s))}</span>`}`;
-  return`<details class="card sess" data-key="${esc(key)}"${aiA('s',s)}${open}><summary class="sc"><div class="sch"><div><h3${po?' class="sr"':''}>${esc(s.n)}${po?'':dkMark(s)}</h3><div class="sci">${ic}${tools}</div></div><div class="sct">${po?pick:''}${aiB('s',x)}${top}</div></div><div class="scb">${durHTML(s,x,mk,key,loc,lock,adj,!!m)}${po?'':pick}</div>${adj?`<p class="scn">${esc(adj.t)}</p>`:''}</summary>${panel}${x.mini&&!x.hv?`<p class="scn">${miniNote(s)}</p>`:''}${rvHTML(x)}${x.hv?`<p class="hvp"><b>${x.mini?'Dette er beholdt':'Hvorfor denne økta'}</b><br>${esc(x.hv)}</p>`:''}${p.b.map(([h,it])=>`<div class="block"><h4>${esc(blT(h,it))}</h4>${it.map(exRow).join('')}</div>`).join('')}${x.mini?'':sessRateHTML(s,key)}${extra}</details>`;
+  return`<details class="card sess" data-key="${esc(key)}"${aiA('s',s)}${open}><summary class="sc"><div class="sch"><div><h3${po?' class="sr"':''}>${esc(s.n)}${po?'':dkMark(s)}</h3><div class="sci">${ic}${tools}</div></div><div class="sct">${dkO}${po?pick:''}${aiB('s',x)}${top}</div></div><div class="scb">${durHTML(s,x,mk,key,loc,lock,adj,!!m)}${po?'':pick}</div>${adj?`<p class="scn">${esc(adj.t)}</p>`:''}${dkO&&isDk(s)?`<p class="scn" role="status">${dkTxt(s).replace('Åpne økta, trykk','Trykk')}</p>`:''}</summary>${panel}${x.mini&&!x.hv?`<p class="scn">${miniNote(s)}</p>`:''}${rvHTML(x)}${x.hv?`<p class="hvp"><b>${x.mini?'Dette er beholdt':'Hvorfor denne økta'}</b><br>${esc(x.hv)}</p>`:''}${p.b.map(([h,it])=>`<div class="block"><h4>${esc(blT(h,it))}</h4>${it.map(exRow).join('')}</div>`).join('')}${x.mini?'':sessRateHTML(s,key)}${extra}</details>`;
 }
 
 /* ---------- Fokussymboler: helfigur med markerte muskelgrupper ---------- */
@@ -1851,10 +1870,10 @@ function goalPhases(o,from,k0){
 }
 /* Delmål: jevn framgang fra nivået i dag til målet, vist for kommende faser. Bare når begge er tall. */
 const numOf=v=>{const t=String(v||'').trim(),m=t.match(/^(\d+):(\d\d)$/);if(m)return{x:+m[1]*60+ +m[2],t:1};const n=t.match(/^(\d+(?:[.,]\d+)?)/);return n?{x:+n[1].replace(',','.'),dec:(n[1].split(/[.,]/)[1]||'').length,u:t.slice(n[1].length)}:null};
-function subGoals(p,ph){const today=ymd(new Date());if(ph.e<today)return[];
+function subGoals(p,ph,raw){const today=ymd(new Date());if(ph.e<today)return[];
   return gSorted().filter(g=>g.f&&g.f>today&&ph.s<=g.f&&goalAr(g).some(k=>!p.opt||p.opt.all||(p.opt.ar||[]).includes(k))).map(g=>{const a=numOf(g.na),b=numOf(g.mal);if(!a||!b||a.x===b.x||!!a.t!==!!b.t)return null;
     const s=g.nd&&g.nd>p.start?g.nd:p.start,q=clamp((pd(ph.e<g.f?ph.e:g.f)-pd(s))/Math.max(1,pd(g.f)-pd(s)),0,1),v=a.x+(b.x-a.x)*q;
-    return`${g.n}: ${b.t?`${Math.floor(Math.round(v)/60)}:${pad(Math.round(v)%60)}`:v.toFixed(Math.max(a.dec,b.dec)).replace('.',',')+(b.u||gUnit(g,g.mal))}`}).filter(Boolean)}
+    const V=`${b.t?`${Math.floor(Math.round(v)/60)}:${pad(Math.round(v)%60)}`:v.toFixed(Math.max(a.dec,b.dec)).replace('.',',')+(b.u||gUnit(g,g.mal))}`;return raw?{n:g.n,v:V,q,na:g.na,mal:g.mal}:`${g.n}: ${V}`}).filter(Boolean)}
 /* Uka i planen som er lett i denne fasen: hver fjerde uke regnet fra planstart */
 /* Lette uker i fasen, som kalenderuker. Leses av fra den samme justeringen øktene får. */
 function lightWk(p,h){const L=[];for(let d=pd(h.s);ymd(d)<=h.e;d=addD(mon(d),7)){const a=adjFor(p,ymd(d));if(a&&a.l)L.push(isoW(d))}return uq(L).join(', ')}
@@ -2085,7 +2104,7 @@ function todHTML(p,d,row,src){const now=new Date(),real=p.id!=='fri',ids=real?da
   else if(!L.length)b=`<p class="todw">${d.r?'Kroppen bygger seg opp når den hviler.':''} ${esc(nx)}</p>`;
   else if(!x)b=`<p class="todw"><b>${L.some(y=>/[fm]/.test(y.r))?'Ferdig for i dag. Bra jobbet!':'Ikke gjort i dag.'}</b> ${esc(nx)}</p>`;
   else{const w=whyS(x.s);if(w)b=`<p class="todw">${esc(w)}</p>`}
-  if(x){const F=real&&(p.df||{})[d.d],M=F&&F.m&&F.i===x.i&&x.s.min>MINI?getS('mini~'+x.id):null,full=x;if(M)x={...x,id:'mini~'+x.id,s:M};const lock=p.mode==='lock',sl=full.s.loc||p.loc,adj=real&&!M?adjFor(p,d.d):null,k=real?`d:${p.id}|${d.d}|${full.id}`:'s-'+x.id;if(plan(x.s,sl,lock))b+=`<button class="btn-acc todg" data-start="${esc(x.id)}" data-skey="${esc(k)}" data-sloc="${esc(sl)}" data-slock="${lock?1:0}" data-sadj="${adj?esc(JSON.stringify(adj)):''}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12.500-7.500z"/></svg>${runIs(x.id,k)?'Fortsett':'Start'} ${M?'kortversjonen':L.length>1?esc(x.s.n):'økta'}</button>`;if(!runIs(x.id,k))b+=real?dfHTML(p,d.d,full,F):`<div class="dfb">${dfDk(x.s,'lib|'+x.id,1)}${dfDt(x.s)}</div>`}
+  if(x){const F=real&&(p.df||{})[d.d],M=F&&F.m&&F.i===x.i&&x.s.min>MINI?getS('mini~'+x.id):null,full=x;if(M)x={...x,id:'mini~'+x.id,s:M};const lock=p.mode==='lock',sl=full.s.loc||p.loc,adj=real&&!M?adjFor(p,d.d):null,k=real?`d:${p.id}|${d.d}|${full.id}`:'s-'+x.id;if(plan(x.s,sl,lock))b+=`<button class="btn-acc todg" data-start="${esc(x.id)}" data-skey="${esc(k)}" data-sloc="${esc(sl)}" data-slock="${lock?1:0}" data-sadj="${adj?esc(JSON.stringify(adj)):''}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12.500-7.500z"/></svg>${runIs(x.id,k)?'Fortsett':'Start'} ${M?'kortversjonen':L.length>1?esc(x.s.n):'økta'}</button>`;if(real&&!runIs(x.id,k))b+=dfHTML(p,d.d,full,F)}
   return`<section class="card tod" aria-labelledby="tod-h"><div class="todh"><h3 id="tod-h">I dag</h3><span>${esc(['søndag','mandag','tirsdag','onsdag','torsdag','fredag','lørdag'][now.getDay()]+' '+dmo(now))}</span></div>${real||x?row:''}${real?tsHTML():''}${b}</section>`}
 /* ---------- Tester og målkurver ----------
    Mål med tall testes hver fjerde uke. Første test en uke etter planstart. Hopp og kast, repetisjoner og tid får hver sin dag, med minst én dag imellom, på dager med trening.
@@ -2121,10 +2140,9 @@ function gCurve(g){if(!tsOk(g))return'';const P=gPts(g),s=gStat(g),W=tsWait(g),n
    st.form = [{d,k,v}] de siste 60 meldingene, som Claude leser. */
 const DFN={tid:'Dårlig tid',sliten:'Sliten',vondt:'Vondt i dag'};
 function dfTx(F){return F.k==='tid'?F.m?'Kortversjonen er valgt for i dag.':F.l?'Kortere økt i dag: én runde mindre.':`Ny økt på ${F.v} minutter for i dag.`:F.k==='sliten'?'Lettere økt i dag: én runde mindre. Stopp hvert sett med 3 reps igjen.':`Tilpasset i dag, så dette stedet ikke belastes: ${esc((ARN[F.v]||'').toLowerCase())}. Stopp hvis smerten øker.`}
-const dfDk=(s,k,en)=>`<button class="dfk${en?' en':''}" data-dks="${esc(k)}" aria-pressed="${isDk(s)}">${DKI}Diskré</button>`,dfDt=s=>isDk(s)?`<p class="small dft">${dkTxt(s)}</p>`:'';
-function dfHTML(p,t,x,F){const k=esc(`${p.id}|${t}|${x.i}`);if(F&&F.i===x.i)return`<div class="dfb"><p class="small" role="status">${dfTx(F)} <button class="linkish" data-df="${k}|av">Angre</button></p>${dfDk(x.s,`dag|${p.id}|${t}|${x.i}`,1)}${dfDt(x.s)}</div>`;
+function dfHTML(p,t,x,F){const k=esc(`${p.id}|${t}|${x.i}`);if(F&&F.i===x.i)return`<div class="dfb"><p class="small" role="status">${dfTx(F)} <button class="linkish" data-df="${k}|av">Angre</button></p></div>`;
   const o=ui.dfo,own=uq(st.inj.filter(i=>i.s!=='bra').flatMap(areasOf)),A=[...own,...Object.keys(ARN).filter(a=>!own.includes(a))],T=x.s.min>MINI?LENS.filter(m=>m<x.s.min):[10];
-  return`<div class="dfb"><p class="small">Passer ikke økta i dag?</p><div class="dfr">${Object.entries(DFN).map(([q,n])=>`<button data-df="${k}|q|${q}" ${q==='sliten'?'':`aria-expanded="${o===q}"`}>${n}</button>`).join('')}${dfDk(x.s,`dag|${p.id}|${t}|${x.i}`)}</div>${dfDt(x.s)}${o==='tid'?`<div class="dfp"><p><b>Hvor lang tid har du?</b></p><div class="pills">${T.map(m=>`<button data-df="${k}|tid|${m}">${m} min</button>`).join('')}<button data-df="${k}|fri">Ingen tid i dag</button></div></div>`:o==='vondt'?`<div class="dfp"><p><b>Hvor er det vondt?</b> Økta tilpasses, så stedet ikke belastes.</p><div class="pills">${A.map(a=>`<button data-df="${k}|vondt|${a}">${ARN[a]}</button>`).join('')}<button data-df="${k}|fri">Ta fri i dag</button></div><p style="margin:10px 0 0">Er smerten kraftig eller kom den plutselig, eller har du hevelse, nummenhet eller kraftsvikt? Hopp over økta og snakk med lege.</p></div>`:''}</div>`}
+  return`<div class="dfb"><p class="small">Passer ikke økta i dag?</p><div class="dfr">${Object.entries(DFN).map(([q,n])=>`<button data-df="${k}|q|${q}" ${q==='sliten'?'':`aria-expanded="${o===q}"`}>${n}</button>`).join('')}</div>${o==='tid'?`<div class="dfp"><p><b>Hvor lang tid har du?</b></p><div class="pills">${T.map(m=>`<button data-df="${k}|tid|${m}">${m} min</button>`).join('')}<button data-df="${k}|fri">Ingen tid i dag</button></div></div>`:o==='vondt'?`<div class="dfp"><p><b>Hvor er det vondt?</b> Økta tilpasses, så stedet ikke belastes.</p><div class="pills">${A.map(a=>`<button data-df="${k}|vondt|${a}">${ARN[a]}</button>`).join('')}<button data-df="${k}|fri">Ta fri i dag</button></div><p style="margin:10px 0 0">Er smerten kraftig eller kom den plutselig, eller har du hevelse, nummenhet eller kraftsvikt? Hopp over økta og snakk med lege.</p></div>`:''}</div>`}
 /* Bytter øvelser som belaster et sted. Finnes ingen erstatning, tas øvelsen ut. */
 function noAr(b,loc,ar){const pool=loc==='basseng',E=eqFor(loc),used=new Set(b.flatMap(x=>x[1].map(y=>y[0])));
   const B=b.map(([h,it])=>[h,it.map(([id,d])=>{const e=EX[id];if(!e||!(e.z||[]).includes(ar))return[id,d];const ok=c=>c.g!=='rehab'&&!c.z.includes(ar)&&!used.has(c.id)&&!why(c,E,pool)&&lvOk(c),run=e.k==='kondisjon',c=EXL.filter(c=>ok(c)&&c.g===e.g).sort((a,b)=>rt(b)-rt(a))[0]||EXL.filter(c=>ok(c)&&(run?c.k==='mobilitet'||c.k==='kjerne':c.k===e.k)).sort((a,b)=>rt(b)-rt(a))[0];if(!c)return null;used.add(c.id);let q=String(d).replace(/ · \d+(?:,\d+)? kg/,'');if(run&&!(c.k==='kondisjon'))q='45 s';return[c.id,kgDose(q,mbHasKg(e)&&kgLo(d)!=null?{...e,_k:kgLo(d)}:e,c,loc)[0]]}).filter(Boolean)]).filter(x=>x[1].length);
@@ -2255,7 +2273,7 @@ function editPlan(id){
   ui.edit=id;ui.pmode=m;
   f.start=o.start||p.start;f.locs=[...(o.locs||p.locs||[o.loc||p.loc||'hjemme'])];f.fs[m]=[...(o.fs||p.fs||[])];
   {const ind=!!o.ind||(m==='lang'&&!f.fs.lang.length);fT()[m]=ind?'ind':'gen';fA()[m]=ind&&o.ind&&!o.all?[...(o.ar||[])]:null;if(ind)f.fs[m]=['helkropp']}
-  if(m==='kort')f.link.kort=o.link||p.link||'';
+  if(m==='kort'){f.link.kort=fF().kort=o.link||p.link||'';if(f.link.kort&&o.ind&&o.all)fA().kort=goalAreas().map(a=>a.k)}ui.folO=false;
   f.rest=[...(o.rest??p.rest??[6])].map(Number);f.wk=wkFrom({wk:o.wk||p.wk,rest:o.rest??p.rest??[6],nLong:o.nLong??o.per??p.per??3,lens:o.lens||p.lens,len:o.len||p.len,daily:o.daily??p.daily});f.wkB=[...f.wk];f.wkFor=id;f.wkE=false;ui.wka=ui.wks=null;f.mode=p.mode||'dyn';
   if(m==='kort'){const n=o.days||p.days.length,k=n+'d';if(['5d','7d','14d','28d','56d','84d'].includes(k))f.d.kort=k;else{f.d.kort='dato';f.end=pEnd(p)}}
   else{const w=String(o.weeks||p.weeks);if(!o.end&&['13','26','39','52','78','104'].includes(w))f.d.lang=w;else{f.d.lang='dato';f.end=o.end||pEnd(p)}}
@@ -2299,30 +2317,53 @@ function planTL(today){const L=[...st.plans].filter(p=>p.type==='kort'?p.days.le
   ${L.map(p=>{const s=S(p),e=pEnd(p),k=p.type==='kort',x=pc(dn(a,s)),w=pc(dn(s,e)+1);return`<button class="ptr ${p.type}${e<today?' past':''}" data-ptl="${esc(p.id)}" aria-expanded="${ui.ptl===p.id}" aria-label="${esc(pn(p))}, ${rng(s,e)}. Vis planen"><span class="ptn"><i style="width:${x}%"></i><b>${esc(pn(p))}</b></span><span class="ptb"><span class="pbar" style="left:min(${x}%,100% - 9px);width:${w}%">${k?'':p.phases.map((h,i)=>`<span style="flex:${dn(h.s,h.e)+1} 0 0">${w/p.phases.length>5?i+1:''}</span>`).join('')}</span></span></button>`}).join('')}
   ${on?`<div class="ptd" style="left:${pc(ti+.5)}%"></div>`:''}</div>${on?`<div class="ptf" aria-hidden="true"><i style="width:${pc(ti+.5)}%"></i><b>I dag</b></div>`:''}</div>`}
 function ptlMark(){document.querySelectorAll('[data-ptl]').forEach(b=>b.setAttribute('aria-expanded',b.dataset.ptl===ui.ptl));document.querySelectorAll('.planc').forEach(c=>c.classList.toggle('psel',c.dataset.key==='plan-'+ui.ptl))}
+/* ---------- En plan i Mine planer ----------
+   Én del om gangen: fasene (langtidsplan) eller ukene (korttidsplan) er knapper, og bare den valgte vises. Det som gjelder hele planen, står én gang.
+   Bare én plan er åpen om gangen. ui.php[plan] = valgt fase eller uke; tomt = den som gjelder nå. */
+function plTog(id,on){const C=[...document.querySelectorAll('#plan-list .planc')],c=C.find(x=>x.dataset.key==='plan-'+id);if(!c)return;const y=c.getBoundingClientRect().top,o=on??!c.open;
+  for(const x of C){const v=x===c&&o;x.open=v;ui.open[x.dataset.key]=v}ui.ptl=o?id:null;ptlMark();
+  const d=c.getBoundingClientRect().top-y;if(d)scrollBy(0,d);plTop(c)}
+/* Holder overskriften på planen synlig under menyen */
+function plTop(c,sm){const h=Math.max(0,...[...document.querySelectorAll('header,.subtabs')].filter(x=>x.getClientRects().length&&/sticky|fixed/.test(getComputedStyle(x).position)).map(x=>x.getBoundingClientRect().bottom)),t=c.getBoundingClientRect().top;if(t<h||t>innerHeight-120)scrollBy({top:t-h-10,behavior:sm&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'})}
+/* Trinn: S = [{t, u, cls, l}] */
+const phStep=(id,S,sel,lab)=>`<div class="pstg" role="group" aria-label="${lab}">${S.map((x,i)=>`<button data-phase="${esc(id)}|${i}" aria-pressed="${i===sel}" class="${x.cls||''}" aria-label="${esc(x.l)}"><b>${x.t}</b><small>${x.u}</small></button>`).join('')}</div>`;
+/* Stolper: L = [[navn, verdi, tekst]] */
+const arBars=L=>{const m=Math.max(1e-9,...L.map(x=>x[1]));return`<ul class="arb2">${L.map(([n,v,t])=>`<li><span>${esc(n)}</span><i aria-hidden="true"><u style="width:${Math.max(4,Math.round(v/m*100))}%"></u></i>${t?`<b>${t}</b>`:''}</li>`).join('')}</ul>`};
+/* Ukene i en fase som ruter. Lette uker er lysere, og uka nå har ramme. */
+function phWeeks(p,h,today){const Lw=lightWk(p,h).split(', ').filter(Boolean),W=[];for(let d=mon(pd(h.s));ymd(d)<=h.e;d=addD(d,7))W.push(d);const li=W.some(d=>Lw.includes(String(isoW(d))));
+  return`<div class="phw" role="img" aria-label="Uke ${W.map(d=>isoW(d)+(Lw.includes(String(isoW(d)))?' (lett)':'')).join(', ')}">${W.map(d=>{const n=String(isoW(d)),nu=ymd(d)<=today&&ymd(addD(d,6))>=today;return`<span class="${Lw.includes(n)?'li':''}${nu?' nu':''}${ymd(addD(d,6))<today?' fb':''}"><small>Uke</small>${n}</span>`}).join('')}</div>${li?'<p class="small phl"><i></i>Lett uke: én runde mindre i hver økt</p>':''}`}
+const wkMini=W=>`<div class="wkm" role="img" aria-label="${esc(wkTxt(W))}">${W.map((m,i)=>`<div><span><u style="height:${m?Math.max(12,wkP(m)):0}%"></u></span><b>${m||'–'}</b><small>${wkCap(WKN[i].slice(0,3))}</small></div>`).join('')}</div>`;
+function longBody(p,today){const P=p.phases,cur=P.findIndex(h=>today>=h.s&&today<=h.e),v=phSel(p.id,P,cur),i=v>=0?v:cur>=0?cur:today<P[0].s?0:P.length-1,h=P[i],c=phaseCover(p)[i],W=new Map(goalAreas().map(a=>[a.k,a])),A=[...(h.ar||[])].filter(k=>AR[k]).sort((a,b)=>(W.get(b)?.w||0)-(W.get(a)?.w||0)),G=p.ind&&!h.ms.length?subGoals(p,h,1):[],nW=Math.max(1,Math.round(nDays(h.s,h.e)/7));
+  const D=uq(h.ms.map(m=>(tx(m).match(/\(([^()]*\d{4})\)$/)||[])[1]||'')),one=D.length===1&&D[0]?D[0]:'';
+  return phStep(p.id,P.map((x,j)=>({t:j+1,u:dmo(pd(x.s)),cls:`${x.e<today?'fb':''}${j===cur?' nu':''}`,l:`Fase ${j+1}: ${tx(x.name)}, ${rng(x.s,x.e)}${j===cur?', nå':''}`})),i,'Faser')+`<div class="pdel" data-ph="${esc(p.id)}|${i}"><h4>Fase ${i+1}: ${esc(tx(h.name).replace(/^Spesifikk:.*/,'Klar til test'))}${i===cur?' <span class="chip acc">Nå</span>':''}</h4><p class="small">${rng(h.s,h.e)} · ${nW===1?'1 uke':nW+' uker'}</p><p>${esc(h.desc)}</p>
+  ${phWeeks(p,h,today)}
+  <h5>Dette trenes, mest øverst</h5>${A.length?arBars(A.map(k=>[AR[k][0],W.get(k)?.w||.5])):`<p>${esc(fsName(h.fs||[h.f]))}</p>`}${c.carryIn.length?`<p class="small">I tillegg ${esc(fsName(uq(c.carryIn)).toLowerCase())} fra fase ${i}.</p>`:''}
+  ${G.length?`<h5>Hit skal du ved slutten av fasen</h5><ul class="sgl">${G.map(g=>`<li><span>${esc(g.n)}</span><b>${esc(g.v)}</b><i aria-hidden="true"><u style="width:${Math.max(3,Math.round(g.q*100))}%"></u></i><small>${esc(g.na)}</small><small>Mål ${esc(g.mal)}</small></li>`).join('')}</ul>`:''}
+  ${h.ms.length?`<h5>${esc(h.tl||'Test')}${one?' '+esc(one):''}</h5><ul class="tsl">${h.ms.map(m=>`<li>${esc(one?tx(m).replace(/ *\([^()]*\d{4}\)$/,''):tx(m))}</li>`).join('')}</ul>`:''}
+  ${c.n?`<p class="small">${c.n} av ${c.days} dager følger ${esc([...c.by].join(', '))}.</p>`:''}${h.e>=today?`<button data-mkphase="${esc(p.id+'|'+i)}">Lag korttidsplan for fasen</button>`:''}</div>
+  <h5>${p.wk?'Uka, minutter per dag':'Uka'}</h5>${p.wk?wkMini(p.wk):`<p>${p.per} lengre økter${p.daily===false?'':' og en kort økt hver treningsdag'}.</p>`}`}
+function kortBody(p,today){const G=p.days.reduce((a,d)=>{const k=ymd(mon(pd(d.d)));if(!a.length||a[a.length-1].k!==k)a.push({k,L:[]});a[a.length-1].L.push(d);return a},[]),L=p.link&&st.plans.find(x=>x.id===p.link),cur=G.findIndex(g=>g.k===ymd(mon(pd(today)))),v=phSel(p.id,G,cur),i=v>=0?v:cur>=0?cur:today<p.days[0].d?0:G.length-1,g=G[i],g0=g.L[0].d,ph=L&&phaseAt(L,pd(g0)),c={};
+  p.days.forEach(d=>{if(!overBy(p,d.d))dayIds(p,d).forEach(x=>((getS(x)||{}).ar||[]).forEach(k=>{if(AR[k])c[k]=(c[k]||0)+1}))});const B=Object.entries(c).sort((a,b)=>b[1]-a[1]);
+  return(G.length>1?phStep(p.id,G.map((x,j)=>({t:(G.length<5?'Uke ':'')+isoW(x.k),u:dmo(pd(x.L[0].d)),cls:`wk${x.L[x.L.length-1].d<today?' fb':''}${j===cur?' nu':''}`,l:`Uke ${isoW(x.k)}, ${rng(x.L[0].d,x.L[x.L.length-1].d)}${j===cur?', nå':''}`})),i,'Uker'):'')+`<div class="pdel wk" data-ph="${esc(p.id)}|${i}"><h4>Uke ${isoW(g.k)}${i===cur?' <span class="chip acc">Nå</span>':''}</h4><p class="small">${esc(wkNote(wkIx(p.days[0].d,g0)+1,p))}${ph&&ph.ms.length?` ${esc(ph.tl||'Test')}: ${esc(tx(ph.ms.join(', ')))}.`:''}</p>${g.L.map(d=>{const o=overBy(p,d.d);return o?overRow(d,o,today):dayRow(p,d,today)}).join('')}</div>${B.length?`<h5>Dette trenes i planen, antall økter</h5>${arBars(B.map(([k,n])=>[AR[k][0],n,n]))}`:''}`}
+/* Innstillinger for planen, lukket til de trengs */
+function plSet(p,note){const I=esc(p.id),k='pin-'+p.id,R=ui.ren===p.id;return`<details class="plin" data-key="${esc(k)}"${ui.open[k]||R?' open':''}><summary>Innstillinger${CHV}</summary><p class="small">Hvor: ${esc(pLocs(p).map(LN).join(', '))}.${note?' '+esc(note):''}</p>
+  ${R?`<div class="ren"><label class="small" for="ren-in">Navn på planen</label><div class="ren-row"><input id="ren-in" value="${esc(pn(p))}" maxlength="80"><button class="btn-acc" data-rensave="${I}">Lagre</button><button data-rencancel>Avbryt</button></div></div>`:`<div class="pills"><button data-rename="${I}">Gi planen nytt navn</button></div>`}
+  ${p.opt?`<div class="pills" role="group" aria-label="Oppdatering"><button data-pmod="${I}|dyn" aria-pressed="${p.mode!=='lock'}">Dynamisk</button><button data-pmod="${I}|lock" aria-pressed="${p.mode==='lock'}">Låst</button>${p.mode!=='lock'?`<button data-prev="${I}">Oppdater nå</button>`:''}</div><p class="small">${p.mode==='lock'?'Planen er låst og forblir slik den ble laget.':'Planen tilpasser kommende dager når du endrer vurderinger, utstyr, skader eller mål.'}${p.revAt||p.rev?' Sist oppdatert '+revTxt(p).replace(/:\d\d$/,'')+'.':''}</p>`:''}</details>`}
 function renderPlans(){
   {const b=$('s-coach');if(b)b.innerHTML=coCard()}
   autoRevise();
   $('plan-tl').innerHTML=planTL(ymd(new Date()));
   if(!st.plans.length){$('plan-list').innerHTML='<p class="empty">Ingen planer ennå.</p><p><button class="btn-acc" data-psub="lag">Lag økt eller plan</button></p>';return}
   const today=ymd(new Date());
+  /* Bare én plan åpen */
+  {const O=st.plans.filter(p=>ui.open['plan-'+p.id]),k=O.find(p=>p.id===ui.ptl)||O[0];for(const p of O)if(p!==k)ui.open['plan-'+p.id]=false;if(k)ui.ptl=k.id}
   $('plan-list').innerHTML=st.plans.map(p=>{
-    const key='plan-'+p.id,open=ui.open[key]?' open':'',loc=pLocs(p).map(LN).join(' + ');
-    let meta,pst='',body='';
-    if(p.type==='kort'){
-      const own=p.days.filter(d=>!overBy(p,d.d)),doneN=own.filter(d=>p.done[d.d]).length,tot=own.filter(d=>d.it.length).length,end=p.days[p.days.length-1].d,nOver=p.days.length-own.length;
-      meta=`<span class="pl">${locIcons(p)}</span>${(p.fs||[]).length?focIcons(p.fs):focIcons(['mal'])}`;pst=`${doneN} av ${tot} dager gjort`;const nt=[p.link?`Følger ${pn(st.plans.find(x=>x.id===p.link)||'')||'en slettet plan'}`:'',nOver?`${nOver} dager følger andre planer`:''].filter(Boolean);if(nt.length)body+=`<p class="pln">${esc(nt.join('. '))}.</p>`;
-      const L=p.link&&st.plans.find(x=>x.id===p.link);
-      if(p.ind){const c={};p.days.forEach(d=>d.it.forEach(i=>((getS(i)||{}).ar||[]).forEach(k=>c[k]=(c[k]||0)+1)));const P=new Map(goalAreas().map(a=>[a.k,a.p])),L2=Object.entries(c).sort((a,b)=>(P.get(a[0])||9)-(P.get(b[0])||9)||b[1]-a[1]);if(L2.length)body+=`<div class="dmal"><b>Økter per område i planen</b><ul class="arcnt">${L2.map(([k,n])=>`<li>${P.has(k)?`<em title="Prioritet ${P.get(k)}">${P.get(k)}</em>`:'<em>–</em>'}<span>${AR[k][0]}</span><b>${n}</b></li>`).join('')}</ul></div>`}
-      for(const G of p.days.reduce((a,d)=>{const k=ymd(mon(pd(d.d)));if(!a.length||a[a.length-1].k!==k)a.push({k,L:[]});a[a.length-1].L.push(d);return a},[])){const g0=G.L[0].d,ph=L&&phaseAt(L,pd(g0));body+=`<div class="wk"><h4>Uke ${isoW(g0)}</h4><p class="small" style="margin:0">${ph?`${esc(tx(ph.name))} · fokus ${esc(fsName(ph.fs||[ph.f]))}${ph.ms.length?' · '+esc(ph.tl||'Test')+': '+esc(tx(ph.ms.join(', '))):''}<br>`:''}${wkNote(wkIx(p.days[0].d,g0)+1,p)}</p>${G.L.map(d=>{const o=overBy(p,d.d);return o?overRow(d,o,today):dayRow(p,d,today)}).join('')}</div>`}
-    }else{
-      const end=p.phases[p.phases.length-1].e;
-      meta=`<span class="pl">${locIcons(p)}</span>${focIcons(p.ind&&!p.opt?.all?arBase(indAr(p.opt)):(p.fs||[]).length?p.fs:['mal'])}`;
-      const cur=p.phases.findIndex(h=>today>=h.s&&today<=h.e),sel=phSel(p.id,p.phases,cur);pst=cur>=0?`Fase ${cur+1} av ${p.phases.length}`:`${p.phases.length} faser`;
-      body=phTabs(p.id,p.phases,p.start,sel,cur)+
-      (cov=>{const one=(ph,i)=>{const now=today>=ph.s&&today<=ph.e,c=cov[i];return`<div data-ph="${esc(p.id)}|${i}" class="phase${i===sel?' sel':''}${now?' now':''}${ph.name.startsWith('Spesifikk')?' spec':''}"><b>Fase ${i+1}: ${esc(tx(ph.name))}</b> ${ph.ar?(P=>[...ph.ar].sort((a,b)=>(P.get(a)||9)-(P.get(b)||9)).map(k=>`<span class="chip arp">${P.has(k)?`<em title="Prioritet ${P.get(k)}">${P.get(k)}</em>`:''}${esc(AR[k]?AR[k][0]:k)}</span>`).join(''))(new Map(goalAreas().map(a=>[a.k,a.p]))):`<span class="chip">${esc(fsName(ph.fs||[ph.f]))}</span>`}${c.carryIn.length?`<span class="chip acc">+ ${esc(fsName([...new Set(c.carryIn)]))} fra fase ${i}</span>`:''}${now?'<span class="chip acc">Nå</span>':''}${c.n?`<div class="small" style="margin-top:4px">${c.n} av ${c.days} dager følger ${esc([...c.by].join(', '))}.${c.carried!=null?` Mye av fasen har annet fokus, så fasens fokus tas med videre i fase ${c.carried+1}.`:''}</div>`:''}<div class="small">${phWk(ph,p.start,1)} · ${rng(ph.s,ph.e)} · ${p.wk?wkTxt(p.wk):`${p.per} lengre økter i uka${p.daily===false?'':' og daglig kortøkt'}`}${phOn('lett',p)?(n=>n?` · ${/,/.test(n)?'lette uker':'lett uke'}: ${n}`:'')(lightWk(p,ph)):''}</div><p style="margin:6px 0">${esc(ph.desc)}</p>${p.ind&&!ph.ms.length?(L=>L.length?`<div class="dmal"><b>Delmål ved slutten av fasen</b>${L.map(x=>`<div>${esc(x)}</div>`).join('')}</div>`:'')(subGoals(p,ph)):''}${ph.ms.map(m=>`<div><span class="chip acc">${ph.tl||'Test'}: ${esc(tx(m))}</span></div>`).join('')}<button data-mkphase="${esc(p.id+'|'+i)}">Lag korttidsplan for fasen</button></div>`};return`<div class="phlist">${p.phases.map(one).join('')}</div>`})(phaseCover(p));
-    }
-    const ren=ui.ren===p.id?`<div class="ren"><label class="small" for="ren-in">Navn på planen</label><div class="ren-row"><input id="ren-in" value="${esc(pn(p))}" maxlength="80"><button class="btn-acc" data-rensave="${esc(p.id)}">Lagre</button><button data-rencancel>Avbryt</button></div></div>`:'';
-    return`<details class="card sess planc${ui.ptl===p.id?' psel':''}" data-key="${esc(key)}"${aiA('p',p)}${open||ren?' open':''}><summary><h3><span class="pname" data-rename="${esc(p.id)}" title="Trykk for å gi planen et nytt navn">${esc(pn(p))}</span></h3><span class="pright"><span class="plp">${pst}</span>${aiB('p',p)}<button class="ico" data-pedit="${esc(p.id)}" title="Endre plan" aria-label="Endre plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>${delB('plan',p.id,pn(p))}</span><div class="sci">${meta}</div></summary>${ren}${plAI(p)}${body}<div class="note">${p.opt?`<div class="pills" style="margin:0 0 6px"><button data-pmod="${esc(p.id)}|dyn" aria-pressed="${p.mode!=='lock'}">Dynamisk</button><button data-pmod="${esc(p.id)}|lock" aria-pressed="${p.mode==='lock'}">Låst</button>${p.mode!=='lock'?`<button data-prev="${esc(p.id)}">Oppdater nå</button>`:''}</div><div class="small">${p.mode==='lock'?'Planen er låst og forblir slik den ble laget.':'Planen tilpasser kommende dager når du endrer vurderinger, utstyr, skader eller mål.'}${p.revAt||p.rev?' Sist oppdatert '+revTxt(p)+'.':''}</div>`:''}</div></details>`;
+    const key='plan-'+p.id,open=ui.open[key]||ui.ren===p.id,I=esc(p.id);let pst,body='',bar='',note='';
+    if(p.type==='kort'){const own=p.days.filter(d=>!overBy(p,d.d)),n=own.filter(d=>p.done[d.d]).length,tot=own.filter(d=>d.it.length).length,ov=p.days.length-own.length,L=p.link&&st.plans.find(x=>x.id===p.link);
+      pst=`${n} av ${tot} dager gjort`;bar=`<i class="plb" aria-hidden="true"><u style="width:${tot?Math.round(n/tot*100):0}%"></u></i>`;note=[p.link?`Følger ${L?pn(L):'en slettet plan'}.`:'',ov?`${ov} ${ov===1?'dag':'dager'} følger andre planer.`:''].filter(Boolean).join(' ');body=kortBody(p,today)}
+    else{const P=p.phases,cur=P.findIndex(h=>today>=h.s&&today<=h.e);pst=cur>=0?`Fase ${cur+1} av ${P.length}`:today<P[0].s?`${P.length} faser, starter ${dmo(pd(P[0].s))}`:`${P.length} faser, ferdig`;body=longBody(p,today)}
+    const ai=plAI(p),top=!!(coSt().drafts[p.id]||(ui.co&&ui.co.pid===p.id)||(ui.coEr||{})[p.id]);
+    return`<details class="card sess planc${ui.ptl===p.id?' psel':''}" data-key="${esc(key)}"${aiA('p',p)}${open?' open':''}><summary><h3>${esc(pn(p))}</h3>${CHV}<span class="pright"><span class="plp">${pst}</span>${aiB('p',p)}<button class="ico" data-pedit="${I}" title="Endre plan" aria-label="Endre plan">${PEN}</button>${delB('plan',p.id,pn(p))}</span>${bar}</summary>${top?ai:''}${body}${top?'':ai}${plSet(p,note)}</details>`;
   }).join('');
 }
 const PRE={kort:[['5d','5 dager'],['7d','1 uke'],['14d','2 uker'],['28d','4 uker'],['56d','8 uker'],['84d','12 uker']],lang:[['13','Kvartal'],['26','Halvår'],['39','9 mnd'],['52','1 år'],['78','18 mnd'],['104','2 år']]};
@@ -2330,18 +2371,36 @@ const PRE={kort:[['5d','5 dager'],['7d','1 uke'],['14d','2 uker'],['28d','4 uker
 const presetEnd=(m,start,k)=>{if(!start||!k||k==='dato')return'';const n=m==='kort'?parseInt(k):(+k)*7;return ymd(addD(pd(start),n-1))};
 const matchPreset=(m,start,end)=>(PRE[m].find(([k])=>presetEnd(m,start,k)===end)||['dato'])[0];
 const spanTxt=(a,b)=>{if(!a||!b)return'Velg fra- og tildato, eller trykk en periode.';const n=Math.round((pd(b)-pd(a))/864e5)+1;if(n<1)return'Tildatoen må være etter fradatoen.';const w=n/7;const ws=String(Math.round(w*10)/10).replace('.',',');return`${n} dager${n>=14?(Number.isInteger(w)?` · ${w} uker`:` · ca. ${ws} uker`):''}`};
-function syncDates(){const m=ui.pmode,f=ui.pf;if(m==='okt')return;if(m==='mal'){renderForm();return}f.d[m]=matchPreset(m,f.start,f.end);wkDraw();
+function syncDates(){const m=ui.pmode,f=ui.pf;if(m==='okt')return;if(m==='mal'){renderForm();return}f.d[m]=matchPreset(m,f.start,f.end);{const e=$('pf-fol');if(e)e.innerHTML=folHTML(m)}wkDraw();
   const e=$('pf-end');if(e){e.value=f.end;e.min=f.start||''}const sp=$('pf-span');if(sp)sp.textContent=spanTxt(f.start,f.end);
   document.querySelectorAll('[data-pf^="d|"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pf==='d|'+f.d[m]))}
 /* Fanene i fokussteget: ft = valgt fane, ia = valgte områder (null = standard) */
 const fT=()=>ui.pf.ft||(ui.pf.ft={}),fA=()=>ui.pf.ia||(ui.pf.ia={});
 const focTab=m=>fT()[m]||(goalAreas().length?'ind':'gen');
-/* Standard: alle områder for planer, de to viktigste for én økt */
-function indSel(m){const A=goalAreas().map(a=>a.k),v=fA()[m];if(!v)return m==='okt'?A.slice(0,2):A;return A.filter(k=>v.includes(k))}
+/* ---------- Følg fasene ----------
+   Under Individuelt fokus står «Følg fasene» øverst og er valgt når en langtidsplan dekker perioden. Da er områdene fra fasen(e) forhåndsvalgt, og brukeren kan endre dem.
+   ui.pf.fl[m] = planen som følges ('' = ingen, tom = standard). Generelt fokus har sitt eget valg i f.link. */
+const fF=()=>ui.pf.fl||(ui.pf.fl={});
+const pfRes=()=>{ui.pf.link.kort='';ui.pf.ia={};ui.pf.fl={};ui.folO=false};
+const pfLs=m=>m==='okt'?st.plans.filter(p=>pEnd(p)>=ymd(new Date())):m==='kort'?st.plans.filter(p=>p.type==='lang'&&p.phases.length):[];
+function pfPer(m){const f=ui.pf,t=ymd(new Date());if(m==='okt')return[t,t];const s=f.start||ymd(addD(new Date(),1)),e=(f.d[m]==='dato'?f.end:presetEnd(m,s,f.d[m]))||s;return[s,e<s?s:e]}
+function pfFol(m){const L=pfLs(m),v=fF()[m];if(!L.length||v==='')return null;const x=v&&L.find(p=>p.id===v);if(x)return x;const[s,e]=pfPer(m);if(m==='okt')return winnerAt(s);
+  return L.filter(p=>p.start<=e&&pEnd(p)>=s).sort((a,b)=>(a.start<=s?0:1)-(b.start<=s?0:1)||pAge(b)-pAge(a))[0]||null}
+/* Områdene planen L trener i perioden: ar, viktigste først. own = fasene har egne områder. H = fasene perioden dekker */
+function pfAr(m,L){const A=goalAreas().map(a=>a.k),[s,e]=pfPer(m);let S=null,H=[];
+  if(L.type==='lang'){H=L.phases.map((h,i)=>({h,i})).filter(({h})=>h.s<=e&&h.e>=s);if(!H.length){const i=L.phases.findIndex(h=>h.s>e),j=i<0?L.phases.length-1:i;H=[{h:L.phases[j],i:j}]}if(H.every(x=>x.h.ar))S=H.flatMap(x=>x.h.ar)}
+  else if(L.ind)S=indAr(L.opt||{},s);
+  const x=S?A.filter(k=>S.includes(k)):[],ar=x.length?x:A;return{ar:m==='okt'?ar.slice(0,2):ar,own:x.length>0,H}}
+const pfEdd=(m,X)=>{const v=fA()[m];return!!v&&[...indSel(m)].sort().join()!==[...X.ar].sort().join()};
+function folHTML(m){const Ls=pfLs(m);if(!Ls.length||!goalAreas().length)return indHTMLf(m);const L=pfFol(m),X=L&&pfAr(m,L),ed=X&&pfEdd(m,X),sel=L?indSel(m):[];
+  const row=p=>{const Y=pfAr(m,p),on=p===L,ph=Y.H.length?`Fase ${Y.H.map(x=>x.i+1).join(Y.H.length===2?' og ':', ')}${Y.H.length===1?`: ${tx(Y.H[0].h.name)}`:''}`:'';return`<button class="fopt ga" role="checkbox" data-pf="fol|${esc(p.id)}" aria-checked="${on}"><span class="ft"><b>${m==='okt'?'Følg planen':'Følg fasene i langtidsplanen'}</b><small>${esc([Ls.length>1||m==='okt'?pn(p):'',ph].filter(Boolean).join(' · ')||pn(p))}</small></span><span class="cb" aria-hidden="true"></span></button>`};
+  return`<div class="garea">${Ls.map(row).join('')}</div>${L?`<p class="small folt">${sel.length?`${ed?'Endret av deg':m==='okt'?'Økta trener':'Planen trener'}: ${esc(sel.map(k=>AR[k][0]).join(', '))}.`:'Ingen mål er valgt.'}</p><div class="gall folb"><button class="linkish" data-pf="folo|" aria-expanded="${!!ui.folO}">${ui.folO?'Skjul målene':'Se/endre målene'}</button>${ed?`<button class="linkish" data-pf="folr|">${m==='okt'?'Tilbake til planen':'Tilbake til fasene'}</button>`:''}</div>${ui.folO?`<div class="folm">${indHTMLf(m)}</div>`:''}`:`<div class="folm"><p class="small folt">Eller velg selv hva ${m==='okt'?'økta':'planen'} skal trene:</p>${indHTMLf(m)}</div>`}`}
+/* Standard: områdene fra planen som følges. Ellers alle områder for planer, og de to viktigste for én økt */
+function indSel(m){const A=goalAreas().map(a=>a.k),v=fA()[m];if(!v){const L=pfFol(m);if(L)return pfAr(m,L).ar;return m==='okt'?A.slice(0,2):A}return A.filter(k=>v.includes(k))}
 function indHTMLf(m){const A=goalAreas(),sel=indSel(m);
   if(!A.length)return NOGOAL;
   return`<p class="small" style="margin:0 0 8px">Tallet er prioriteten du har gitt målet, og 1 er viktigst. ${m==='okt'?'Du velger selv hva økta skal trene.':'Områder med høy prioritet kommer oftere i planen.'}</p><div class="garea">${A.map(a=>`<button class="fopt ga" role="checkbox" data-pf="ia|${a.k}" aria-checked="${sel.includes(a.k)}" aria-label="${AR[a.k][0]}, prioritet ${a.p}"><em title="Prioritet ${a.p}">${a.p}</em><span class="ft"><b>${AR[a.k][0]}</b><small>${esc(a.gs.map(gName).join(' · '))}</small></span><span class="cb" aria-hidden="true"></span></button>`).join('')}</div>
-  <div class="gall">${A.length>1?`<button class="linkish" data-pf="iall|">${sel.length===A.length?'Fjern alle':'Velg alle'}</button>`:'<span></span>'}<button class="linkish" data-gomal>Endre målene</button></div>`}
+  <div class="gall">${A.length>1?`<button class="linkish" data-pf="iall|">${sel.length===A.length?'Fjern alle':'Velg alle'}</button>`:'<span></span>'}<button class="linkish" data-gomal>Gå til Mål</button></div>`}
 const NOGOAL='<div class="note" style="margin:0"><b>Du har ingen mål ennå.</b> Skriv målene dine med egne ord, så finner appen ut hva som må trenes. <button data-gomal>Gå til Mål</button></div>';
 /* Plan fra målene: hva appen legger til grunn, før planen lages */
 /* Fasene som knapper med uker i planen: U1–4, U5–10 … Alle fasene står under i rekkefølge. Trykk på en knapp ruller til fasen og gir den en farget ramme; nytt trykk fjerner rammen. Ingen er valgt fra start. */
@@ -2485,7 +2544,7 @@ function renderForm(){
   {const q=eqInline(m==='okt'?[f.loc]:f.locs);if(q)h=h.replace(/<\/div>$/,q+'</div>')}
   const links=m==='okt'?st.plans:m==='kort'?st.plans.filter(p=>p.type==='lang'):[];
   const fo=FS.map(k=>[k,FOCN[k]]),tb=focTab(m);
-  if(m!=='mal')h+=step('Fokus',`<div class="ftabs" role="tablist" aria-label="Fokus">${[['ind','Individuelt fokus'],['gen','Generelt fokus']].map(([k,t])=>`<button role="tab" data-pf="ft|${k}" aria-selected="${tb===k}">${t}</button>`).join('')}</div>`+(tb==='ind'?indHTMLf(m):focPills('pf','fs',fo,v=>f.fs[m].includes(v)))+(links.length?`<div class="small" style="margin:6px 0">${m==='okt'?'Følg fokuset i en plan':'Følg fasene i en langtidsplan'}</div>`+chips('link',links.map(p=>[p.id,pn(p)]),v=>f.link[m]===v):''));
+  if(m!=='mal')h+=step('Fokus',`<div class="ftabs" role="tablist" aria-label="Fokus">${[['ind','Individuelt fokus'],['gen','Generelt fokus']].map(([k,t])=>`<button role="tab" data-pf="ft|${k}" aria-selected="${tb===k}">${t}</button>`).join('')}</div>`+(tb==='ind'?`<div id="pf-fol">${folHTML(m)}</div>`:focPills('pf','fs',fo,v=>f.fs[m].includes(v)))+(tb!=='ind'&&links.length?`<div class="small" style="margin:6px 0">${m==='okt'?'Følg fokuset i en plan':'Følg fasene i en langtidsplan'}</div>`+chips('link',links.map(p=>[p.id,pn(p)]),v=>f.link[m]===v):''));
   if(m==='okt')h+=step('Varighet',`<div class="small" style="margin-bottom:6px">Velg én eller flere. Du får én økt per varighet.</div>`+chips('od',LENS.map(m=>[String(m),m+' min']),v=>f.ods.includes(+v)));
   else{
     h+=step('Uka',wkHTML());
@@ -3088,13 +3147,13 @@ function submitForm(){
     const base={mode:f.mode||'dyn',start:g.s,loc:f.locs[0],locs:[...f.locs],...WO,fs:[],ind:true,gm:1};
     if(kd==='kort'){const X=gpAreas(g),lo={...base,days:n,link:X.L?X.L.id:null,ar:X.ar,all:!X.own};if(!doEdit(o=>makeShort(o),lo))makeShort(lo)}
     else{const lo={...base,weeks:Math.ceil(n/7),ar:[],all:true,...(kd==='auto'?{auto:true}:{end:g.e})};if(!doEdit(o=>makeLong(o),lo))makeLong(lo)}
-    ui.wA=!f.wkE;f.g=null;f.wkE=false;ui.pmU=false;msg('');coNew(edId);renderPlanner();showPlan(edId||st.plans[0]?.id);return}
-  const ind=focTab(m)==='ind',is=ind?indSel(m):[],lk=m!=='lang'&&f.link[m];
+    if(edId)pfRes();ui.wA=!f.wkE;f.g=null;f.wkE=false;ui.pmU=false;msg('');coNew(edId);renderPlanner();showPlan(edId||st.plans[0]?.id);return}
+  const ind=focTab(m)==='ind',is=ind?indSel(m):[],FL=ind?pfFol(m):null,FX=FL&&pfAr(m,FL),lk=ind?FL&&FL.id:m!=='lang'&&f.link[m];
   if(ind&&!is.length&&!lk)return msg(goalAreas().length?'Velg minst ett fokusområde.':'Legg inn et mål først, eller velg «Generelt fokus».');
   if(m==='lang'&&!ind&&!f.fs.lang.length)return msg('Velg minst ett fokus.');
   /* Feltene som følger med planen. all: planen tar også med mål som kommer til senere */
-  const FO=ind&&is.length?{fs:arBase(is),ar:[...is],ind:true,all:m!=='okt'&&is.length===goalAreas().length}:{fs:ind?[]:[...f.fs[m]]};
-  if(m==='okt'){const L=st.plans.find(p=>p.id===f.link.okt);const fs=[...new Set([...FO.fs,...(L?focusAt(L,new Date()):[])])];
+  const FO=ind&&is.length?{fs:arBase(is),ar:[...is],ind:true,all:m!=='okt'&&is.length===goalAreas().length&&!(FX&&FX.own&&!pfEdd(m,FX))}:{fs:ind?[]:[...f.fs[m]]};
+  if(m==='okt'){const L=ind&&is.length?null:st.plans.find(p=>p.id===lk);const fs=[...new Set([...FO.fs,...(L?focusAt(L,new Date()):[])])];
     if(!fs.length)return msg('Velg minst ett fokus.');msg('');ui.last={l:f.loc,durs:[...f.ods],fs,ar:FO.ar};generate(false);return}
   if(!f.wk.some(Boolean))return msg(NOWK);
   const start=f.start||ymd(addD(new Date(),1));let days;
@@ -3102,8 +3161,8 @@ function submitForm(){
   else days=m==='kort'?parseInt(f.d.kort):+f.d.lang*7;
   if(m==='kort'){
     if(days>84)return msg('En korttidsplan kan vare opptil 12 uker. Bruk en langtidsplan for lengre perioder.');
-    if(!FO.fs.length&&!f.link.kort)return msg('Velg minst ett fokus eller en langtidsplan å følge.');
-    const lo={mode:f.mode||'dyn',start,days,loc:f.locs[0],locs:[...f.locs],...FO,link:f.link.kort||null,...WO};if(!doEdit(o=>makeShort(o),lo))makeShort(lo);
+    if(!FO.fs.length&&!lk)return msg('Velg minst ett fokus eller en langtidsplan å følge.');
+    const lo={mode:f.mode||'dyn',start,days,loc:f.locs[0],locs:[...f.locs],...FO,link:lk||null,...WO};if(!doEdit(o=>makeShort(o),lo))makeShort(lo);
   }else{
     if(days<28)return msg('En langtidsplan bør vare minst fire uker. Bruk en korttidsplan for kortere perioder.');
     if(days>731)return msg('En langtidsplan kan vare opptil to år.');
@@ -3111,7 +3170,7 @@ function submitForm(){
     const lo={mode:f.mode||'dyn',start,weeks:Math.ceil(days/7),label:f.d.lang==='dato'?'til '+fdl(pd(f.end)):pre[f.d.lang],end:f.d.lang==='dato'?f.end:null,loc:f.locs[0],locs:[...f.locs],...WO,...FO};
     if(!doEdit(o=>makeLong(o),lo))makeLong(lo);
   }
-  ui.wA=!f.wkE;f.wkE=false;ui.pmU=false;msg('');coNew(edId);renderPlanner();showPlan(edId||st.plans[0]?.id);
+  pfRes();ui.wA=!f.wkE;f.wkE=false;ui.pmU=false;msg('');coNew(edId);renderPlanner();showPlan(edId||st.plans[0]?.id);
 }
 
 /* ---------- Øvelsesbibliotek ---------- */
@@ -3183,14 +3242,21 @@ const BACK=[...ARM,['x','M99 60L92 63C91 74 82 80 66 86C76 94 86 104 91 120C95 1
   ['x','M98 215C88 203 74 201 66 207C62 216 62 228 66 238C76 246 92 242 98 234Z'],['x','M65 244C63 262 66 284 70 304C74 302 76 284 76 268C76 256 74 248 72 246Z'],['x','M79 247C80 264 80 288 82 306C86 302 91 280 94 256C95 248 94 244 92 243Z'],
   ['x','M70 322C63 334 62 350 67 364C72 368 75 360 75 348C75 338 74 328 70 322Z'],['x','M79 322C77 336 77 352 80 366C86 366 89 352 88 340C87 332 83 326 79 322Z'],['','M69 370C72 380 74 390 75 396L80 396C81 388 83 378 84 370C80 372 73 372 69 370Z']];
 const SIL=back=>{const h=`<g class="sil"><path d="${HEAD}"/><path d="${HALF}"/></g><g class="mus">${(back?BACK:FRONT).map(([c,d])=>`<path${c?' class="mx"':''} d="${d}"/>`).join('')}</g><g class="det">${back?'<path d="M70 312Q77 317 84 312"/>':'<path d="M72 310C76 306 81 307 83 311C84 318 82 324 78 325C73 324 71 317 72 310ZM97 88C88 84 78 84 68 86M64 134L72 138M65 143L73 147"/>'}</g>`;return h+`<g transform="matrix(-1 0 0 1 200 0)">${h}</g>`};
-function bodySVG(back){const spots=[];
+/* big = figuren under Skader: større punkter med samme nummer som i lista, og den åpne skaden framhevet */
+function bodySVG(back,big){const spots=[],at={},O=big?injOrd():[],op=big&&st.inj.some(i=>i.id===ui.injOpen)?ui.injOpen:null;
   for(const i of st.inj){if(i.s==='bra'&&!ui.showOk)continue;for(const {k,side} of injZones(i)){const Z=BZ[k];const pts=Z&&Z[back?'b':'f'];if(!pts)continue;
-    const use=Z.c?pts:side==='b'?pts:[pts[side==='h'?0:1]];for(const p of use){const [x,y]=Z.c?p[0]:p;spots.push(`<g class="spot ${i.s}" data-goinj="${esc(i.id)}" role="button" tabindex="0" aria-label="${esc(i.n||'Skade')}, ${(SNN[i.s]||'').toLowerCase()}"><title>${esc(i.n)} · ${(SNN[i.s]||'').toLowerCase()}</title><circle class="halo" cx="${x}" cy="${y}" r="${Z.c?21:17}"/><circle class="core" cx="${x}" cy="${y}" r="${Z.c?11:9}"/></g>`)}}}
-  return`<figure><svg viewBox="0 0 200 420" data-view="${back?'b':'f'}">${SIL(back)}${spots.join('')}</svg><figcaption>${back?'Bakfra':'Forfra'}</figcaption></figure>`}
-function setSub(k){ui.isub=k;navTop();document.querySelectorAll('[data-ip]').forEach(d=>d.hidden=d.dataset.ip!==k);document.querySelector('section[data-p=skader]').dataset.sub=k}
+    const use=Z.c?pts:side==='b'?pts:[pts[side==='h'?0:1]];for(const p of use){let [x,y]=Z.c?p[0]:p;const R=big?[25,13]:Z.c?[21,11]:[17,9];if(big){const q=x+'|'+y,n=at[q]=(at[q]||0)+1;x+=(n-1)*(x<100?-20:20)}spots.push(`<g class="spot ${i.s}${op?op===i.id?' sel':' dim':''}" data-goinj="${esc(i.id)}" role="button" tabindex="0" aria-label="${esc(i.n||'Skade')}, ${(SNN[i.s]||'').toLowerCase()}"><title>${esc(i.n)} · ${(SNN[i.s]||'').toLowerCase()}</title><circle class="halo" cx="${x}" cy="${y}" r="${R[0]}"/><circle class="core" cx="${x}" cy="${y}" r="${R[1]}"/>${big?`<text x="${x}" y="${y}" dy=".36em">${O.indexOf(i.id)+1}</text>`:''}</g>`)}}}
+  return`<figure><svg viewBox="0 0 200 420" data-view="${back?'b':'f'}">${SIL(back)}${big?'<circle class="ring" r="30" hidden/>':''}${spots.join('')}</svg><figcaption>${back?'Bakfra':'Forfra'}</figcaption></figure>`}
+/* Skadene i rekkefølgen lista viser dem */
+const injOrd=()=>{const k=i=>{const n=(ui.injOrd||[]).indexOf(i.id);return n<0?999:n};return[...st.inj].sort((a,b)=>k(a)-k(b)).map(i=>i.id)};
+function renderInjFig(){const el=$('inj-fig');if(!el)return;const n=st.inj.filter(i=>i.s!=='bra').length,ok=st.inj.length-n,okN=st.inj.some(i=>i.s==='bra'&&injZones(i).some(({k})=>BZ[k]));
+  el.innerHTML=`<div class="injh"><b>${n?n+(n===1?' skade':' skader'):'Ingen skader'}${ok?`, ${ok} ${ok===1?'frisk':'friske'}`:''}</b><span>Trykk på kroppen der det er vondt, for å legge inn en skade</span></div><div class="figs">${bodySVG(false,1)}${bodySVG(true,1)}</div>${okN?`<div class="blegend"><button class="lgb" data-showok aria-pressed="${!!ui.showOk}"><i class="lg bra"></i>${ui.showOk?'Skjul friske':'Vis friske'}</button></div>`:''}`}
+/* Ring rundt stedet som er trykket på */
+function ringSet(){const[k,sd]=String(ui.iz||'').split('|'),Z=BZ[k];document.querySelectorAll('#inj-fig svg[data-view]').forEach(g=>{const c=g.querySelector('.ring'),P=Z&&Z[g.dataset.view],q=P&&(Z.c?P[0][0]:P[sd==='v'?1:0]);if(q){c.setAttribute('cx',q[0]);c.setAttribute('cy',q[1]);c.removeAttribute('hidden')}else c.setAttribute('hidden','')})}
+function setSub(k){if(ui.isub!==k&&ui.iz){ui.iz=null;renderIpe()}ui.isub=k;navTop();document.querySelectorAll('[data-ip]').forEach(d=>d.hidden=d.dataset.ip!==k);document.querySelector('section[data-p=skader]').dataset.sub=k}
 function renderBody(){const el=$('body-fig');if(!el)return;/* «Vis frisk» bare når minst én frisk skade har et punkt på figuren */const okN=st.inj.some(i=>i.s==='bra'&&injZones(i).some(({k})=>BZ[k]&&(BZ[k].f||BZ[k].b)));
   const P=st.prof||{},c=(k,v,u)=>`<button class="mk ${k}" data-ipe="${k}" aria-label="${k==='hoyde'?'Høyde':'Vekt'}: ${P[k]?kg(P[k])+' '+u:'ikke fylt inn'}">${P[k]?`<b>${kg(P[k])}</b> ${u}`:`+ ${v}`}</button>`;
-  el.innerHTML=`<div class="figs">${bodySVG(false)}<div class="ruler">${c('hoyde','Høyde','cm')}${c('vekt','Vekt','kg')}</div>${bodySVG(true)}</div><div class="blegend">${SN.slice(0,4).map(([v,n])=>`<span><i class="lg ${v}"></i>${n}</span>`).join('')}${okN?`<button class="lgb" data-showok aria-pressed="${!!ui.showOk}" aria-label="${ui.showOk?'Skjul':'Vis'} friske"><i class="lg bra"></i>${ui.showOk?'Skjul':'Vis'} frisk</button>`:''}</div>`;renderIpe()}
+  el.innerHTML=`<div class="figs">${bodySVG(false)}<div class="ruler">${c('hoyde','Høyde','cm')}${c('vekt','Vekt','kg')}</div>${bodySVG(true)}</div><div class="blegend">${SN.slice(0,4).map(([v,n])=>`<span><i class="lg ${v}"></i>${n}</span>`).join('')}${okN?`<button class="lgb" data-showok aria-pressed="${!!ui.showOk}" aria-label="${ui.showOk?'Skjul':'Vis'} friske"><i class="lg bra"></i>${ui.showOk?'Skjul':'Vis'} frisk</button>`:''}</div>`;renderInjFig();renderIpe()}
 const PRF=[['navn','Navn','text'],['kjonn','Kjønn','sel',[['','Velg'],['mann','Mann'],['kvinne','Dame']]],['fodt','Fødselsår','num',1930,2015],['vekt','Vekt (kg)','num',30,250],['hoyde','Høyde (cm)','num',120,230],['hvile','Hvilepuls','num',30,110],['maks','Makspuls','num',120,230],['niva','Nivå','sel',[['','Velg'],['ny','Nybegynner'],['middels','Middels'],['erfaren','Erfaren']]]];
 /* Profil og skader fylles inn i et panel nederst i figurkortet, så siden får plass uten rulling */
 const PDEF={fodt:1985,vekt:75,hoyde:172,hvile:60,maks:185},PORD=['navn','kjonn','fodt','hoyde','vekt','hvile','maks','niva'];
@@ -3201,7 +3267,7 @@ function renderProf(){const el=$('prof');if(!el)return;const P=st.prof||(st.prof
   $('prof-top').innerHTML=`<button class="pname${P.navn?'':' none'}" data-ipe="navn"><b>${P.navn?esc(P.navn):'Skriv navnet ditt'}</b></button><span class="ptip">Trykk på kroppen for å legge inn en skade</span>`;
   el.innerHTML=chip('kjonn','Kjønn',pVal('kjonn'))+chip('fodt','Alder',age?String(age):'','år')+chip('niva','Nivå',pVal('niva'))+chip('hvile','Hvilepuls',pVal('hvile'))+chip('maks',P.maks||!mx?'Makspuls':'Makspuls ca.',mx?String(mx):'')+`<div class="pc ro" title="Regnes ut av høyde og vekt"><span>BMI</span><b>${bmi?bmi.toFixed(1).replace('.',','):'–'}</b></div>`}
 const stHTML=(i,d)=>`<div class="st5" role="group" aria-label="Status, fra mest til minst alvorlig">${SN.map(([v,n])=>`<button data-injst="${esc(i.id)}|${v}" class="${v}" aria-pressed="${i.s===v}">${n}</button>`).join('')}</div>${d===0?'':`<p class="sth">${SN[SRK[i.s]][2]}</p>`}`;
-function renderIpe(){const el=$('ipe');if(!el)return;const k=ui.ipe,z=ui.iz;el.hidden=!k&&!z;if(el.hidden){el.innerHTML='';return}
+function renderIpe(){const inj=ui.iz&&ui.isub==='skader',el=$(inj?'inj-ipe':'ipe'),ot=$(inj?'ipe':'inj-ipe');if(!el)return;ot.hidden=true;ot.innerHTML='';ringSet();const k=ui.ipe,z=ui.iz;el.hidden=!k&&!z;if(el.hidden){el.innerHTML='';return}
   const P=st.prof||{},hd=t=>`<div class="iph"><b>${esc(t)}</b><button data-ipx aria-label="Lukk">×</button></div>`;
   if(k){const[,t,ty,a,b]=PRF.find(x=>x[0]===k),nx=PORD[PORD.indexOf(k)+1];let h='';
     if(ty==='sel')h=`<div class="pills">${a.filter(x=>x[0]).map(([v,n])=>`<button data-ipv="${v}" aria-pressed="${P[k]===v}">${n}</button>`).join('')}</div>${k==='niva'?'<p class="small">Bestemmer hvor harde øktene blir. Nybegynner gir enklere øvelser uten hopp, lengre pauser og færre repetisjoner. Dynamiske planer oppdateres når du bytter.</p>':''}`;
@@ -3228,10 +3294,10 @@ function indivClick(t,e){let b;
   if(b=t.closest('[data-injnew]')){const o=INJL.flatMap(g=>g[1]).find(x=>x[0]===b.dataset.injnew);st.inj.push({id:'i'+Date.now(),n:sided(o,b.dataset.side),zone:o[2],d:'',s:'forsiktig',tag:o[1],at:!!o[1],bl:[]});save();renderInj();return true}
   if(b=t.closest('[data-injopen]')){ui.injOpen=ui.injOpen===b.dataset.injopen?null:b.dataset.injopen;renderInj();return true}
   if(b=t.closest('[data-goalopen]')){ui.goalOpen=ui.goalOpen===b.dataset.goalopen?null:b.dataset.goalopen;renderGoals();return true}
-  if(b=t.closest('#body-fig svg[data-view]')){const g=t.closest('[data-goinj]'),w=b.dataset.view;let pt;
+  if(b=t.closest('#body-fig svg[data-view],#inj-fig svg[data-view]')){const g=t.closest('[data-goinj]'),w=b.dataset.view;let pt;
     if(e.clientX||e.clientY){const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(b.getScreenCTM().inverse());pt=[q.x,q.y]}else if(g){const c=g.querySelector('.core');pt=[+c.getAttribute('cx'),+c.getAttribute('cy')]}else return true;
     let best=null,bd=38;for(const[k,Z]of Object.entries(BZ))(Z[w]||[]).forEach((p,j)=>{const[x,y]=Z.c?p[0]:p,d=Math.hypot(x-pt[0],y-pt[1]);if(d<bd){bd=d;best=k+'|'+(Z.c?'':(j===0?'h':'v'))}});
-    ui.ipe=null;ui.iz=best;renderIpe();return true}
+    ui.ipe=null;ui.iz=best;renderIpe();if(best&&ui.isub==='skader')$('inj-ipe').scrollIntoView({block:'nearest'});return true}
   return false}
 /* ---------- Kartlegging av skader: mønstre, ikke diagnoser ---------- */
 const KQ={
@@ -3466,19 +3532,19 @@ const gLev=x=>x.na&&x.mal?`${x.na} → ${x.mal}${gUnit(x,x.mal)}`:x.mal?`${x.mal
 function gDue(x){if(!x.f)return x.asap?'Så fort som mulig':'Ingen frist';const n=Math.round((pd(x.f)-pd(ymd(new Date())))/864e5);return`${gDate(x.f)}<small>${n<0?'Passert':n<14?n+' dager igjen':Math.floor(n/7)+' uker igjen'}</small>`}
 function renderInj(){
   cbClose();
-  renderBody();renderProf();
   /* Mest alvorlig øverst. Rekkefølgen ligger fast mens en skade er åpen, så den ikke hopper. */
-  if(!ui.injOpen||!ui.injOrd)ui.injOrd=[...st.inj].sort((a,b)=>SRK[a.s]-SRK[b.s]).map(i=>i.id);const oi=i=>{const k=ui.injOrd.indexOf(i.id);return k<0?999:k};
-  $('inj-list').innerHTML=(st.inj.length?aiLeg():'')+(st.inj.length?thead('ti',['Nr.','Skade','Status','Beskrivelse','Slik påvirker den treningen']):'')+[...st.inj].sort((a,b)=>oi(a)-oi(b)).map((i,ix)=>ui.injOpen!==i.id?`<div class="rw"><button class="irow ti"${aiA('i',i)} data-injopen="${esc(i.id)}" aria-expanded="false"><span class="dc">${ix+1}</span><i class="lg ${i.s}"></i><b>${esc(i.n||'Uten navn')}</b><span class="ist"><i class="lg dc ${i.s}"></i>${SNN[i.s]}</span><span class="dc txt">${esc(i.d||'–')}</span><span class="dc txt">${esc(injEffect(i))}</span>${CHV}</button>${aiB('i',i)}${delBtn('inj',i)}</div>`:`<div class="card inj" data-inj="${esc(i.id)}"${aiA('i',i)}><div class="rw"><button class="irow op" data-injopen="${esc(i.id)}" aria-expanded="true"><i class="lg ${i.s}"></i><b>${esc(i.n||'Ny skade')}</b>${CHV}</button>${aiB('i',i)}${delBtn('inj',i)}</div>
-   <div class="two">${cbHTML('inj','n',i.id,'Skade / område',i.n,'F.eks. høyre kne')}
-   </div>
-   <div class="fld"><span class="fl">Hvor alvorlig er den?</span>${stHTML(i)}</div>
+  if(!ui.injOpen||!ui.injOrd)ui.injOrd=[...st.inj].sort((a,b)=>SRK[a.s]-SRK[b.s]).map(i=>i.id);const oi=i=>{const k=ui.injOrd.indexOf(i.id);return k<0?999:k};renderBody();renderProf();$('inj-fig').style.setProperty('--n',st.inj.length);
+  const NM=i=>`<div class="two">${cbHTML('inj','n',i.id,'Skade / område',i.n,'F.eks. høyre kne')}</div>`;
+  $('inj-list').innerHTML=(st.inj.some(i=>/no|old/.test(aiSt('i',i)||''))?aiLeg():'')+[...st.inj].sort((a,b)=>oi(a)-oi(b)).map((i,ix)=>ui.injOpen!==i.id?`<div class="rw"><button class="irow ij"${aiA('i',i)} data-injopen="${esc(i.id)}" aria-expanded="false"><i class="inr ${i.s}">${ix+1}</i><b>${esc(i.n||'Uten navn')}</b><span class="ist">${SNN[i.s]}</span>${CHV}</button></div>`:`<div class="card inj" data-inj="${esc(i.id)}"${aiA('i',i)}><div class="rw"><button class="irow op" data-injopen="${esc(i.id)}" aria-expanded="true"><i class="inr ${i.s}">${ix+1}</i><b>${esc(i.n||'Ny skade')}</b>${CHV}</button>${aiB('i',i)}${delBtn('inj',i)}</div>
+   ${i.n?'':NM(i)}
+   <div class="fld"><span class="fl">Hvor alvorlig er den?</span>${stHTML(i,0)}<p class="sth">${esc(injEffect(i))}</p></div>
+   <label>Beskrivelse<textarea data-f="d" rows="3" placeholder="Hva kjenner du, hvor sitter det, når kommer det, og hvordan startet det?">${esc(i.d)}</textarea></label>
+   ${kartHTML(i)}
+   <details class="gmore injm" data-injm${ui.injM||!i.n||!areasOf(i).length?' open':''}><summary>Navn, sted og øvelser</summary>${i.n?NM(i):''}
    <div class="fld arb"><span class="fl">Hvor sitter den?</span><p class="arl"><b>${esc(areasOf(i).map(a=>areaTxt(i,a)).join(', '))||'Ikke valgt'}</b> <button class="linkish" data-aredit="${esc(i.id)}" aria-expanded="${ui.arE===i.id}">${ui.arE===i.id?'Ferdig':'Endre'}</button></p>
     <p class="gh">${areasOf(i).length?(n=>`Appen bruker dette til å finne øvelser som belaster stedet. Det gjelder ${n} av ${EXL.length} øvelser.`)(EXL.filter(e=>e.z.some(z=>areasOf(i).includes(z))).length):'Velg sted, så vet appen hvilke øvelser den skal passe på.'}</p>
     ${ui.arE===i.id?`<div class="pills ipo">${Object.entries(ARN).map(([k,t])=>`<button data-ar="${k}" aria-pressed="${areasOf(i).includes(k)}">${t}</button>`).join('')}</div>`:''}${(h=>h?`<div class="sds"><span class="fl">Hvilken side?</span>${h}</div>`:'')(sideHTML(i))}</div>
-   <label>Beskrivelse<textarea data-f="d" rows="4" placeholder="Hva kjenner du, hvor sitter det, når kommer det, og hvordan startet det?">${esc(i.d)}</textarea></label>
-   <div><div class="small" style="margin-bottom:6px">Øvelser du selv vil stoppe, til skaden er frisk</div><div class="blk">${i.bl.map(b=>`<button data-unblock="${esc(b)}" aria-label="Fjern ${esc(EX[b]?.n)}">${esc(EX[b]?.n||b)} ✕</button>`).join('')}<select data-addblock style="width:auto;max-width:100%"><option value="">+ Stopp en øvelse</option>${EXL.filter(e=>!i.bl.includes(e.id)).map(e=>`<option value="${e.id}">${esc(e.n)}</option>`).join('')}</select></div></div>
-   ${kartHTML(i)}</div>`).join('')||'<p class="empty">Ingen skader lagt inn.</p>';
+   <div><div class="small" style="margin-bottom:6px">Øvelser du selv vil stoppe, til skaden er frisk</div><div class="blk">${i.bl.map(b=>`<button data-unblock="${esc(b)}" aria-label="Fjern ${esc(EX[b]?.n)}">${esc(EX[b]?.n||b)} ✕</button>`).join('')}<select data-addblock style="width:auto;max-width:100%"><option value="">+ Stopp en øvelse</option>${EXL.filter(e=>!i.bl.includes(e.id)).map(e=>`<option value="${e.id}">${esc(e.n)}</option>`).join('')}</select></div></div></details></div>`).join('')||'<p class="empty">Ingen skader lagt inn.</p>';
 }
 
 /* ---------- Mål ---------- */
@@ -3515,7 +3581,7 @@ function goalForm(x){const num=!x.m||GM[x.m]!==0,ex=GM[x.m]||['','',''],show=num
 function renderGoals(){
   cbClose();
   const g=[...st.goals].sort((a,b)=>(+a.p||99)-(+b.p||99));
-  $('goal-list').innerHTML=(g.length?aiLeg():'')+(g.length?thead('tg',['Nr.','Prioritet','Mål','Nivå','Frist','Dette trenes']):'')+g.map((x,ix)=>{const sm=gSum(x);return ui.goalOpen!==x.id?`<div class="rw"><button class="irow gr tg"${aiA('g',x)} data-goalopen="${esc(x.id)}" aria-expanded="false"><span class="dc">${ix+1}</span><em title="Prioritet ${gPri(x.p)}">${gPri(x.p)}</em><b>${esc(x.n||'Mål uten navn')}${sm?`<small>${esc(sm)}</small>`:''}</b><span class="dc">${esc(gLev(x))}</span><span class="dc due">${gDue(x)}</span><span class="dc txt">${gName(x)?esc(goalAr(x).map(k=>AR[k][0]).join(', ')):'–'}</span>${CHV}</button>${aiB('g',x)}${delBtn('goal',x)}</div>`
+  $('goal-list').innerHTML=(g.length?aiLeg():'')+(g.length?thead('tg',['Nr.','Prioritet','Mål','Nivå','Frist','Dette trenes']):'')+g.map((x,ix)=>{const sm=gSum(x);return ui.goalOpen!==x.id?`<div class="rw"><button class="irow gr tg"${aiA('g',x)} data-goalopen="${esc(x.id)}" aria-expanded="false"><span class="dc">${ix+1}</span><em title="Prioritet ${gPri(x.p)}">${gPri(x.p)}</em><b>${esc(x.n||'Mål uten navn')}${sm?`<small>${esc(sm)}</small>`:''}</b><span class="dc">${esc(gLev(x))}</span><span class="dc due">${gDue(x)}</span><span class="dc txt">${gName(x)?esc(goalAr(x).map(k=>AR[k][0]).join(', ')):'–'}</span>${CHV}</button></div>`
    :`<div class="card inj goal" data-goal="${esc(x.id)}"${aiA('g',x)}><div class="rw"><button class="irow op" data-goalopen="${esc(x.id)}" aria-expanded="true"><em>${gPri(x.p)}</em><b>${esc(x.n||'Nytt mål')}</b>${CHV}</button>${aiB('g',x)}${delBtn('goal',x)}</div>${gCurve(x)}${gvHTML(x)}${goalForm(x)}<div class="gfoot"><span></span><button class="btn-acc" data-goaldone>Ferdig</button></div></div>`}).join('')||'<p class="empty">Ingen mål ennå. Legg til det første, så bygger planene rundt det.</p>';
 }
 function goalClick(t){let b;const c=t.closest('[data-goal]'),x=c&&st.goals.find(x=>x.id===c.dataset.goal);if(!x)return false;
@@ -3596,7 +3662,7 @@ function navTop(){const c=ui.tab==='plan'&&ui.psub==='uke',top=c?'uke':['okter',
 function goPlan(){setTab('plan');if(ui.psub==='uke'||!ui.psub){if(st.plans.length)setPSub('mine');else{ui.pmode=defMode();renderPlanner();setPSub('lag')}}}
 function setPSub(k){ui.psub=k;navTop();document.querySelectorAll('.subtabs [data-psub]').forEach(b=>b.setAttribute('aria-selected',b.dataset.psub===k));document.querySelectorAll('[data-pp]').forEach(d=>d.hidden=d.dataset.pp!==k);if(k==='mine')tlxFix()}
 /* Etter at en plan er laget eller endret: vis den under Mine planer */
-function showPlan(id){subSwap(()=>setPSub('mine'));ui.ptl=id||null;ptlMark();const e=id&&document.querySelector(`#plan-list [data-key="plan-${CSS.escape(id)}"]`);if(e&&e.getBoundingClientRect().top>innerHeight*.6)e.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
+function showPlan(id){subSwap(()=>setPSub('mine'));if(id){for(const p of st.plans)ui.open['plan-'+p.id]=p.id===id;ui.ptl=id;renderPlans()}else ui.ptl=null;ptlMark();const e=id&&document.querySelector(`#plan-list [data-key="plan-${CSS.escape(id)}"]`);if(e&&e.getBoundingClientRect().top>innerHeight*.6)e.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
 const padTop=()=>{const nh=nav.offsetHeight,sb=document.querySelector('section.on .subtabs');document.documentElement.style.scrollPaddingTop=(nh+(sb?sb.offsetHeight+12:0)+12)+'px'};
 function setTab(t){if(t==='uke'){t='plan';if(ui.tab===t&&ui.psub!=='uke')scrollTo({top:0});setPSub('uke')}if(t==='bib')t=ui.bsub||'okter';if(t!=='okter')ui.sel=null;const isB=['okter','ovelser','filosofi'].includes(t);if(isB)ui.bsub=t;if(t==='filosofi')renderPhil();if(ui.tab!==t)scrollTo({top:0});ui.tab=t;if(t==='okter'){renderSessions();renderGen()}if(t==='ovelser')renderLib();if(t==='plan')renderPlanner();if(t==='utstyr'&&dbDone&&!st.base&&!(st.gd||{}).eq){st.gd={...(st.gd||{}),eq:1};save()}navTop();document.querySelectorAll('section[data-p]').forEach(s=>s.classList.toggle('on',s.dataset.p===t));padTop()}
 function pname(t,a,b){const A=pd(a),B=pd(b),f=d=>`${pad(d.getDate())}.${pad(d.getMonth()+1)}`,y=A.getFullYear()!==B.getFullYear();return`${t==='kort'?'Korttidsplan':'Langtidsplan'} ${f(A)}${y?'.'+String(A.getFullYear()).slice(2):''}–${f(B)}${y?'.'+String(B.getFullYear()).slice(2):''}`}
@@ -3927,6 +3993,7 @@ if(!booting&&!hd?.ui)ui.tab=startTab();
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b){if(b.dataset.t==='plan')goPlan();else setTab(b.dataset.t)}});
 document.addEventListener('click',e=>{
   const t=e.target;
+  {const q=t.closest('.planc>summary');if(q&&!t.closest('button')){e.preventDefault();plTog(q.parentNode.dataset.key.slice(5));return}}
   const rn=t.closest('[data-rename]');if(rn){e.preventDefault();ui.ren=rn.dataset.rename;ui.open['plan-'+ui.ren]=true;renderPlans();const i=$('ren-in');if(i){i.focus();i.select()}return}
   const rs=t.closest('[data-rensave]');if(rs){renamePlan(rs.dataset.rensave);return}
   if(t.closest('[data-rencancel]')){ui.ren=null;renderPlans();return}
@@ -3961,12 +4028,14 @@ document.addEventListener('click',e=>{
   if(t.closest('[data-sedreset]')){const[a,b2,c]=ui.pe.split('|');ui.pe=null;swClose();relocate(a,b2,c,null);return}
   if(t.closest('[data-sedsave]')){if(!ui.ped.fs.length){$('sed-msg').textContent='Velg minst ett fokus.';return}const[a,b2,c]=ui.pe.split('|');ui.pe=null;swClose();relocate(a,b2,c,{...ui.ped,fs:[...ui.ped.fs]});return}
   const pe=t.closest('[data-pedit]');if(pe){e.preventDefault();editPlan(pe.dataset.pedit);return}
-  if(t.closest('[data-editcancel]')){ui.edit=null;$('pf-msg').textContent='';renderForm();return}
+  if(t.closest('[data-editcancel]')){ui.edit=null;pfRes();$('pf-msg').textContent='';renderForm();return}
   if(t.id==='g-again'){generate(true);return}
   const gp=t.closest('[data-gp]');if(gp){const k=gp.dataset.gp;gpPick(k);$('pf-msg').textContent='';renderForm();document.querySelector(`[data-gp="${CSS.escape(k)}"]`)?.focus({preventScroll:true});return}
   if(t.closest('[data-gomal]')){setTab('skader');setSub('mal');return}
   const pf=t.closest('[data-pf]');if(pf){const[k,v]=pf.dataset.pf.split('|'),f=ui.pf,m=ui.pmode;
     if(k==='ft'){fT()[m]=v;$('pf-msg').textContent='';renderForm();return}
+    if(k==='fol'){const c=pfFol(m);fF()[m]=c&&c.id===v?'':v;fA()[m]=null;ui.folO=false;$('pf-msg').textContent='';renderForm();document.querySelector(`[data-pf="${CSS.escape('fol|'+v)}"]`)?.focus({preventScroll:true});return}
+    if(k==='folo'||k==='folr'){if(k==='folo')ui.folO=!ui.folO;else fA()[m]=null;renderForm();document.querySelector('[data-pf="folo|"]')?.focus({preventScroll:true});return}
     if(k==='ia'){const a=indSel(m),j=a.indexOf(v);if(j>=0)a.splice(j,1);else a.push(v);fA()[m]=a;renderForm();return}
     if(k==='iall'){fA()[m]=indSel(m).length===goalAreas().length?[]:goalAreas().map(x=>x.k);renderForm();return}
     if(k==='d')f.d[m]=v;else if(k==='loc')f.loc=v;else if(k==='locs'){const i=f.locs.indexOf(v);if(i>=0){if(f.locs.length>1)f.locs.splice(i,1)}else f.locs.push(v);f.locs.sort((a,b)=>LOC.findIndex(x=>x.id===a)-LOC.findIndex(x=>x.id===b))}
@@ -3977,14 +4046,13 @@ document.addEventListener('click',e=>{
     $('pf-msg').textContent='';renderForm();return}
   const ov=t.closest('[data-ovr]');if(ov){const id=ov.dataset.ovr;if(st.ovr[id])delete st.ovr[id];else st.ovr[id]=true;save();renderLib();return}
   const ph=t.closest('[data-phil],[data-philreset]');if(ph){const k=ph.dataset.phil;if(k){st.phil={...(st.phil||{})};if(phOn(k))st.phil[k]=false;else delete st.phil[k]}else st.phil={};save();autoRevise();renderPhil();if(k)document.querySelector(`[data-phil="${k}"]`)?.focus({preventScroll:true});return}
-  const tl=t.closest('[data-ptl]');if(tl){const id=tl.dataset.ptl,off=ui.ptl===id;ui.ptl=off?null:id;document.querySelectorAll('#plan-list .planc').forEach(c=>{const o=!off&&c.dataset.key==='plan-'+id;c.open=o;ui.open[c.dataset.key]=o});ptlMark();
-    if(!off){tlxFix();document.querySelector(`#plan-list [data-key="plan-${CSS.escape(id)}"]`)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}return}
+  const tl=t.closest('[data-ptl]');if(tl){const id=tl.dataset.ptl,o=!(ui.ptl===id&&ui.open['plan-'+id]);plTog(id,o);if(o)plTop(document.querySelector(`#plan-list [data-key="plan-${CSS.escape(id)}"]`),1);return}
   const ps=t.closest('[data-psub]');if(ps){const k=ps.dataset.psub;if(k==='lag'&&!ui.edit&&ui.psub!=='lag'){const m=defMode();if(m!==ui.pmode){ui.pmode=m;renderPlanner()}}subSwap(()=>setPSub(k));return}
   const bs=t.closest('[data-bsub]');if(bs){subSwap(()=>setTab(bs.dataset.bsub));return}
   const gt=t.closest('[data-goto]');if(gt){setTab(gt.dataset.goto);return}
-  const pm=t.closest('[data-pmode]');if(pm){if(ui.edit&&pm.dataset.pmode!==ui.pmode)ui.edit=null;ui.pmode=pm.dataset.pmode;ui.pmU=true;renderPlanner();return}
-  const pht=t.closest('[data-phase]');if(pht){const[id,i]=pht.dataset.phase.split('|');const H=ui.php||(ui.php={}),off=H[id]===+i;if(off)delete H[id];else H[id]=+i;if(id==='ny')renderForm();else renderPlans();tlxFix();document.querySelector(`[data-phase="${CSS.escape(id)}|${i}"]`)?.focus({preventScroll:true});
-    if(!off)document.querySelector(`[data-ph="${CSS.escape(id)}|${i}"]`)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'});return}
+  const pm=t.closest('[data-pmode]');if(pm){if(ui.edit&&pm.dataset.pmode!==ui.pmode){ui.edit=null;pfRes()}ui.pmode=pm.dataset.pmode;ui.pmU=true;renderPlanner();return}
+  const pht=t.closest('[data-phase]');if(pht){const[id,i]=pht.dataset.phase.split('|');const H=ui.php||(ui.php={}),ny=id==='ny',off=ny&&H[id]===+i;if(off)delete H[id];else H[id]=+i;if(ny)renderForm();else renderPlans();tlxFix();document.querySelector(`[data-phase="${CSS.escape(id)}|${i}"]`)?.focus({preventScroll:true});
+    if(ny&&!off)document.querySelector(`[data-ph="${CSS.escape(id)}|${i}"]`)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'});return}
   const mp=t.closest('[data-mkphase]');if(mp){const[id,i]=mp.dataset.mkphase.split('|');const p=st.plans.find(x=>x.id===id),ph=p.phases[+i];
     makeShort({mode:p.mode||'dyn',start:ph.s,days:ph.w*7,loc:p.loc,locs:pLocs(p),fs:[],link:p.id,daily:p.daily!==false,nLong:Math.min(5,p.per),len:p.len||30,lens:p.lens,rest:p.rest||[6],...(p.wk?wkOpt(p.wk):{}),...(ph.ar?{ind:true,ar:[...ph.ar],fs:[]}:{})});renderPlans();showPlan(st.plans[0]?.id);return}
   if(t.closest('[data-runres]')){runBack();return}
@@ -4314,7 +4382,7 @@ document.addEventListener('pointerout',e=>{if(holdB&&e.target.closest('.hold')==
 document.addEventListener('contextmenu',e=>{if(e.target.closest('.hold'))e.preventDefault()});
 document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('.hold');if(b&&(e.key===' '||e.key==='Enter')){e.preventDefault();if(!e.repeat)holdStart(b)}});
 document.addEventListener('keyup',e=>{if(holdB&&(e.key===' '||e.key==='Enter'))holdEnd()});
-document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('.eqin')){ui.eqIn=d.open;return}if(d.matches&&d.matches('.gmore')){ui.goalMore=d.open;return}if(d.matches&&d.matches('details[data-key]')){ui.open[d.dataset.key]=d.open;/* lukkes økta mens kortversjonen vises, viser forsiden hele økta igjen */if(!d.open&&ui.mini&&d.matches('.sess')&&ui.mini.startsWith(d.dataset.key+'|')){ui.mini=null;if(ui.tab==='okter')renderSessions();else if($('g-out').contains(d)||ui.tab==='plan')renderGen()}if(!d.open&&ui.ptl&&d.dataset.key==='plan-'+ui.ptl){ui.ptl=null;ptlMark()}}},true);
+document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('.eqin')){ui.eqIn=d.open;return}if(d.matches&&d.matches('.injm')){ui.injM=d.open;return}if(d.matches&&d.matches('.gmore')){ui.goalMore=d.open;return}if(d.matches&&d.matches('details[data-key]')){ui.open[d.dataset.key]=d.open;/* lukkes økta mens kortversjonen vises, viser forsiden hele økta igjen */if(!d.open&&ui.mini&&d.matches('.sess')&&ui.mini.startsWith(d.dataset.key+'|')){ui.mini=null;if(ui.tab==='okter')renderSessions();else if($('g-out').contains(d)||ui.tab==='plan')renderGen()}if(!d.open&&ui.ptl&&d.dataset.key==='plan-'+ui.ptl){ui.ptl=null;ptlMark()}}},true);
 document.addEventListener('input',e=>{
   const t=e.target;
   if(t.id==='pf-start'){const f=ui.pf,m=ui.pmode;f.start=t.value;if(m!=='okt'&&f.d[m]!=='dato')f.end=presetEnd(m,f.start,f.d[m]);syncDates();return}
@@ -4346,6 +4414,7 @@ document.addEventListener('change',e=>{
   if(t.dataset.gpd){const g=gpNow();if(t.value){g[t.dataset.gpd]=t.value;g.k='egen'}renderForm();return}
   if(t.dataset.eq){const l=t.dataset.eq;const s=new Set(st.eq[l]||[]);t.checked?s.add(t.value):s.delete(t.value);st.eq[l]=[...s];save();if(t.closest('[data-eqin]')){const v=t.value;renderEq();renderForm();document.querySelector(`[data-eqin] [data-eq="${l}"][value="${v}"]`)?.focus({preventScroll:true});return}if(t.value==='db'||t.value==='skiver'&&l==='hjemme'){const v=t.value;renderEq();document.querySelector(`section.on [data-eq="${l}"][value="${v}"]`)?.focus({preventScroll:true})}else{const c=document.querySelector(`[data-eqopen="${l}"] em`);if(c)c.textContent=st.eq[l].length+' valgt'}return}
 });
+document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('.spot');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(!e.repeat)g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 document.addEventListener('keydown',e=>{if(e.target.id!=='ren-in')return;if(e.key==='Enter'){e.preventDefault();renamePlan(ui.ren)}else if(e.key==='Escape'){ui.ren=null;renderPlans()}});
 addEventListener('claude:export',e=>e.detail.setRows('#lib-list',EXL.map(x=>({'Øvelse':x.n,'Også kalt':x.a,'Kategori':CAT[x.k],'Utstyr':x.eq.map(q=>EQ[q]||'Basseng').join(', ')||'Uten utstyr','Utførelse':x.d,'Vurdering':({1:'Liker','-1':'Misliker'})[rate(x.id)]||'Nøytral','Video':vurl(x)}))));
 /* Første visning. Må stå sist, så alt over er definert når lagrede data tegnes. */
