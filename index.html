@@ -1695,7 +1695,7 @@ const dayShortLoc=(locs,longLoc,n)=>{if(locs.length===1)return locs[0];if(longLo
 const hasGear=l=>l==='basseng'||(l!=='uten'&&eqFor(l).length>0);
 const shortFoci=fs=>fs.length>1?fs.slice(0,4).map(f=>[f]):[fs,['helkropp'],['rygg'],fs];
 /* Blander lagde og faste kortøkter for ett sted; faste du liker, kommer to ganger. Faste økter har ikke eget sted, så de brukes bare på planens hovedsted (main). */
-function shortMix(l,gen,main){const F=l==='basseng'||l!==main?[]:S.filter(s=>s.min===15&&!sDis(s.id)&&!(st.hid||[]).includes(s.id)&&(q=>q&&!q.miss)(plan(s,l)));
+function shortMix(l,gen,main){/* planer får nye økter. Faste økter er bare reserve (valgt av brukeren 25.12.2026) */const N=gen();if(N.length)return N;const F=l==='basseng'||l!==main?[]:S.filter(s=>s.min===15&&!sDis(s.id)&&!(st.hid||[]).includes(s.id)&&(q=>q&&!q.miss)(plan(s,l)));
   if(F.length>3)for(const s of F.filter(s=>sRate(s.id)===1)){const i=F.indexOf(s);F.splice((i+Math.ceil(F.length/2))%F.length,0,s)}
   if(!hasGear(l)&&F.length>=3)return F;const G=gen();if(!F.length)return G;const out=[];for(let i=0;i<Math.max(F.length,G.length);i++)out.push(G[i%G.length],F[i%F.length]);return out}
 function shortCore(o,pid){
@@ -1709,11 +1709,11 @@ function shortCore(o,pid){
   const cap=multi?6:10,SHL={},shN={},shName=(i,l)=>`Kortøkt ${i+1}${multi?' · '+LN(l):''}`;
   const shList=l=>SHL[l]||(SHL[l]=A?A.slice(0,cap).map((k,i)=>mk(15,[AR[k][1]],shName(i,l),l,[k])):shortMix(l,()=>shortFoci(fsAt(pd(o.start))).map((f,i)=>mk(15,f,shName(i,l),l)),dl));
   const LS=o.lens&&o.lens.length?o.lens:[o.len||30];
-  const ex=S.filter(s=>s.min>=30&&LS.some(m=>Math.abs(s.min-m)<=15)&&ok(s)&&!sDis(s.id)),cache={},li={};
+  const cache={},li={};
   let nx=0;const longFor=(fs,wm)=>{const k=fs.join('+')+(wm?'|'+wm:'');if(!cache[k]){const g=[],L=[];
       /* Hver økt bygges for ett sted; stedene veksler fra økt til økt */
       const nv=wm?clamp(o.wk.filter(x=>x===wm).length,2,4):Math.min(6,Math.max(2,Math.min(4,o.nLong||2),LS.length));for(let r=0;r<nv;r++)for(const l of locs)g.push(mk(wm||LS[r%LS.length],fs,wm?`Økt ${k}|${r+1}|${l}`:`Økt ${String.fromCharCode(65+nx++)}`,l));
-      const exx=link||multi||(o.fs||[]).length>1?[]:wm?ex.filter(s=>lenB(s.min)===wm):ex;for(let i=0;i<Math.max(g.length,exx.length);i++){if(g[i])L.push(g[i]);if(exx[i])L.push(exx[i])}cache[k]=L;li[k]=0}
+      const exx=[];for(let i=0;i<Math.max(g.length,exx.length);i++){if(g[i])L.push(g[i]);if(exx[i])L.push(exx[i])}cache[k]=L;li[k]=0}
     return cache[k][li[k]++%cache[k].length]};
   const RD=[].concat(o.rest??[]).map(Number).filter(x=>x>=0),av=[0,1,2,3,4,5,6].filter(d=>!RD.includes(d)),nL=Math.min(o.nLong||0,av.length);
   const pat=[...Array(nL)].map((_,i)=>av[Math.floor(i*av.length/nL)]);
