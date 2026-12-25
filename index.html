@@ -2470,17 +2470,25 @@ function goalPlanHTML(pg){const G0=gSorted();if(!G0.length)return NOGOAL;const s
    Uten langtidsplan foreslås hele veien til siste frist. Brukeren kan flytte begge datoene fritt.
    ui.pf.g = {k: 'fase|<plan>|<nr>' | 'hele' | 'egen', s, e, b: valget datoene bygger på}. */
 function gpLong(){const t=ymd(new Date()),ed=ui.edit;return st.plans.filter(p=>p.type==='lang'&&p.id!==ed&&p.phases.length&&pEnd(p)>=t).sort((a,b)=>(a.phases[0].s<=t?0:1)-(b.phases[0].s<=t?0:1)||pAge(b)-pAge(a))[0]||null}
-function gpOpts(){const t=ymd(new Date()),L=gpLong(),O=[];if(L)L.phases.forEach((h,i)=>{if(h.e>=t&&O.length<4)O.push({k:`fase|${L.id}|${i}`,t:`Fase ${i+1}: ${h.name.replace(/^Spesifikk:.*/,'Spesifikk')}`,s:h.s<t?t:h.s,e:h.e,h})});
-  O.push({k:'hele',t:futureDl(t).length?'Til siste frist':'12 uker',s:t,e:goalEnd(t)});return O}
+/* Første dag i fasen uten korttidsplan. Tom når korttidsplanene alt dekker resten av fasen. */
+function gpFri(h){const t=ymd(new Date()),K=st.plans.filter(p=>p.type==='kort'&&p.id!==ui.edit&&p.days.length);let s=h.s<t?t:h.s;for(let i=0;i<K.length+1;i++){const k=K.find(p=>p.start<=s&&pEnd(p)>=s);if(!k)break;s=ymd(addD(pd(pEnd(k)),1))}return s<=h.e?s:''}
+/* Uten langtidsplan: hele veien til siste frist. Med langtidsplan: fasene som ikke har korttidsplan ennå (høyst fire, høyst tolv uker hver). */
+function gpOpts(){const t=ymd(new Date()),L=gpLong(),O=[];
+  if(L){const A=L.phases.map((h,i)=>({h,i,s:gpFri(h)})).filter(x=>x.h.e>=t),F=A.filter(x=>x.s);(F.length?F:A).slice(0,4).forEach(({h,i,s})=>{const a=s||(h.s<t?t:h.s),z=ymd(addD(pd(a),83));O.push({k:`fase|${L.id}|${i}`,i,t:`Fase ${i+1}: ${h.name.replace(/^Spesifikk:.*/,'Spesifikk')}`,s:a,e:h.e<z?h.e:z,h,full:!s,etter:!!s&&s>(h.s<t?t:h.s)})})}
+  if(!O.length||ui.edit)O.push({k:'hele',t:futureDl(t).length?'Til siste frist':'12 uker',s:t,e:goalEnd(t)});return O}
 /* Tar i bruk et periodevalg. En fase henter også steder og ukeoppsett fra langtidsplanen som utgangspunkt. */
 function gpPick(k){const f=ui.pf,O=gpOpts(),o=O.find(x=>x.k===k)||O[O.length-1];f.g={k:o.k,b:o.k,s:o.s,e:o.e};
   if(o.h){const L=st.plans.find(p=>p.id===o.k.split('|')[1]);f.locs=[...pLocs(L)];f.rest=[...(L.rest||[6])].map(Number);}}
 function gpNow(){const f=ui.pf,O=gpOpts(),g=f.g,t=ymd(new Date());
-  if(!g||(!ui.edit&&(g.s<t||(g.k!=='egen'&&!O.some(o=>o.k===g.k))))){const a=O[0],left=a.h?nDays(a.s,a.e):99;gpPick((a.h&&left<7&&O[1]?O[1]:a).k)}
+  if(!g||(!ui.edit&&(g.s<t||(g.k!=='egen'&&!O.some(o=>o.k===g.k&&(!o.h||o.s===g.s)))))){const a=O[0],left=a.h?nDays(a.s,a.h.e):99;gpPick((a.h&&left<7&&O[1]?O[1]:a).k)}
   else if(g.k==='hele'&&!ui.edit)g.e=goalEnd(g.s);
   return f.g}
-/* Hva slags plan perioden gir: hele veien = langtidsplan som følger fristene, over 12 uker = langtidsplan med fast slutt, ellers korttidsplan */
-const gpKind=g=>g.k==='hele'?'auto':nDays(g.s,g.e)>84?'lang':'kort';
+/* Hva slags plan perioden gir: hele veien = langtidsplan som følger fristene, over 12 uker = langtidsplan med fast slutt, ellers korttidsplan.
+   Den første planen fra målene er alltid en langtidsplan, også når brukeren setter egne datoer. */
+const gpKind=g=>g.k==='hele'?'auto':nDays(g.s,g.e)>84||!ui.edit&&!gpLong()?'lang':'kort';
+/* Hva planen blir, sagt med ord */
+function gpHva(g){const kd=gpKind(g);if(kd!=='kort')return[gpLong()?'Langtidsplan':'Langtidsplan først','Deler veien til målene i faser. Etterpå foreslår appen korttidsplaner for hver fase.'];
+  const X=gpAreas(g),o=gpOpts().find(x=>x.k===g.k);return[X.H.length===1?`Korttidsplan for fase ${X.H[0].i+1}: ${esc(tx(X.H[0].h.name))}`:X.H.length?`Korttidsplan for fase ${X.H[0].i+1}${X.H.length>2?'–':' og '}${X.H[X.H.length-1].i+1}`:'Korttidsplan',`${X.L?`Følger ${esc(pn(X.L))}.`:''}${o&&o.full?' Alle fasene har alt en korttidsplan.':o&&o.etter?' Starter når korttidsplanen du alt har, er ferdig.':''}`]}
 /* Områdene for en kort periode: dem fasene den dekker har, mest dekket først. Uten faser: alle fra målene. */
 function gpAreas(g){const L=gpLong(),A=goalAreas(g.s).map(a=>a.k);if(!L)return{ar:A,L:null,H:[]};
   const H=L.phases.map((h,i)=>({h,i,n:Math.max(0,nDays(h.s>g.s?h.s:g.s,h.e<g.e?h.e:g.e))})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n);
@@ -2589,10 +2597,11 @@ function renderForm(){
   if(m==='mal'&&!ed&&gSorted().length)h=pfSum()+`<details class="pfx" id="pf-x"${ui.pfX?' open':''}><summary>Tilpass</summary>${h}</details>`;
   if(ed)h=`<div class="note" style="margin:0 0 10px"><b>Endrer «${esc(pn(ed))}».</b> Endre det du vil og trykk «Lagre endringer». Dager som er krysset av som gjort, beholdes. <button data-editcancel>Avbryt</button></div>`+h;
   $('pf').innerHTML=h;
-  $('pf-go').textContent=ed?'Lagre endringer':m==='okt'?'Lag økt':m==='kort'?'Lag korttidsplan':m==='mal'?'Lag plan fra målene':'Lag langtidsplan';
+  $('pf-go').textContent=ed?'Lagre endringer':m==='okt'?'Lag økt':m==='kort'?'Lag korttidsplan':m==='mal'&&gSorted().length&&gpKind(gpNow())==='kort'?'Lag korttidsplan':'Lag langtidsplan';
 }
 function pfSum(){const f=ui.pf,g=gpNow(),ok=g.s&&g.e&&g.e>=g.s,W=f.wk,n=W.filter(Boolean).length,L=gSorted(),no=f.locs.filter(l=>['hjemme','senter','reise'].includes(l)&&!(st.eq[l]||[]).length),row=(a,b)=>`<div><dt>${a}</dt><dd>${b}</dd></div>`;
-  return`<div class="pfs"><h3>Forslag til deg</h3><dl>${row('Periode',ok?`${esc(rng(g.s,g.e))}<small>${esc(spanTxt(g.s,g.e))}</small>`:'Velg datoer under Tilpass')}${row('Uka',n?`${n} ${n===1?'dag':'dager'} med trening<small>${W.map((m,i)=>m?`${WKN[i].slice(0,3)} ${m}`:'').filter(Boolean).join(' · ')} min</small>`:'Ingen dager valgt')}${row('Hvor',esc(f.locs.map(LN).join(', '))+(no.length?`<small>${esc(no.map(LN).join(' og '))} har ikke noe utstyr krysset av. <button class="linkish" data-goeq="${no[0]}">Kryss av utstyr</button></small>`:''))}${row('Mål',`${L.length} ${L.length===1?'mål':'mål, etter prioritet'}<small>Først: ${esc(gName(L[0]))}</small>`)}</dl></div>`}
+  const hv=gpHva(g);
+  return`<div class="pfs"><h3>Forslag til deg</h3><dl>${row('Plan',`${hv[0]}<small>${hv[1]}</small>`)}${row('Periode',ok?`${esc(rng(g.s,g.e))}<small>${esc(spanTxt(g.s,g.e))}</small>`:'Velg datoer under Tilpass')}${row('Uka',n?`${n} ${n===1?'dag':'dager'} med trening<small>${W.map((m,i)=>m?`${WKN[i].slice(0,3)} ${m}`:'').filter(Boolean).join(' · ')} min</small>`:'Ingen dager valgt')}${row('Hvor',esc(f.locs.map(LN).join(', '))+(no.length?`<small>${esc(no.map(LN).join(' og '))} har ikke noe utstyr krysset av. <button class="linkish" data-goeq="${no[0]}">Kryss av utstyr</button></small>`:''))}${row('Mål',`${L.length} ${L.length===1?'mål':'mål, etter prioritet'}<small>Først: ${esc(gName(L[0]))}</small>`)}</dl></div>`}
 document.addEventListener('toggle',e=>{if(e.target.id==='pf-x'){ui.pfX=e.target.open;tlxFix()}},true);
 function renderPlanner(){
   setTimeout(tlxFix);autoRevise();renderWeek();
@@ -3297,7 +3306,8 @@ function coNew(id){if(id&&ui.kept&&ui.kept.id===id){const n=ui.kept.hull.length;
 function submitForm(){
   const f=ui.pf,m=ui.pmode,WO=m==='okt'?null:wkOpt(f.wk),msg=x=>{$('pf-msg').textContent=x},edId=ui.edit;
   if(m==='mal'){if(!gSorted().length)return msg('Legg inn minst ett mål først.');if(!f.wk.some(Boolean))return msg(NOWK);
-    const g=gpNow(),n=nDays(g.s,g.e),kd=gpKind(g);if(!g.s||!g.e||!(n>0))return msg('Til-datoen må være etter fra-datoen.');if(n>731)return msg('En plan kan vare opptil to år.');
+    const g=gpNow(),n=nDays(g.s,g.e),kd=gpKind(g);if(!g.s||!g.e||!(n>0))return msg('Til-datoen må være etter fra-datoen.');if(n>731)return msg('En plan kan vare opptil to år.');if(!edId&&kd==='lang'&&!gpLong()&&n<28)return msg('Den første planen er en langtidsplan og må vare i minst fire uker. Trenger du noe kortere, velger du «Korttidsplan» øverst.');
+    if(!edId&&(gpOpts().find(o=>o.k===g.k)||{}).full)return msg('Alle fasene har alt en korttidsplan. Du kan endre dem under Mine planer.');
     const base={mode:f.mode||'dyn',start:g.s,loc:f.locs[0],locs:[...f.locs],...WO,fs:[],ind:true,gm:1};
     if(kd==='kort'){const X=gpAreas(g),lo={...base,days:n,link:X.L?X.L.id:null,ar:X.ar,all:!X.own};if(!doEdit(o=>makeShort(o),lo))makeShort(lo)}
     else{const lo={...base,weeks:Math.ceil(n/7),ar:[],all:true,...(kd==='auto'?{auto:true}:{end:g.e})};if(!doEdit(o=>makeLong(o),lo))makeLong(lo)}
