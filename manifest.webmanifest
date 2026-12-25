@@ -1,13 +1,13 @@
 {
- "name": "Fitness Planner",
- "short_name": "Fitness",
+ "name": "Takt",
+ "short_name": "Takt",
  "id": "./",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "lang": "no",
  "background_color": "#e9eaec",
- "theme_color": "#111111",
+ "theme_color": "#0a0f10",
  "icons": [
   {
    "src": "icon-192.png",
