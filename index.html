@@ -117,7 +117,7 @@ section[data-p]{display:none}section[data-p].on{display:block}
 .note{background:var(--acc2);border-radius:10px;padding:10px 12px;margin-top:12px;font-size:15px}
 .hidden-note{margin-top:8px}
 #s-week .day:first-child{border-top:0}
-.schip:has(.sbtn[aria-expanded=true]) .fico .m{fill:var(--card)}.schip:has(.sbtn[aria-expanded=true]) .fico .ln{stroke:var(--card)}.schip:has(.sbtn[aria-expanded=true]) .sn::after{color:inherit!important}
+.schip:has(.sbtn[aria-expanded=true]) .fico .m{fill:var(--card)}.schip:has(.sbtn[aria-expanded=true]) .fico .ln{stroke:var(--card)}
 .src{font-size:13px;color:var(--mute);display:block}
 .flag{grid-column:1/-1;font-size:14px;color:var(--bad)}
 </style>
@@ -186,7 +186,6 @@ section[data-p]{display:none}section[data-p].on{display:block}
 .srow .sloc{display:inline-flex;align-items:center;gap:3px}.srow .sloc .fico{width:16px;height:16px}.srow .sloc .fico svg{width:16px;height:16px}
 .srow .sedt{font-style:italic}.sff{font-size:14px;line-height:1.3;overflow-wrap:anywhere}.srow .tstg{font-weight:700;opacity:1}
 .srow .sbtn[aria-expanded=true]::after{content:none}
-.srow .ico.sed{height:auto;align-self:stretch;width:40px}
 .day.rest{color:var(--mute)}
 .day.today b{color:var(--acc)}
 .day input{width:22px;height:22px;accent-color:var(--acc)}
@@ -218,13 +217,9 @@ section[data-p]{display:none}section[data-p].on{display:block}
 #s-week:has(.dayx) .day:not(:has(.dayx)),.wk:has(.dayx) .day:not(:has(.dayx)){opacity:.5}
 .schip{display:inline-flex;align-items:center;margin:3px 6px 3px 0;border:1px solid var(--line);border-radius:999px;background:var(--card);overflow:hidden;vertical-align:middle}
 .schip .sbtn{margin:0;text-align:left;border:0;border-radius:0;background:transparent}
-.schip .ico.sed{width:36px;height:38px;border:0;border-left:1px solid var(--line);border-radius:0}
 .schip:has(.sbtn[aria-expanded=true]){background:var(--ink);border-color:var(--ink)}
 .schip:has(.sbtn[aria-expanded=true]) .sbtn{background:transparent;color:var(--card)}
-.schip:has(.sbtn[aria-expanded=true]) .ico.sed{color:var(--card);border-left-color:color-mix(in srgb,var(--card) 45%,transparent)}
-.schip .ico.sed[aria-expanded=true]{color:var(--acc);background:var(--acc2)}
-.schip:has(.sbtn[aria-expanded=true]) .ico.sed[aria-expanded=true]{background:color-mix(in srgb,var(--card) 20%,transparent);color:var(--card)}
-.sedit{margin:6px 0;padding:12px}
+.sedit{margin:12px 0;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .pright{display:flex;align-items:center;gap:4px}
 .ico{display:inline-grid;place-items:center;width:36px;height:36px;padding:0;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--mute);cursor:pointer}
 .ico:hover,.ico:focus-visible{color:var(--ink);border-color:var(--line,#3a3d42)}
@@ -450,7 +445,7 @@ button.hdel.hold{background-image:linear-gradient(color-mix(in srgb,var(--bad) 5
 .cospin{display:flex;gap:12px;align-items:center;margin-bottom:8px}.cospin i{width:26px;height:26px;flex:none;border-radius:50%;border:3px solid var(--line);border-top-color:var(--acc);animation:cosp 1s linear infinite}.cospin b,.cospin span{display:block}.cospin span{color:var(--mute);font-size:14.5px}@keyframes cosp{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){.cospin i{animation-duration:4s}}
 .cot{display:grid;grid-template-columns:minmax(0,1fr) 84px auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.cot b,.cot .small{display:block}.cot input{width:84px;min-height:44px}.cot button{min-height:44px;padding:0 12px}.cosw{display:flex;gap:14px;align-items:flex-start;justify-content:space-between}
 .cor{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;margin:0 0 8px;padding:4px 10px 4px 0}.cor label{flex:1;min-width:0;display:flex;gap:12px;align-items:center;min-height:52px;padding:6px 0 6px 12px;cursor:pointer}.cor input{width:22px;height:22px;flex:none;accent-color:var(--acc)}.cor b,.cor small{display:block}.cor small{color:var(--mute);font-size:14px;line-height:1.35;margin-top:2px}.cor>button{min-height:44px;padding:0 14px}.cor.now{background:color-mix(in srgb,var(--cl) 10%,transparent)}.cor.now small{color:inherit;font-weight:600}.cor .cosp{display:inline-block;width:13px;height:13px;margin-right:6px;vertical-align:-1px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--acc);animation:cosp 1s linear infinite}.fopt.ga[aria-checked=true],.fbtn[aria-pressed=true],.gpo button[aria-pressed=true]{border-color:var(--ink)!important;box-shadow:none!important}
-.ex .dkm{flex:none;margin:0;color:var(--mute)}.linkish.dka{padding:4px 6px;font-size:13.5px;min-height:28px}.exb .exr .exa{margin-left:auto}.pick.dko svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.dayx .sct .pick.dko[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.ex .dkm{flex:none;margin:0;color:var(--mute)}.linkish.dka{padding:4px 6px;font-size:13.5px;min-height:28px}.exb .exr .exa{margin-left:auto}.pick.dko svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.dayx .sct .pick.dko:is([aria-pressed=true],[aria-expanded=true]){background:var(--ink);color:var(--card)}
 .exa{display:inline-flex;gap:6px;justify-self:end}.thb.dkb[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--card)}.dkm{display:inline-block;width:18px;height:18px;margin-left:6px;vertical-align:-3px}.dkm svg,.dks svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.dks{display:grid;justify-items:start;gap:8px;margin:0 0 14px}.dks p .linkish{padding:0 2px;font-size:inherit}.dks button{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:46px;margin:0;border-radius:12px;font-weight:600}.dks button svg{width:21px;height:21px}.dks button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--card)}.dks p{margin:0!important}@media(max-width:480px){.fbar .lcnt{padding:0 9px;gap:5px}.fbar .lcnt svg{flex:none;width:18px;height:18px}}
 .ex-card .thx{justify-self:end}@media(max-width:480px){.ex-card{grid-template-columns:minmax(0,1fr) auto!important}.ex-card .thx{order:0}}
 .lcnt{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:12px;font-weight:600}.lcnt svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}.lcnt.dn svg{transform:rotate(180deg)}.lcnt[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--card)}
@@ -470,11 +465,11 @@ button.hdel.hold{background-image:linear-gradient(color-mix(in srgb,var(--bad) 5
 :root{--cl:light-dark(#d97757,#e08a6d);--clok:light-dark(#2f9e5f,#5fd18f)}
 [data-ais]{--a:var(--line)}[data-ais=no],[data-ais=run],[data-ais=fs]{--a:var(--cl)}[data-ais=ok]{--a:var(--clok)}
 .sess[data-ais]:not([data-ais=""]),.schip[data-ais]:not([data-ais=""]),.irow[data-ais]:not([data-ais=""]),.card.inj[data-ais]:not([data-ais=""]),.cor[data-ais]:not([data-ais=""]),.indl[data-ais]:not([data-ais=""]){border:2px solid var(--a)!important}
-[data-ais=ok][data-ais=ok]:is(.sess,.irow,.card,.schip,.cor,.indl){border:1px solid var(--line)!important}.schip[data-ais=ok] .sn::after{content:"✓";color:var(--clok);font-weight:700;margin-left:6px;display:inline-block}
+[data-ais=ok][data-ais=ok]:is(.sess,.irow,.card,.schip,.cor,.indl){border:1px solid var(--line)!important}.aok{display:none;width:14px;height:14px;margin-left:6px;vertical-align:-2px;fill:none;stroke:var(--clok);stroke-width:3;stroke-linecap:round}.schip[data-ais=ok] .aok{display:inline-block}.schip:has(.sbtn[aria-expanded=true]) .aok{stroke:light-dark(#5fd18f,#23804b)}
 :not(:has([data-ais=no]:not(i),[data-ais=fs]:not(i),[data-ais=run]:not(i)))>.aileg{display:none}
 .kai[data-ais]:not([data-ais=""]){border-left:4px solid var(--a);padding-left:12px}.kai[data-ais=ok]{border-left-color:var(--line)}#s-list .sess[data-ais]{border:1px solid var(--line)!important;animation:none!important}
 [data-ais=run]:not(.aib):not(i){animation:aip 1.6s ease-in-out infinite}@keyframes aip{50%{border-color:color-mix(in srgb,var(--cl) 30%,transparent)}}
-.aib{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;width:40px;min-height:44px;padding:0;border:0;border-radius:10px;background:transparent;color:var(--a);cursor:pointer}.aib[data-ais=""]{display:none}.aib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.aib .h{display:none}.aib[data-ais=ok] .h{display:inline}.aib[data-ais=ok] .k{display:none}.aib[data-ais=run] svg{animation:cosp 2.4s linear infinite}
+.aib{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;width:40px;min-height:44px;padding:0;border:0;border-radius:10px;background:transparent;color:var(--a);cursor:pointer}.aib[data-ais=""]{display:none}.aib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.aib[data-ais=run] svg{animation:cosp 2.4s linear infinite}
 .aib.tx{width:auto;min-height:34px;padding:0 10px 0 8px;border:1.5px solid var(--a);border-radius:999px;font-size:13.5px;font-weight:600}.aib.tx span{color:var(--ink)}.aib.tx svg{width:16px;height:16px}
 .aileg{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 10px;font-size:13.5px;color:var(--mute)}.aileg span{display:inline-flex;align-items:center;gap:6px}.aileg i{width:13px;height:13px;border:2px solid var(--a);border-radius:4px}
 .aih{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}.aih h4{margin:0}
@@ -1351,6 +1346,8 @@ function kgDose(d,old,e,l){d=String(d);const k=kgEst(e,old,d,l),so=(d.match(/,\s
 const KGT={sist:'Vekta er den du brukte sist.',plan:'Vekta er den øktene dine ellers starter med.',claude:'Vekta er et forslag fra Claude. Du skal ha 2–3 reps igjen.',anslag:'Vekta er anslått litt lavt. Du skal ha 2–3 reps igjen.'};
 const dkFix=(r,id,dose,s,E,pool,used,l)=>{if(!dkEx(id)&&!(r.e&&dkEx(r.e.id)))return r;const x=dkSub(EX[id]?id:r.e.id,s,E,pool,used,l),e=EX[id]||r.e;if(!x)return{...r,dose,flag:'indiskré, men fant ingen god erstatning',keep:1};used.add(x.c.id);const[d2,ks]=kgDose(dkDose(dose,e,x.c),mbHasKg(e)&&kgLo(dose)!=null?{...e,_k:kgLo(dose)}:e,x.c,l);return{e:x.c,from:e,why:'indiskré',ai:x.ai,dose:d2,ks,...(r.man?{man:1}:{})}};
 /* Øyet i en åpnet økt i Coach og Plan, ved siden av klokka. Fra ui.po: plan|dato|økt */
+/* Blyanten for økta på dagen. Vises i den åpne økta, ved siden av øyet, klokka og Claude-symbolet. */
+function sedB(){const[a,d,sid]=String(ui.po||'').split('|'),p=st.plans.find(x=>x.id===a),D=p&&p.mode!=='lock'&&dayOf(p,d);if(!D)return'';const i=dayIds(p,D).indexOf(sid);if(i<0||isCu(p,D,i)||(p.mv||{})[d]&&i===D.it.length)return'';const k=`${a}|${d}|${i}`;return`<button class="pick dko" data-sedit="${esc(k)}" aria-expanded="${ui.pe===k&&ui.peIn===ui.poIn}" aria-label="Endre økta" title="Endre økta">${PEN}</button>`}
 function dkPick(s){const[a,d,sid]=String(ui.po||'').split('|'),p=st.plans.find(x=>x.id===a);let k='lib|'+s.id;if(p){const D=dayOf(p,d),i=D?dayIds(p,D).indexOf(sid):-1;if(i<0)return'';k=`dag|${a}|${d}|${i}`}const on=isDk(s),t=on?'Diskré økt. Trykk for å slå av':'Gjør økta diskré';return`<button class="pick dko" data-dks="${esc(k)}" aria-pressed="${on}" aria-label="Diskré økt" title="${t}">${DKI}</button>`}
 /* Bryteren i redigeringen. k = hvor: lib|økt, dag|plan|dato|nr eller mb */
 const dkSw=(on,k,tx)=>`<div class="dks"><button data-dks="${esc(k)}" aria-pressed="${on}">${DKI}<span>Diskré økt</span></button><p class="small">${tx}</p></div>`;
@@ -1375,7 +1372,7 @@ function dkClick(t,ev){let b=t.closest('[data-dkx]');
   else{const p=st.plans.find(x=>x.id===a),D=p&&dayOf(p,d),s=D&&getS(dayIds(p,D)[+i]);if(!s)return true;const base=getS(D.it[+i]);
     if(k==='alle'){if(base){set(base,true);if(s.dkc){delete p.ov[d][i];if(!Object.keys(p.ov[d]).length)delete p.ov[d]}}}
     else dayDk(p,d,+i,!isDk(s));
-    const n=getS(dayIds(p,dayOf(p,d))[+i]);if(ui.po&&!ui.pe&&ui.po.startsWith(`${a}|${d}|`))ui.po=`${a}|${d}|${n.id}`;else ui.po=null;gcPlanSessions();save();coRep();dayRefresh()}
+    const n=getS(dayIds(p,dayOf(p,d))[+i]);if(ui.po&&ui.po.startsWith(`${a}|${d}|`))ui.po=`${a}|${d}|${n.id}`;else ui.po=null;gcPlanSessions();save();coRep();dayRefresh()}
   document.querySelector(`[data-dks="${CSS.escape(K)}"]`)?.focus({preventScroll:true});return true}
 const segHTML=(id,hold)=>thumbs(rate(id),k=>`data-rate="${esc(id)}" data-v="${k}"`,'Vurdering av øvelsen',hold);
 const warnChip=e=>{const h=hit(e);return h?`<span class="chip ist ${h.s}">${SNN[h.s]}: ${esc(h.a.map(a=>ARN[a].toLowerCase()).join(', '))}</span>`:''};
@@ -1411,7 +1408,7 @@ function sessCard(s,p,key,extra='',loc=ui.loc,lock=false,adj=null,tools='',panel
   const dkO=po&&!reh?dkPick(s):'';
   /* Under en dag i planen står navn, varighet og sted alt på dagen, så de gjentas ikke her */
   const ic=reh?`<small>${esc(sessTxt(s,loc,lock,p))}</small>`:`${po?'':`<span class="micons pl">${mi(locIcon(sl),LN(sl))}</span>`}${po?'':`<span class="sff">${esc(sfN(s))}</span>`}`;
-  return`<details class="card sess" data-key="${esc(key)}"${aiA('s',s)}${open}><summary class="sc"><div class="sch"><div><h3${po?' class="sr"':''}>${esc(s.n)}${po?'':dkMark(s)}</h3><div class="sci">${ic}${tools}</div></div><div class="sct">${dkO}${po?pick:''}${aiB('s',x)}${top}</div></div><div class="scb">${durHTML(s,x,mk,key,loc,lock,adj,!!m)}${po?'':pick}</div>${adj?`<p class="scn">${esc(adj.t)}</p>`:''}${dkO&&isDk(s)?`<p class="scn" role="status">${dkTxt(s).replace('Åpne økta, trykk','Trykk')}</p>`:''}</summary>${panel}${x.mini&&!x.hv?`<p class="scn">${miniNote(s)}</p>`:''}${rvHTML(x)}${x.hv?`<p class="hvp"><b>${x.mini?'Dette er beholdt':'Hvorfor denne økta'}</b><br>${esc(x.hv)}</p>`:''}${p.b.map(([h,it])=>`<div class="block"><h4>${esc(blT(h,it))}</h4>${it.map(exRow).join('')}</div>`).join('')}${x.mini?'':sessRateHTML(s,key)}${extra}</details>`;
+  return`<details class="card sess" data-key="${esc(key)}"${aiA('s',s)}${open}><summary class="sc"><div class="sch"><div><h3${po?' class="sr"':''}>${esc(s.n)}${po?'':dkMark(s)}</h3><div class="sci">${ic}${tools}</div></div><div class="sct">${po?sedB():''}${dkO}${po?pick:''}${aiB('s',x)}${top}</div></div><div class="scb">${durHTML(s,x,mk,key,loc,lock,adj,!!m)}${po?'':pick}</div>${adj?`<p class="scn">${esc(adj.t)}</p>`:''}${dkO&&isDk(s)?`<p class="scn" role="status">${dkTxt(s).replace('Åpne økta, trykk','Trykk')}</p>`:''}</summary>${panel}${x.mini&&!x.hv?`<p class="scn">${miniNote(s)}</p>`:''}${rvHTML(x)}${x.hv?`<p class="hvp"><b>${x.mini?'Dette er beholdt':'Hvorfor denne økta'}</b><br>${esc(x.hv)}</p>`:''}${p.b.map(([h,it])=>`<div class="block"><h4>${esc(blT(h,it))}</h4>${it.map(exRow).join('')}</div>`).join('')}${x.mini?'':sessRateHTML(s,key)}${extra}</details>`;
 }
 
 /* ---------- Fokussymboler: helfigur med markerte muskelgrupper ---------- */
@@ -1924,17 +1921,17 @@ function dayRow(p,d,today,src){
   const dt=pd(d.d),lock=p.mode==='lock',ovd=(p.ov||{})[d.d]||{};
   const ids=p.done||p.days?dayIds(p,d):d.it,free=!ids.length;
   const multi=p.locs&&p.locs.length>1;
-  const chips=d.r||free?`<span class="dfree">${d.r?'Fridag':'Ingen økt'} · rolig gåtur er fint</span>`:ids.map((id,i)=>{const s=getS(id);if(!s)return'';const k=`${p.id}|${d.d}|${id}`;const sl=shownLoc(s,s.loc||p.loc,lock),ek=`${p.id}|${d.d}|${i}`,ed=!lock&&(p.days||p.phases)?`<button class="ico sed" data-sedit="${esc(ek)}" title="Endre økta" aria-label="Endre ${esc(s.n)}" aria-expanded="${actE&&ui.pe===ek}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>`:'';const lr=p.done?lgR(p,d.d,i):'',cu=isCu(p,d,i),op=isOpt(p,d,i),mv=(p.mv||{})[d.d]&&i===d.it.length;return`<div class="srw"><span class="schip srow${/[fm]/.test(lr)?' gj':lr==='x'?' ig':''}"${d.d<today?'':aiA('s',s)}><button class="sbtn" data-po="${esc(k)}" aria-expanded="${act&&ui.po===k}"><span class="sn">${esc(s.n)}${dkMark(s)}</span><span class="sff">${esc(sfN(s))}</span><span class="smeta">${s.min} min${multi||sl!==p.loc?`<span class="sloc"><span class="fico">${locIcon(sl)}</span>${esc(LN(sl))}</span>`:''}${ovd[i]?'<span class="sedt">endret</span>':''}${cu?`<span class="sedt">${op?'valgfri, ':''}henter inn ${esc(arName(s.ar||[]).toLowerCase())}</span>`:''}${mv?'<span class="sedt">flyttet hit</span>':''}${!i&&d.d>today&&d.d<=ymd(addD(new Date(),35))&&tsAt(d.d).length?`<span class="tstg">Test: ${esc(tsAt(d.d).map(g=>tsN(g).toLowerCase()).join(', '))}</span>`:''}</span></button>${cu||mv?'':ed}</span>${p.done?stBtn(p,d,i,s):''}</div>${p.done?stAsk(p,d,i,s):''}`}).join('');
-  let x='';if(act&&ui.po&&ui.po.startsWith(p.id+'|'+d.d+'|')){const sid=ui.po.split('|')[2],idx=ids.indexOf(sid),s=getS(sid);const sl=s&&(s.loc||p.loc);const pl=s&&plan(s,sl,lock);
-    if(pl){ui.open.po=true;x=`<div class="dayx${ui.animNext?' new':''}">${sessCard(s,pl,'po','',sl,lock,adjFor(p,d.d))}</div>`}}
-  if(actE&&ui.pe&&ui.pe.startsWith(p.id+'|'+d.d+'|')){const i=+ui.pe.split('|')[2],s=getS(ids[i]);
+  const chips=d.r||free?`<span class="dfree">${d.r?'Fridag':'Ingen økt'} · rolig gåtur er fint</span>`:ids.map((id,i)=>{const s=getS(id);if(!s)return'';const k=`${p.id}|${d.d}|${id}`;const sl=shownLoc(s,s.loc||p.loc,lock);const lr=p.done?lgR(p,d.d,i):'',cu=isCu(p,d,i),op=isOpt(p,d,i),mv=(p.mv||{})[d.d]&&i===d.it.length;return`<div class="srw"><span class="schip srow${/[fm]/.test(lr)?' gj':lr==='x'?' ig':''}"${d.d<today?'':aiA('s',s)}><button class="sbtn" data-po="${esc(k)}" aria-expanded="${act&&ui.po===k}"><span class="sn">${esc(s.n)}${dkMark(s)}${aiOk}</span><span class="sff">${esc(sfN(s))}</span><span class="smeta">${s.min} min${multi||sl!==p.loc?`<span class="sloc"><span class="fico">${locIcon(sl)}</span>${esc(LN(sl))}</span>`:''}${ovd[i]?'<span class="sedt">endret</span>':''}${cu?`<span class="sedt">${op?'valgfri, ':''}henter inn ${esc(arName(s.ar||[]).toLowerCase())}</span>`:''}${mv?'<span class="sedt">flyttet hit</span>':''}${!i&&d.d>today&&d.d<=ymd(addD(new Date(),35))&&tsAt(d.d).length?`<span class="tstg">Test: ${esc(tsAt(d.d).map(g=>tsN(g).toLowerCase()).join(', '))}</span>`:''}</span></button></span>${p.done?stBtn(p,d,i,s):''}</div>${p.done?stAsk(p,d,i,s):''}`}).join('');
+  let x='',ep='';if(actE&&ui.pe&&ui.pe.startsWith(p.id+'|'+d.d+'|')){const i=+ui.pe.split('|')[2],s=getS(ids[i]);
     if(s){const q=ui.ped,w=swOf('day|'+ui.pe,s,s.loc||p.loc),b=(k,opts,on)=>`<div class="pills">${opts.map(([v,t])=>`<button data-sed="${k}|${esc(v)}" aria-pressed="${on(String(v))}">${esc(t)}</button>`).join('')}</div>`;
-      x=`<div class="dayx${ui.animNext?' new':''}"><div class="card sedit"><h4 style="margin:0 0 8px">Endre ${esc(s.n)} · ${fd(dt)}</h4>${dkSw(isDk(s),'dag|'+ui.pe,dkTxt(s)+(s.dkc?` Gjelder bare denne dagen. <button class="linkish" data-dks="alle|${esc(ui.pe)}">Bruk alle dagene økta har</button>`:''))}${swTabs(w)}${w.v==='bytt'?`<p class="small" style="margin:8px 0">Endringen gjelder bare denne dagen. Resten av økta blir som før.</p>${swHTML(w,s,lock)}${ovd[i]?'<div class="pills"><button data-sedreset>Tilbake til planens økt</button></div>':''}`:`<p class="small" style="margin:8px 0">Endringen gjelder bare denne dagen. Appen lager en ny økt som passer valgene.</p>
+      ep=`<div class="sedit"><h4 style="margin:0 0 8px">Endre ${esc(s.n)} · ${fd(dt)}</h4>${isDk(s)&&s.dkc?`<p class="small">Diskré bare denne dagen. <button class="linkish" data-dks="alle|${esc(ui.pe)}">Bruk alle dagene økta har</button></p>`:''}${swTabs(w)}${w.v==='bytt'?`<p class="small" style="margin:8px 0">Endringen gjelder bare denne dagen. Resten av økta blir som før.</p>${swHTML(w,s,lock)}${ovd[i]?'<div class="pills"><button data-sedreset>Tilbake til planens økt</button></div>':''}`:`<p class="small" style="margin:8px 0">Endringen gjelder bare denne dagen. Appen lager en ny økt som passer valgene.</p>
       <div class="small">Hvor</div>${locPills('sed','loc',v=>q.loc===v)}
       <div class="small" style="margin-top:8px">Lengde</div>${b('min',LENS.map(m=>[String(m),m+' min']),v=>String(q.min)===v)}
       <div class="small" style="margin-top:8px">Fokus</div>${focPills('sed','fs',Object.keys(FOCN).map(k=>[k,FOCN[k]]),v=>q.fs.includes(v))}
       <p class="small" id="sed-msg" style="color:#ffb38a;margin:6px 0 0"></p>
-      <div class="pills" style="margin-top:10px"><button class="btn-acc" data-sedsave>Lag økta på nytt</button><button data-sedcancel>Avbryt</button>${ovd[i]?'<button data-sedreset>Tilbake til planens økt</button>':''}</div>`}</div></div>`+x}}
+      <div class="pills" style="margin-top:10px"><button class="btn-acc" data-sedsave>Lag økta på nytt</button><button data-sedcancel>Avbryt</button>${ovd[i]?'<button data-sedreset>Tilbake til planens økt</button>':''}</div>`}</div>`}}
+  if(act&&ui.po&&ui.po.startsWith(p.id+'|'+d.d+'|')){const sid=ui.po.split('|')[2],idx=ids.indexOf(sid),s=getS(sid);const sl=s&&(s.loc||p.loc);const pl=s&&plan(s,sl,lock);
+    if(pl){ui.open.po=true;x=`<div class="dayx${ui.animNext?' new':''}">${sessCard(s,pl,'po','',sl,lock,adjFor(p,d.d),'',ep)}</div>`}}
   const WD=wdN(),dn=p.done&&p.done[d.d];
   return`${src?`<div class="wsrc">${esc(src)}</div>`:''}<div class="day${d.r||free?' rest':''}${d.d===today?' today':''}${dn?' done':''}"><div class="dd"><span class="dw">${d.d===today?'I dag':WD[dt.getDay()]}</span><span class="dm">${dmo(dt)}</span></div><div class="dl">${chips}</div>${x}</div>`;
 }
@@ -3133,8 +3130,9 @@ function ukClick(t){const b=t.closest('[data-uk]');if(!b)return false;const[k,m]
   else if(k==='lukk'){if(U)U.x=1;else st.uker=[...cArr(st.uker),{u:m,at:new Date().toISOString(),s:ukStat(m),x:1}].slice(-12);save();renderUk()}
   else if(k==='gjor'&&U&&U.f&&!U.f.ok){const s=chSnap(),e=chDo(U.f);if(e)toastMsg={h:esc(e)};else{U.f.ok=1;chUn={s,u:m,t:U.f.t};save();toastMsg={h:`<b>${esc(U.f.tx)}:</b> ${U.f.t==='vurder'?'vurderingen er i gang.':'gjort.'}`,cun:1}}renderToast();dayRefresh()}
   return true}
-/* Eget stjernesymbol for Claude-behandling, hake når den er ferdig */
-const AIS='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="k" d="M12 3v18M3 12h18M5.600 5.600l12.800 12.800M18.400 5.600L5.600 18.400"/><path class="h" d="M5 12.500l4.500 4.500L19 7.500"/></svg>';
+/* Claude-symbolet: oransje = ikke vurdert, grønt = vurdert. Haker brukes bare om det som er gjennomført. */
+const AIS='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="k" d="M12 3v18M3 12h18M5.600 5.600l12.800 12.800M18.400 5.600L5.600 18.400"/></svg>';
+const aiOk='<svg class="aok" viewBox="0 0 24 24" role="img" aria-label="Vurdert av Claude"><path d="M12 4v16M4 12h16M6.300 6.300l11.400 11.400M17.700 6.300L6.300 17.700"/></svg>';
 const aiA=(k,x)=>{const a=aiSt(k,x);return a?` data-aik="${k}|${esc(x.id)}" data-ais="${a}"`:''};
 const aiB=(k,x,tx)=>{const a=aiSt(k,x);return a?`<button class="aib${tx?' tx':''}" data-aib="${k}|${esc(x.id)}" data-aik="${k}|${esc(x.id)}" data-ais="${a}" title="${AIT[a][1]}" aria-label="${AIT[a][1]}">${AIS}${tx?`<span>${AIT[a][0]}</span>`:''}</button>`:''};
 function aiPaint(){$('status').toggleAttribute('data-ai',!!(ui.co||ui.fuR));stAi();for(const e of document.querySelectorAll('[data-aik]')){const[k,...r]=e.dataset.aik.split('|'),a=aiSt(k,aiGet(k,r.join('|')));if(e.dataset.ais===a)continue;e.dataset.ais=a;if(e.classList.contains('aib')&&a){e.title=AIT[a][1];e.setAttribute('aria-label',AIT[a][1]);const s=e.querySelector('span');if(s)s.textContent=AIT[a][0]}}}
@@ -4225,7 +4223,7 @@ document.addEventListener('click',e=>{
     save();renderEq();document.querySelector(foc)?.focus({preventScroll:true});return}
   const pb=t.closest('[data-plate]');if(pb){const[l,w,d]=pb.dataset.plate.split('|');st.plates=st.plates||{};const P=st.plates[l]=st.plates[l]||{};P[w]=Math.max(0,Math.min(40,(P[w]||0)+ +d));if(!P[w])delete P[w];save();renderEq();return}
   if(t.id==='pf-go'){submitForm();return}
-  const se=t.closest('[data-sedit]');if(se){if(plLk(se.dataset.sedit.split('|')[0])){lkNo();return}sedOpen(se.dataset.sedit,se.closest('#s-week,#s-today')?'w':'p');return}
+  const se=t.closest('[data-sedit]');if(se){e.preventDefault();if(plLk(se.dataset.sedit.split('|')[0])){lkNo();return}sedOpen(se.dataset.sedit,se.closest('#s-week,#s-today')?'w':'p');return}
   const sd=t.closest('[data-sed]');if(sd){const[k,v]=sd.dataset.sed.split('|'),q=ui.ped;if(k==='loc')q.loc=v;else if(k==='min')q.min=+v;else{const j=q.fs.indexOf(v);if(j>=0)q.fs.splice(j,1);else q.fs.push(v)}sedRender();return}
   if(t.closest('[data-fpl]')){ui.fpl=!ui.fpl;renderSessions();return}
   if(t.closest('[data-sedcancel]')){ui.pe=null;swClose();sedRender();return}
@@ -4272,7 +4270,7 @@ document.addEventListener('click',e=>{
   if(t.id==='gb-claude'){claudePicks();return}
   if(t.id==='gb-clear'){ui.picks={};$('gb-msg').textContent='';renderAll();renderBar();return}
   const plk=t.closest('[data-plk]');if(plk){e.preventDefault();plLock(plk.dataset.plk);return}
-  const po=t.closest('[data-po]');if(po){const sc=po.closest('#s-week,#s-today')?'w':'p',mi1=ui.mini==='po|'+po.dataset.po;ui.mini=null;/* fra kort versjon: vis hele økta i stedet for å lukke */ui.po=ui.po===po.dataset.po&&ui.poIn===sc&&!mi1?null:po.dataset.po;ui.poIn=sc;ui.animNext=true;dayRefresh();ui.animNext=false;return}
+  const po=t.closest('[data-po]');if(po){const sc=po.closest('#s-week,#s-today')?'w':'p',mi1=ui.mini==='po|'+po.dataset.po;ui.mini=null;/* fra kort versjon: vis hele økta i stedet for å lukke */ui.po=ui.po===po.dataset.po&&ui.poIn===sc&&!mi1?null:po.dataset.po;ui.poIn=sc;if(ui.pe){ui.pe=null;swClose()}ui.animNext=true;dayRefresh();ui.animNext=false;return}
   const ds=t.closest('[data-delsaved]');if(ds){st.saved=st.saved.filter(s=>s.id!==ds.dataset.delsaved);save();renderSessions();return}
   const lo2=t.closest('[data-lopen]');if(lo2){const F=ui.lf;F.open=F.open===lo2.dataset.lopen?null:lo2.dataset.lopen;renderLib();return}
   const lc2=t.closest('[data-lclear]');if(lc2){const F=ui.lf,k=lc2.dataset.lclear;if(k==='hvor'||k==='alle')F.locs=[];if(k==='kat'||k==='alle')F.cats=[];if(k==='vurd'||k==='alle')F.rates=[];if(k==='alle')F.open=null;ui.libN=40;renderLib();return}
