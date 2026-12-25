@@ -65,8 +65,8 @@ nav button[aria-selected=true]{background:var(--bg);color:var(--ink);font-weight
     <nav role="tablist" id="tabs">
       <button role="tab" data-t="uke" aria-selected="true">Coach</button>
       <button role="tab" data-t="plan" aria-selected="false">Plan</button>
-      <button role="tab" data-t="bib" aria-selected="false">Bibliotek</button>
       <button role="tab" data-t="skader" aria-selected="false">Meg</button>
+      <button role="tab" data-t="bib" aria-selected="false">Bibliotek</button>
     </nav>
   </div>
 </header>
@@ -338,7 +338,7 @@ section[data-p]{display:none}section[data-p].on{display:block}
 @media (min-width:700px) and (max-height:520px){.rh{padding-top:4px;padding-bottom:4px}.rbig{font-size:min(30cqw,34dvh)}.rnm{font-size:28px}.rct{padding-top:6px;padding-bottom:6px}#run .rct button{min-height:46px}}
 @media (prefers-reduced-motion:reduce){.rj.go::before{transition-timing-function:steps(6)}}
 .pick[aria-pressed=true]{background:var(--accb);border-color:var(--accb);color:var(--onacc)}
-.lselon{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:0 0 10px}.lselon button{min-height:44px;font-size:14.5px;font-weight:600}
+.lselon{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.lselon button{min-height:44px;font-size:14.5px;font-weight:600;padding-inline:12px}
 .lselh p{margin:0 0 10px;font-size:15px}.lsel{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}.lsel label{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 14px;border-top:1px solid var(--line);cursor:pointer}.lsel label:first-child{border-top:0}.lsel label:has(input:checked){background:var(--acc2)}.lsel input{width:24px;height:24px;flex:none;accent-color:var(--acc)}.lsn{flex:1;min-width:0;font-weight:600}.lsel .micons{margin:0}.lsel .min{white-space:nowrap}
 .lbar{position:fixed;left:0;right:0;bottom:0;z-index:31;background:#111;color:#fff;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}.lbar .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.lbar b{margin-right:auto}.lbar button{background:#1d1f22;color:#fff;border-color:#3a3d42;min-height:44px}.lbar .lsd{display:inline-flex;align-items:center;gap:6px;position:relative;overflow:hidden;border-color:#ff8a7a}.lbar .lsd svg{width:20px;height:20px}.lbar .lsd.go,.lbar .lsd.tip{color:#fff!important}
 @media (max-width:520px){.lbar b{flex:1 1 50%}.lbar button[data-lselx]{order:1}.lbar button[data-lall],.lbar .lsd{order:2;flex:1 1 40%;justify-content:center}}
@@ -389,18 +389,18 @@ body.hasbar main{padding-bottom:150px}
 .lpanel{display:grid;gap:8px;margin:0 0 4px;padding:14px 16px;border-top:1px solid var(--line)}.lpanel h4,.lpanel p{margin:0}
 #p-mode button[data-pmode=mal]{grid-column:1/-1;font-size:16px;font-weight:700;min-height:48px}
 .phase .chip{white-space:normal;height:auto;overflow-wrap:anywhere}.phase .chip.acc{border-radius:12px;margin-bottom:4px}
-.ptl{position:relative;padding:12px 14px 10px;margin:0 0 14px}
-.ptlb{position:relative}.ptlb .tlm{margin-bottom:4px}
-.ptr{display:block;width:100%;min-height:46px;padding:5px 0 6px;margin:0;border:0;border-radius:8px;background:transparent;text-align:left;color:var(--ink);position:relative}
-.ptr+.ptr{border-top:1px solid var(--line);border-radius:0}
-.ptn{display:flex;font-size:13.5px;font-weight:600;line-height:1.3;margin-bottom:4px}.ptn i{flex:0 1 auto}.ptn b{flex:0 0 auto;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;background:var(--card);padding-right:5px;position:relative;z-index:2}
-.ptb{position:relative;display:block;height:14px}.ptr.lang .ptb{height:22px}
-.pbar{position:absolute;top:0;bottom:0;display:flex;gap:2px;min-width:9px;border-radius:5px;overflow:hidden;background:var(--acc)}
-.ptr.lang .pbar{background:transparent}.pbar span{background:var(--ink);color:var(--bg);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden}
-.ptr.past .pbar{opacity:.45}
-.ptr[aria-expanded=true] .ptn b{color:var(--acct,var(--acc))}.ptr[aria-expanded=true] .pbar{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--acc);overflow:visible}
+.ptl{position:relative;padding:12px 14px 10px;margin:0 0 14px}.ptlb{position:relative}
+.ptax{position:relative;height:22px}.ptax span{position:absolute;top:0;padding-left:5px;font-size:12.5px;font-weight:600;color:var(--mute);white-space:nowrap;text-transform:capitalize;line-height:20px}.ptax em{font-style:normal}
+.ptax span::before{content:"";position:absolute;left:0;top:3px;height:16px;border-left:1px solid var(--line)}.ptax span:first-child::before{border:0}
+.ptrs{position:relative;border-top:1px solid var(--line);padding:5px 0 2px}
+.ptr{position:relative;display:flex;align-items:center;width:100%;min-height:30px;padding:2px 0;margin:0;border:0;border-radius:6px;background:transparent;text-align:left;color:var(--ink);font-weight:400}
+.ptr.hoy{padding-left:var(--x)}.ptr.ven{flex-direction:row-reverse;padding-right:var(--h)}.ptr.over{display:block;padding-left:var(--x)}.ptr.over .ptx{display:block;margin:0;max-width:none}
+.ptg{flex:none;box-sizing:border-box;width:var(--b);min-width:9px;height:20px;border-radius:5px;background:var(--ink);color:var(--bg);font-style:normal;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;border:1px solid var(--card)}
+.ptr.kort .ptg{background:var(--acc)}.ptr.past .ptg{opacity:.5}.ptr.past .ptx b{color:var(--mute);font-weight:500}.ptr.fb .ptg{background:var(--mute)}.ptr.nu.lang .ptg{background:var(--accb);color:var(--onacc)}
+.ptm{flex:none;width:13px;height:13px;margin:0 -2px;transform:rotate(45deg);border-radius:2px;background:var(--ink)}.ptr.tst .ptm{background:var(--card);border:2px solid var(--ink)}
+.ptx{position:relative;z-index:2;min-width:0;margin:0 7px;font-size:14px;line-height:1.3;background:var(--card);padding:0 2px;overflow-wrap:anywhere}.ptx b{font-weight:600}.ptx small{font-size:13px;color:var(--mute);white-space:nowrap}.ptr.ven .ptx{text-align:right}.ptr.nu .ptx b{font-weight:700}
 .ptd{position:absolute;top:0;bottom:0;border-left:2px dashed var(--acc);pointer-events:none;z-index:1}
-.ptf{display:flex;font-size:12px;font-weight:700;color:var(--acct,var(--acc));margin-top:3px}.ptf i{flex:0 1 auto}.ptf b{flex:0 0 auto}
+.ptf{display:flex;font-size:12px;font-weight:700;color:var(--acct,var(--acc));margin-top:1px}.ptf i{flex:0 1 auto}.ptf b{flex:0 0 auto}
 .planc.psel{box-shadow:0 0 0 3px color-mix(in srgb,var(--ink) 30%,transparent)}
 .tlx{overflow-x:auto;margin:12px 0 10px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}.tli{position:relative;padding-bottom:2px}
 .tlm{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg);margin:0 1px 5px}.tlm b{font:inherit}.tlm .tmf{display:none}@container (min-width:104px){.tlm .tmf{display:inline}.tlm .tmk{display:none}}.tlm i{font-style:normal}@container (max-width:37px){.tlm i{display:none}}@container (max-width:22px){.tlm b{display:none}}.tlm span{container-type:inline-size;min-width:0;overflow:hidden;white-space:nowrap;padding:3px 0 3px 5px;font-size:12px;font-weight:600;line-height:1.4;color:var(--ink);border-left:1px solid var(--line);text-transform:capitalize;min-height:24px}.tlm span:first-child{border-left:0}.tlm span:nth-child(even){background:var(--card)}
@@ -423,7 +423,7 @@ body.hasbar main{padding-bottom:150px}
 .gds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:4px}.gds button{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;padding:6px 2px;font-size:13px;border-radius:10px}.gds i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-style:normal;font-weight:700;font-size:12.5px}.gds .ok i{background:#157347;color:#fff}.gds .cur{border-color:var(--acc);font-weight:700}.gds .cur i{background:var(--accb);color:var(--onacc)}
 .hasgd .figs svg{height:clamp(170px,calc(var(--vh,100dvh) - 521px),440px)}.eqn{margin:10px 0 0;font-size:14px}
 #gear{position:relative}#gear.nb::after{content:"";position:absolute;top:5px;right:4px;width:10px;height:10px;border-radius:50%;background:var(--accb);border:2px solid #0a0f10}
-.innc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px}.innh{display:flex;gap:8px;align-items:flex-start}.innh>div{flex:1;min-width:0}.innh small{display:block;font-size:12.5px;color:var(--mute)}#inn-txt{width:100%}
+.innc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px}.innh{display:flex;gap:8px;align-items:flex-start}.innh>div{flex:1;min-width:0}.innh small{display:block;font-size:12.5px;color:var(--mute)}#inn-txt{width:100%}.innp{padding:14px 16px;margin:0 0 14px}.innp h3{margin:0 0 4px}.innp>p{margin:0 0 8px}.inns{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);margin-top:8px}.inns small{display:block;font-size:13px;color:var(--mute)}.inns button{min-height:44px;flex:none}.inns em{font-style:normal;font-weight:600;color:var(--acct,var(--acc))}.innw{border-top:1px solid var(--line);margin-top:2px}.innw summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:14.5px;font-weight:600;list-style:none}
 button.hdel.hold{background-image:linear-gradient(color-mix(in srgb,var(--bad) 50%,transparent),color-mix(in srgb,var(--bad) 50%,transparent))!important;background-repeat:no-repeat!important}button.hdel.hold:not(.go){background-size:0% 100%!important}button.hdel.hold.go{background-size:100% 100%!important}
 .rw{display:flex;align-items:center;gap:2px;margin:0 0 5px}.rw .irow{flex:1;min-width:0;margin:0}.rb{flex:none;width:42px;height:44px}.hdel.go,.hdel.tip{width:auto!important;padding:0 12px!important;font-size:14px;font-weight:700;white-space:nowrap;border-color:var(--bad)!important;color:var(--bad)}.hdel.go{color:var(--ink)!important}.hdel.tip{font-size:13px;font-weight:600}.ltools .hdel svg{width:100%;height:100%}.indh .rb{margin-left:-6px}.indh>div{flex:1;min-width:0}
 .phlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 24px;margin:10px 0}.phlist .phase{margin:0;padding:8px 10px 8px 12px;scroll-margin:14px}.phlist .phase.sel{border-left-color:var(--ink);border-radius:0 12px 12px 0;box-shadow:0 0 0 2.5px var(--ink)}
@@ -460,7 +460,7 @@ button.hdel.hold{background-image:linear-gradient(color-mix(in srgb,var(--bad) 5
 .cosum p{margin:0 0 8px;line-height:1.5}.cosum ul,.cofd ul,.cofd ol{margin:4px 0 10px;padding-left:20px;line-height:1.5}.cofd{border-top:1px solid var(--line)}.cofd>summary{display:flex!important;align-items:center;justify-content:space-between;min-height:46px;font-weight:600;cursor:pointer;list-style:none}.cofd>summary::-webkit-details-marker,.pai>summary::-webkit-details-marker{display:none}.cofd>summary::after{content:"▾";color:var(--mute)}.cofd[open]>summary::after{content:"▴"}.cofd .com:last-child{padding-bottom:12px}
 .glog{margin:6px 0 0;font-size:13.5px;color:var(--mute)}
 #status{position:relative;touch-action:manipulation;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}#status.hld{background:#26282c}#status[data-ai]::after{content:"";position:absolute;inset:0;border-radius:50%;border:2.5px solid rgba(255,255,255,.18);border-top-color:var(--cl);animation:cosp 1.1s linear infinite}
-.fud{width:min(520px,100vw);max-width:none;max-height:min(88dvh,800px);margin:auto;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}.fud::backdrop{background:rgba(0,0,0,.55)}@media(max-width:600px){.fud{margin:auto 0 0;width:100vw;border-radius:18px 18px 0 0;border-width:1px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}}
+.gjl{margin:0 0 12px;padding-left:20px}.gjl li{margin:0 0 4px}.gjv{margin:0 0 12px}.gjv summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer;text-decoration:underline}.gjv pre{max-height:40vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.45;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}.gjd{margin:4px 0 10px}.gjh{margin:16px 0 8px!important;padding-top:14px;border-top:1px solid var(--line)}#full textarea,#set-gj textarea{margin:0 0 8px}#full .setl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}.fud{width:min(520px,100vw);max-width:none;max-height:min(88dvh,800px);margin:auto;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}.fud::backdrop{background:rgba(0,0,0,.55)}@media(max-width:600px){.fud{margin:auto 0 0;width:100vw;border-radius:18px 18px 0 0;border-width:1px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}}
 .fuh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.fuh h2{font-size:21px;margin:6px 0 8px}.fux{width:44px;min-height:44px;padding:0;border:0;background:transparent;font-size:28px;line-height:1}.fud p{line-height:1.5;margin:0 0 12px}
 .fud>.pills{position:sticky;bottom:0;z-index:2;margin:0 -18px;padding:12px 18px;background:var(--bg);border-top:1px solid var(--line)}.fud:has(>.pills){padding-bottom:0}.fud>.pills+.small{padding-bottom:18px}@media(max-width:600px){.fud>.pills{padding-bottom:calc(12px + env(safe-area-inset-bottom))}}.fubar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:4px 0 12px}.fubar i{display:block;height:100%;background:var(--clok);transition:width .4s}.ful .fun{display:block;font-weight:400;margin-top:2px}.funow{display:flex;gap:12px;align-items:center;padding:12px;margin:4px 0 14px;border:2px solid var(--cl);border-radius:12px}.funow>div{flex:1;min-width:0}.funow b,.funow small{display:block}.funow small{color:var(--mute);margin-top:2px}.funow .cosp{flex:none;width:22px;height:22px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--cl);animation:cosp 1s linear infinite}.fud h3{margin:0 0 6px;font-size:18px}
 .fuq{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}.fuq button{min-height:44px;padding:0 6px}.fuq button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--card)}
@@ -1180,7 +1180,7 @@ ${cat}
 
 Utstyr: ${Object.entries(EQ).map(([k,v])=>k+'='+v).join(', ')}`}
 async function interpret(txt,src,s){if(sampleNS)coHold(6e4);
-  if(sampleNS){const ac=new AbortController(),to=setTimeout(()=>ac.abort(),90000);
+  if(sampleNS||ui.nA){const ac=new AbortController(),to=setTimeout(()=>ac.abort(),90000);
     try{const a=ui.nA&&src!==0&&txt===ui.nA.txt?{text:await nAsk('')}:await sampleNS(indPrompt(txt,src,s),{modelTier:'default',cache:false,signal:ac.signal}),x=a.text,j=JSON.parse(x.slice(x.indexOf('{'),x.lastIndexOf('}')+1));
       if(!j||!Array.isArray(j.effects))throw 0;
       return{sum:String(j.summary||'').slice(0,300),fx:cleanFx(j.effects),un:(Array.isArray(j.cannot)?j.cannot:[]).filter(x=>typeof x==='string').slice(0,5).map(x=>x.slice(0,200)),health:j.health===true,ai:true}}
@@ -1515,7 +1515,7 @@ function renderSessions(){
   shown.sort((a,b)=>sDis(a[0].id)-sDis(b[0].id));
   if(ui.sel){const L=[...shown,...hidden].filter(([s])=>!s.plan);for(const i of[...ui.sel])if(!L.some(([s])=>s.id===i))ui.sel.delete(i);$('s-list').innerHTML=selHTML(L,shown.length+hidden.length-L.length);renderFilter(shown.length+hidden.length);return}
   let h=shown.map(([s,p,L])=>sessCard(s,p,s.id,s.plan?`<div class="note">Hører til ${esc(pn(PL.get(s.id))||'en plan')}. Den fjernes når du sletter planen.</div>`:s.mine&&s.date?`<div class="note">Egen økt laget ${esc(tx(s.date))}.</div>`:'',L,false,null,s.plan?'<small>I plan</small>':'',libPanel(s,L),libTools(s))).join('');
-  const top=`<div class="lselon"><button class="btn-acc" data-mkown>+ Lag økt selv</button>${shown.some(([s])=>!s.plan)?'<button data-lselon>Merk flere</button>':''}</div>`;
+  const top=`<div class="lselon"><button class="btn-acc" data-mkown>+ Lag økt selv</button>${isOwn&&!ui.innO?`<button data-inno>Hent økt${inNew()?` <span class="chip acc">${inNew()}</span>`:''}</button>`:''}${shown.some(([s])=>!s.plan)?'<button data-lselon>Merk flere</button>':''}</div>${isOwn&&ui.innO?inHTML():''}`;
   if(nPL)h+=`<p class="hidden-note"><button data-fpl aria-pressed="${!!ui.fpl}">${ui.fpl?`Skjul øktene i planene`:`Vis også ${nPL===1?'økta':`de ${nPL} øktene`} i planene`}</button></p>`;
   if(!shown.length)h=`<p class="empty">${all.length?Q.length?'Ingen økter passer til søket.':'Ingen økter passer til filtrene.':'Ingen egne økter ennå. Øktene du lager selv, vises her.'}</p>${nPL?h:''}`;
   if(hidden.length)h+=`<p class="small hidden-note">${hidden.length} økt${hidden.length>1?'er':''} vises ikke fordi enkelte øvelser ikke kan erstattes her (${hidden.map(([s])=>esc(s.n)).join(', ')}).</p>`;
@@ -2183,7 +2183,7 @@ const CHX=['Hva er viktigst denne uka?','Jeg er støl. Hva gjør jeg?','Ligger j
 const setH=(e,h)=>{if(e&&e._h!==h){e._h=h;e.innerHTML=h}};
 const chTx=v=>String(v??'').replace(/[<>]/g,' ').replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim().slice(0,2200);
 const chOne=(x,i)=>`<p class="chq">${esc(x.q)}</p><p class="cha">${esc(x.a).replace(/\n/g,'<br>')}</p>${cArr(x.f).length?`<div class="chf">${x.f.map((f,j)=>f.ok?`<span class="done">✓ ${esc(f.tx)}</span>`:`<button data-ch="gjor|${i}|${j}">${esc(f.tx)}</button>`).join('')}</div>`:''}`;
-function renderAsk(){const e=$('s-ask');if(!e)return;if(!coOn()){setH(e,'');return}
+function renderAsk(){const e=$('s-ask');if(!e)return;if(!coOn()||LOCAL){setH(e,'');return}
   setH(e,`<section class="card ask" aria-labelledby="ask-h"><h3 id="ask-h">Spør coachen</h3><div id="ask-l" aria-live="polite"></div><div class="askf"><textarea id="ask-t" rows="1" maxlength="1500" aria-label="Spørsmål til coachen" placeholder="Skriv her"></textarea><button class="btn-acc" data-ch="send">Send</button></div><div id="ask-x"></div></section>`);
   const C=cArr(st.chat),n=C.length,o=C.slice(0,-1);
   setH($('ask-l'),`${o.length&&!ui.chB?`<details><summary>Tidligere spørsmål (${o.length})</summary>${o.map((x,i)=>chOne(x,i)).reverse().join('')}<button class="linkish" data-ch="tom">Slett samtalen</button></details>`:''}${ui.chB?`<p class="chq">${esc(ui.chB)}</p>${coSpin('Coachen tenker')}<p><button data-ch="stopp">Avbryt</button></p>`:n&&Date.now()-Date.parse(C[n-1].at)<432e5?chOne(C[n-1],n-1):n?`<details><summary>Siste spørsmål</summary>${chOne(C[n-1],n-1)}</details>`:''}${ui.chE?`<p class="khint" role="alert">${esc(ui.chE)}</p>`:''}`);
@@ -2322,16 +2322,32 @@ function relocate(pid,date,idx,o){
   gcPlanSessions();save();ui.poIn=ui.peIn||ui.poIn;dayRefresh();
 }
 function renamePlan(id){const p=st.plans.find(x=>x.id===id),v=$('ren-in')?.value.trim();if(p&&v&&v!==pn(p)){p.name=v;save()}ui.ren=null;renderPlanner()}
-/* Tidslinja øverst i Mine planer: langtidsplanene først (delt i faser), korttidsplanene under i samme målestokk. Trykk åpner planen (ui.ptl). */
-function planTL(today){const L=[...st.plans].filter(p=>p.type==='kort'?p.days.length:p.phases.length);if(!L.length)return'';
-  const S=p=>p.type==='kort'?p.days[0].d:p.phases[0].s,dn=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
-  L.sort((a,b)=>(a.type==='kort')-(b.type==='kort')||S(a).localeCompare(S(b))||pEnd(b).localeCompare(pEnd(a)));
-  const a=L.map(S).sort()[0],b=L.map(pEnd).sort().pop(),N=dn(a,b)+1,pc=n=>+(n/N*100).toFixed(3),big=N>300,M=[];/* over ca. ti måneder: ett felt per kvartal */
-  for(let i=0,d=pd(a),q=-1;i<N;i++,d=addD(d,1)){const k=big?Math.floor(d.getMonth()/3):d.getMonth();if(k===q)M[M.length-1][2]++;else{q=k;M.push([d.getMonth(),d.getFullYear(),1])}}
-  const ti=dn(a,today),on=ti>=0&&ti<N;
-  return`<div class="card ptl"><div class="ptlb"><div class="tlm" aria-hidden="true">${M.map(([m,y,n],i)=>{const yr=i===0||m===0;return`<span style="flex:${n} 0 0" title="${MND[m]} ${y}"><b class="tmf">${MND[m]}${yr?` ${y}`:''}</b><b class="tmk">${MNK[m]}${yr?`<i> ${String(y).slice(2)}</i>`:''}</b></span>`}).join('')}</div>
-  ${L.map(p=>{const s=S(p),e=pEnd(p),k=p.type==='kort',x=pc(dn(a,s)),w=pc(dn(s,e)+1);return`<button class="ptr ${p.type}${e<today?' past':''}" data-ptl="${esc(p.id)}" aria-expanded="${ui.ptl===p.id}" aria-label="${esc(pn(p))}, ${rng(s,e)}. Vis planen"><span class="ptn"><i style="width:${x}%"></i><b>${esc(pn(p))}</b></span><span class="ptb"><span class="pbar" style="left:min(${x}%,100% - 9px);width:${w}%">${k?'':p.phases.map((h,i)=>`<span style="flex:${dn(h.s,h.e)+1} 0 0">${w/p.phases.length>5?i+1:''}</span>`).join('')}</span></span></button>`}).join('')}
-  ${on?`<div class="ptd" style="left:${pc(ti+.5)}%"></div>`:''}</div>${on?`<div class="ptf" aria-hidden="true"><i style="width:${pc(ti+.5)}%"></i><b>I dag</b></div>`:''}</div>`}
+/* Tidslinja øverst i Mine planer: én linje per fase, korttidsplan og milepæl, i tidsrekkefølge, så trappa viser veien framover.
+   Navnet står ved siden av stolpen der det er plass, ellers over. Er mer enn to perioder ferdige, slås de sammen. Trykk åpner planen på riktig fase. */
+function planTL(today){const PL=st.plans.filter(p=>p.type==='kort'?p.days.length:p.phases.length);if(!PL.length)return'';
+  const S=p=>p.type==='kort'?p.days[0].d:p.phases[0].s,dn=(a,b)=>Math.round((pd(b)-pd(a))/864e5),a=PL.map(S).sort()[0],b=PL.map(pEnd).sort().pop(),N=dn(a,b)+1,pc=n=>+(n/N*100).toFixed(2),nl=PL.filter(p=>p.type!=='kort').length;
+  let R=[];for(const p of PL){const nm=pn(p).replace(/ \d{1,2}\.[^,]*?[–-] ?\d{1,2}\..*$/,'')||pn(p);
+    if(p.type==='kort')R.push({s:S(p),e:pEnd(p),n:nm,k:'kort',p:p.id,o:1});
+    else p.phases.forEach((h,i)=>R.push({s:h.s,e:h.e,n:(nl>1?nm+': ':'')+tx(h.name).replace(/^Spesifikk:.*/,'Klar til test'),k:'lang',p:p.id,i,t:i+1,o:0}))}
+  const F=R.filter(r=>r.e<today);if(F.length>2&&F.length<R.length)R=[{s:F.map(r=>r.s).sort()[0],e:F.map(r=>r.e).sort().pop(),n:`${F.length} perioder er ferdige`,k:'fb',o:0},...R.filter(r=>r.e>=today)];
+  /* Svært lange planer: periodene lengst fram samles på siste linje */
+  if(R.length>12){R.sort((x,y)=>x.s.localeCompare(y.s)||x.o-y.o);const H=R.splice(10);R.push({s:H[0].s,e:H.map(r=>r.e).sort().pop(),n:`${H.length} perioder til`,k:'fb',o:0})}
+  const G={};st.goals.forEach(g=>{if(g.f&&g.f>=today&&g.f>=a&&g.f<=b)(G[g.f]=G[g.f]||[]).push(tsN(g))});
+  Object.entries(G).forEach(([d,L])=>R.push({s:d,e:d,n:(L.length>1?'Frister: ':'Frist: ')+L.map((x,i)=>i&&!/^[A-ZÆØÅ]{2}|^\d/.test(x)?x[0].toLowerCase()+x.slice(1):x).join(', ').replace(/, ([^,]*)$/,' og $1'),k:'mil',o:2}));
+  const T=Object.entries(testPlan()).filter(([d,L])=>d>=today&&d<=b&&d>=a&&L.length&&!G[d]).sort((x,y)=>x[0].localeCompare(y[0]))[0];
+  if(T){const L=T[1].map(i=>st.goals.find(g=>g.id===i)).filter(Boolean).map(tsN);if(L.length)R.push({s:T[0],e:T[0],n:'Neste test: '+(L.length>2?L.length+' mål':L.map((x,i)=>i&&!/^\d/.test(x)?x[0].toLowerCase()+x.slice(1):x).join(' og ')),k:'tst',o:2})}
+  if(R.length<2)return'';
+  R.sort((x,y)=>x.s.localeCompare(y.s)||x.o-y.o);
+  const big=N>300,M=[];for(let i=0,d=pd(a),q=-1;i<N;i++,d=addD(d,1)){const k=big?Math.floor(d.getMonth()/3):d.getMonth();if(k===q)M[M.length-1][3]++;else{q=k;M.push([d.getMonth(),d.getFullYear(),i,1])}}
+  const ti=dn(a,today),on=ti>=0&&ti<N,few=M.length<3;
+  const row=r=>{const x=pc(dn(a,r.s)),w=pc(dn(r.s,r.e)+1),h=100-x-w,m=r.k==='mil'||r.k==='tst',nu=!m&&r.s<=today&&r.e>=today,rt=h>=x,W=Math.max(1,Math.ceil((dn(r.s,r.e)+1)/7));
+    const d=nu&&r.k==='lang'&&W>1?`uke ${Math.floor(dn(r.s,today)/7)+1} av ${W}`:m?dmo(pd(r.s)):r.k==='fb'?'':dmo(pd(r.s))+(r.k==='kort'?'–'+dmo(pd(r.e)):''),
+      over=!m&&Math.max(h,x)/100*(Math.min(innerWidth,1100)-62)<(r.n.length+d.length+1)*6.6+16,lab=`<span class="ptx"><b>${esc(r.n)}</b>${d?` <small>${esc(d)}</small>`:''}</span>`,bar=m?`<i class="ptm"></i>`:`<i class="ptg">${r.t&&w*3.2>16?r.t:''}</i>`,
+      cs=`${r.k}${nu?' nu':''}${r.e<today?' past':''}${over?' over':rt?' hoy':' ven'}`,
+      sty=`style="--x:${x}%;--h:${h.toFixed(2)}%;--b:${(w/(over||rt?100-x:x+w)*100).toFixed(2)}%"`,al=`${r.t?`Fase ${r.t}: `:''}${r.n}, ${r.s===r.e?dayN(r.s):rng(r.s,r.e)}${nu?', nå':''}`;
+    return r.p?`<button class="ptr ${cs}" ${sty} data-ptl="${esc(r.p)}"${r.i!=null?` data-ptf="${r.i}"`:''} aria-label="${esc(al)}. Vis planen">${bar}${lab}</button>`:`<div class="ptr ${cs}" ${sty}>${bar}${lab}</div>`};
+  return`<div class="card ptl"><div class="ptlb"><div class="ptax" aria-hidden="true">${M.map(([m,y,i,n],j)=>`<span style="left:${pc(i)}%;width:${pc(n)}%">${pc(n)>8?`${m===0&&pc(n)<=15.5?y:(few?MND:MNK)[m]}${(j===0||m===0)&&pc(n)>15.5?`<em> ${few?y:"'"+String(y).slice(2)}</em>`:''}`:''}</span>`).join('')}</div>
+  <div class="ptrs">${on?`<div class="ptd" style="left:${pc(ti+.5)}%"></div>`:''}${R.map(row).join('')}</div>${on?`<div class="ptf" aria-hidden="true"><i style="width:${pc(ti+.5)}%"></i><b>I dag</b></div>`:''}</div></div>`}
 function ptlMark(){document.querySelectorAll('[data-ptl]').forEach(b=>b.setAttribute('aria-expanded',b.dataset.ptl===ui.ptl));document.querySelectorAll('.planc').forEach(c=>c.classList.toggle('psel',c.dataset.key==='plan-'+ui.ptl))}
 /* ---------- En plan i Mine planer ----------
    Én del om gangen: fasene (langtidsplan) eller ukene (korttidsplan) er knapper, og bare den valgte vises. Det som gjelder hele planen, står én gang.
@@ -2603,7 +2619,7 @@ function edKeep(old,np){ui.kept=null;const C=coSt(),D=C.drafts[old.id];if(!coOn(
   if(D){const m=edMap(w=>D.ok[w],W,LS,left);if(Object.keys(m.O).length){D.ok=m.O;D.wk=[...W];D.f=D.f>f?D.f:f;D.n=Object.keys(m.O).length+m.hull.length;delete D.uk;delete D.hull;if(m.hull.length)D.hull=m.hull}else{delete C.drafts[old.id];if(!old.ai)return false}}
   ui.kept={id:np.id,hull:D&&C.drafts[old.id]?[]:hull};return true}
 /* Lager bare øktene som mangler etter en endring */
-function coFill(pid){return coLock(async()=>{const p=st.plans.find(x=>x.id===pid),A=p&&p.ai,h=p&&p.type==='lang'?p.phases[coPh(p)]:null,W=p&&coWk(p),wd=A?cArr(A.hull).filter(w=>W[w]):[];if(!A||!wd.length||ui.co||coSt().no)return;ui.co={pid,tx:wd.length>1?'Lager øktene som mangler':'Lager økta som mangler'};coDraw();let er=0;
+function coFill(pid){if(!coCan()){gjAsk(['p|'+pid]);return Promise.resolve()}return coLock(async()=>{const p=st.plans.find(x=>x.id===pid),A=p&&p.ai,h=p&&p.type==='lang'?p.phases[coPh(p)]:null,W=p&&coWk(p),wd=A?cArr(A.hull).filter(w=>W[w]):[];if(!A||!wd.length||ui.co||coSt().no)return;ui.co={pid,tx:wd.length>1?'Lager øktene som mangler':'Lager økta som mangler'};coDraw();let er=0;
   try{const sg=coSig(),hv=p.type==='lang'?Object.values((h&&h.wd)||{}):uq(p.days.flatMap(d=>d.it)),fast=hv.map(getS).filter(s=>s&&s.ai).map(s=>`${s.n}: ${s.min} min, ${(s.ar||[]).join('/')}`).join('; '),slots=wd.map(w=>({k:WKN[w],min:W[w],locs:W[w]<=MINI&&pLocs(p).some(l=>l!=='basseng')?pLocs(p).filter(l=>l!=='basseng'):pLocs(p),wd:w})),Q=await coSessions(slots,{ctx:coCtx(p),uker:0,info:`Strategien din: ${A.sum}\nPersonen har endret uka i planen. Bare disse dagene mangler økt. De andre øktene beholdes: ${fast||'ingen'}.${h?`\nFase: ${h.name}, områder: ${(h.ar||[]).join(', ')}. ${h.desc||''}`:''}`}),q=st.plans.find(x=>x.id===pid);
     if(q&&q.ai){const g=q.type==='lang'?q.phases[coPh(q)]:null,f=coFra(q);for(const s of slots){const y=Q.okter[s.k];if(!y||coWk(q)[s.wd]!==s.min)continue;const id=coMk(q,s.wd,y,g?'fase '+(q.phases.indexOf(g)+1):'uke',sg);if(g){g.wd=g.wd||{};g.wd[s.wd]=id}else q.days=q.days.map(d=>d.d>=f&&!d.r&&(pd(d.d).getDay()+6)%7===s.wd?{d:d.d,it:[id],r:false}:d);q.ai.hull=cArr(q.ai.hull).filter(w=>w!==s.wd);q.ai.n=Math.min(q.ai.av||7,(q.ai.n||0)+1)}if(!cArr(q.ai.hull).length)delete q.ai.hull;gcPlanSessions();save()}
   }catch(e){er=coFail(e,pid);tkF['h|'+pid]=er}ui.co=null;coAC=null;ui.coE='';renderPlanner();renderWeek();coDraw()})}
@@ -2640,7 +2656,7 @@ const EVID=[
  ['alb','JOSPT 2022','https://www.jospt.org/doi/10.2519/jospt.2022.0302','Vond albue på utsiden: tren musklene som strekker håndleddet.'],
  ['kne','APTA 2019','https://www.aafp.org/pubs/afp/issues/2020/1001/p442.html','Smerte rundt kneskåla: styrke for hofte og lår.']];
 const EVM=Object.fromEntries(EVID.map(x=>[x[0],x])),cTx=(v,n=300)=>String(v??'').replace(/[\u0000-\u001f<>]/g,' ').replace(/\s+/g,' ').trim().slice(0,n),cArr=v=>Array.isArray(v)?v:[],cNum=(v,a,b,d=0)=>{const n=Number(v);return Number.isFinite(n)?clamp(n,a,b):d};
-const coSt=()=>{const C=st.coach||(st.coach={log:[]});if(!C.drafts)C.drafts={};if(C.draft)C.drafts[C.draft.pid]=C.draft;delete C.draft;return C},coOn=()=>!!sampleNS&&!LOCAL;
+const coSt=()=>{const C=st.coach||(st.coach={log:[]});if(!C.drafts)C.drafts={};if(C.draft)C.drafts[C.draft.pid]=C.draft;delete C.draft;return C},coOn=()=>LOCAL?!!(st.coach&&st.coach.gj):!!sampleNS,coCan=()=>LOCAL?!!ui.nA:!!sampleNS;/* coOn: vurderinger vises. coCan: Claude kan svare nå (i gjesteutgaven bare når et svar hentes inn) */
 const coLive=()=>st.plans.filter(p=>pEnd(p)>=ymd(new Date())),coDr=()=>coLive().filter(p=>coSt().drafts[p.id]);
 /* Uka i planen. Eldre planer uten ukeoppsett leses av fra dagene de faktisk har, så 15 + 30 min blir 45. */
 const coWk=p=>{if(p.wk||(p.opt||{}).wk)return p.wk||p.opt.wk;const w=[0,0,0,0,0,0,0],f=p.type==='kort'?p.days[0].d:coFra(p),N=p.type==='kort'?p.days.length:14;for(let i=0;i<N;i++){const d=p.type==='kort'?p.days[i]:longDay(p,addD(pd(f),i));if(!d)continue;const m=(d.it||[]).reduce((a,x)=>a+((getS(x)||{}).min||0),0),k=(pd(d.d).getDay()+6)%7;if(m)w[k]=Math.max(w[k],lenB(m))}return w.some(Boolean)?w:coWk0(p)};
@@ -2790,7 +2806,7 @@ async function coSessions(slots,o,step){const P=o.part,out=P?{...P.ok}:{};let uk
     sofar=Object.entries(out).map(([k,s])=>`${k} (${s.min} min, ${s.ar.join('/')}): ${uq(s.b.filter(b=>!/^(Oppvarming|Avslutning)/.test(b[0])).flatMap(b=>b[1].map(x=>x[0]))).join(', ')}`).join('; ')}
   if(!Object.keys(out).length)throw{code:'svar'};return{okter:out,uker}}
 /* Flere planer: én om gangen, langtidsplaner først, så korttidsplanene kan følge de nye fasene. ui.coq = køen. */
-async function coQueue(ids){if(!coOn())return;if(ui.con){const N=ids.filter(i=>!(ui.coq||[]).includes(i)&&!(ui.co&&ui.co.pid===i)&&st.plans.some(p=>p.id===i));ui.coq.push(...N);ui.con+=N.length;coDraw();return}const L=ids.map(i=>st.plans.find(p=>p.id===i)).filter(Boolean).sort((a,b)=>(a.type==='kort')-(b.type==='kort'));if(!L.length)return;
+async function coQueue(ids){if(!coOn())return;if(!coCan()){gjAsk(ids.map(i=>'p|'+i));return}if(ui.con){const N=ids.filter(i=>!(ui.coq||[]).includes(i)&&!(ui.co&&ui.co.pid===i)&&st.plans.some(p=>p.id===i));ui.coq.push(...N);ui.con+=N.length;coDraw();return}const L=ids.map(i=>st.plans.find(p=>p.id===i)).filter(Boolean).sort((a,b)=>(a.type==='kort')-(b.type==='kort'));if(!L.length)return;
   ui.coEr={};ui.con=L.length;ui.coq=L.map(p=>p.id);coDraw();await coLock(async()=>{while(ui.coq.length){const id=ui.coq.shift(),p=st.plans.find(x=>x.id===id);if(!p)continue;const c=await coRun(id,{app:!!coSt().app});if(['rate_limited','not_granted','avbrutt','session_expired','sampling_disabled'].includes(c)){ui.coq=[];break}}});
   ui.con=0;ui.coq=[];coDraw()}
 async function coRun(pid,o={}){const p=st.plans.find(x=>x.id===pid);if(!p||!coOn()||ui.co)return;let rc='';ui.coEr=ui.coEr||{};delete ui.coEr[pid];
@@ -2826,7 +2842,7 @@ function coLock(fn){const at=Date.now();coT=coT.then(()=>{if(at<(ui.coX||0))retu
 const coBusy=id=>(ui.coj||[]).includes(id);
 function coShow(){fuDraw();const a=document.activeElement;coDraw();if(ui.genIds)renderGen();if(ui.tab==='okter'&&!(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)))renderSessions();else if(ui.tab==='plan')renderWeek()}
 /* o.p = planen økta hører til, o.info = hvorfor den lages */
-function coOne(ids,l,ar,fs,o={}){ids=ids.filter(Boolean);if(!coOn()||coSt().no||!ids.length)return;ui.coj=[...(ui.coj||[]),...ids];ui.coE='';setTimeout(coShow,0);
+function coOne(ids,l,ar,fs,o={}){ids=ids.filter(Boolean);if(!coOn()||!coCan()||coSt().no||!ids.length)return;ui.coj=[...(ui.coj||[]),...ids];ui.coE='';setTimeout(coShow,0);
   coLock(async()=>{const L=ids.map(id=>st.saved.find(s=>s.id===id)).filter(Boolean);if(!L.length)return;ui.co={one:1,tx:L.length>1?'Setter sammen øktene':'Setter sammen økta'};coShow();const sg=coSig();
     try{const slots=L.map((s,i)=>({k:'okt'+(i+1),min:s.min,locs:[l||s.loc||'hjemme'],id:s.id})),Lc=l||L[0].loc||'hjemme',Q=await coSessions(slots,{ctx:{...coCtx(o.p||null),sted:`${LN(Lc)}: ${Lc==='uten'?'ingen utstyr':eqLine(Lc,eqOut(Lc))}`},uker:0,info:`${L.some(isDk)&&Object.keys(st.dk||{}).length?`Økta skal være diskré. Ikke bruk disse øvelsene: ${Object.keys(st.dk).filter(i=>EX[i]).map(i=>i+' ('+EX[i].n+')').join(', ')}. `:''}${o.info||`Personen vil ha ${slots.length===1?'én enkelt økt':slots.length+' økter å velge mellom'}.`} Ønsket fokus: ${ar&&ar.length?arName(ar):fsName([].concat(fs||L[0].fs||['helkropp']))}.`});
       for(const s of slots){const q=Q.okter[s.k],i=st.saved.findIndex(x=>x.id===s.id);if(!q||i<0)continue;if(o.av){const nb=noAr(q.b,q.loc,o.av);if(!nb)continue;q.b=nb;delete q.kb}const x=st.saved[i];st.saved[i]={...x,t:`${q.ar.length?arName(q.ar):x.t.split(' · ')[0]} · ${LN(q.loc)}`,b:q.b,kind:q.kind,loc:q.loc,...(q.ar.length?{ar:q.ar,fs:arBase(q.ar)}:{}),ai:1,sg,hv:q.hv,...(q.kb?{kb:q.kb}:{})};delete st.saved[i].keep;delete st.saved[i].rv}save()
@@ -2835,7 +2851,7 @@ function coFail(e,pid){const c=e&&e.name==='AbortError'||e&&e.code==='cancelled'
 /* Kortversjonen: lages sammen med hele økta, ellers første gang noen åpner den. Gjelder så lenge økta er uendret (h). */
 function kbH(s){const x=JSON.stringify(s.b);let h=0;for(let i=0;i<x.length;i++)h=(h*31+x.charCodeAt(i))|0;return String(h)}
 function kbOf(s){const k=s.kb||(st.kb||{})[s.id];return k&&k.h===kbH(s)?k:null}
-function coMini(id){const s=getS(id);if(!s||!isMain(s)||s.man||!coOn()||coSt().no||kbOf(s)||coBusy('mini~'+id)||(ui.kbE||[]).includes(id)||String(id).startsWith('rehab-'))return;const h=kbH(s),l=s.loc||(s.kind==='basseng'?'basseng':ui.loc),nm='mini~'+id;ui.coj=[...(ui.coj||[]),nm];
+function coMini(id){const s=getS(id);if(!s||!isMain(s)||s.man||!coOn()||!coCan()||coSt().no||kbOf(s)||coBusy('mini~'+id)||(ui.kbE||[]).includes(id)||String(id).startsWith('rehab-'))return;const h=kbH(s),l=s.loc||(s.kind==='basseng'?'basseng':ui.loc),nm='mini~'+id;ui.coj=[...(ui.coj||[]),nm];
   coLock(async()=>{ui.co={one:1,tx:'Lager kortversjonen'};coShow();try{const Q=await coSessions([{k:'kort',min:MINI,locs:[l]}],{tier:'default',ctx:coCtx(st.plans.find(p=>p.id===s.plan)||null),uker:0,info:`Personen har dårlig tid og trenger en versjon på ${MINI} minutter av denne økta på ${s.min} minutter: ${s.b.map(([t,it])=>`${t}: ${it.map(x=>`${x[0]} ${x[1]}`).join(', ')}`).join('; ')}.\nBehold det som betyr mest for målene, og bruk helst øvelser fra økta. Ikke bare kutt fra slutten. Skriv i "hensikt" hva som er beholdt, hva som er tatt bort og hvorfor.`}),q=Q.okter.kort;if(!q)throw{code:'svar'};
       const y=getS(id);if(y&&kbH(y)===h){const kb={h,b:q.b,t:q.hv},i=st.saved.findIndex(x=>x.id===id);if(i>=0)st.saved[i]={...st.saved[i],kb};else{st.kb=st.kb||{};st.kb[id]=kb}save()}
     }catch(e){coFail(e);ui.kbE=[...(ui.kbE||[]),id]}ui.co=null;coAC=null}).then(()=>{ui.coj=(ui.coj||[]).filter(i=>i!==nm);coShow()})}
@@ -2844,7 +2860,7 @@ let repT=null;
 function repNeed(){const N=new Map(),t=ymd(new Date());for(const p of coLive()){const ids=new Set();if(p.type==='kort')p.days.filter(d=>d.d>=t).forEach(d=>dayIds(p,d).forEach(i=>ids.add(i)));else for(let i=0;i<14;i++){const d=dayOf(p,ymd(addD(new Date(),i)));if(d)dayIds(p,d).forEach(x=>ids.add(x))}
     for(const i of ids){const s=getS(i),l=s&&(s.loc||p.loc);if(!s||s.man)continue;const pl=s.kind==='basseng',E=eqFor(l);for(const[,it]of s.b)for(const[x]of it){const e=EX[x];if(!e||e.k==='egen'||(s.keep||[]).includes(x))continue;const iD=isDk(s)&&dkEx(x),w=iD?'indiskré: personen vil ikke gjøre den der andre ser eller hører den':why(e,E,pl);if(!w)continue;const q=(st.rep||{})[x];if(q&&q.a.some(c=>EX[c]&&!why(EX[c],E,pl)&&!(iD&&dkEx(c))))continue;const o=N.get(x)||{id:x,n:e.n,hvorfor_ikke:w,okter:[]};if(o.okter.length<3)o.okter.push(`${s.t}, sted ${l}`);N.set(x,o)}}}
   return[...N.values()].filter(x=>!(ui.repD||[]).includes(x.id)).slice(0,20)}
-function coRep(){if(!coOn())return;clearTimeout(repT);repT=setTimeout(()=>{if(!dbDone||coSt().no||!repNeed().length)return;coLock(async()=>{const N=repNeed();if(!N.length)return;ui.repD=[...(ui.repD||[]),...N.map(x=>x.id)];ui.co={one:1,tx:'Velger erstatninger for øvelser'};
+function coRep(){if(!coOn()||LOCAL)return;clearTimeout(repT);repT=setTimeout(()=>{if(!dbDone||coSt().no||!repNeed().length)return;coLock(async()=>{const N=repNeed();if(!N.length)return;ui.repD=[...(ui.repD||[]),...N.map(x=>x.id)];ui.co={one:1,tx:'Velger erstatninger for øvelser'};
     try{const M=coEx(uq(coLive().flatMap(pLocs))),j=coJson(await coAsk(`${CORE}\n\n${coEv()}\n\n<data>\n${JSON.stringify(coCtx(coPlan()))}\n</data>\n\nDisse øvelsene i kommende økter kan ikke brukes og må erstattes:\n${JSON.stringify(N)}\n\nØvelser som er lov (id|navn|kategori|steder):\n${[...M].filter(([i])=>!dkEx(i)).map(([i,l])=>`${i}|${EX[i].n}|${CAT[catOf(EX[i])]||EX[i].k}|${l.join(',')}`).join('\n')}\n\nRanger 3–5 erstatninger for hver, best først. Erstatningen skal ha samme hensikt som øvelsen den erstatter, eller så nær som mulig: samme muskler, bevegelse og type belastning. Den skal tåle skadene og passe stedet. Ta med minst én som ikke trenger utstyr.\nJSON: {"bytt":[{"id":"øvelsen som byttes","alt":[{"id":"","kg":null}],"hvorfor":"kort setning"}]}\n"kg" er en forsiktig startvekt for erstatningen på samme antall repetisjoner, med 2–3 igjen: per manual når den gjøres med to, ellers samlet vekt med stang. Bygg på loggen, vekta i den gamle øvelsen, kroppsvekt, nivå og skader, og bruk bare vekter personen har. Uten vekt: null.`,'default'));
       st.rep=st.rep||{};for(const x of cArr(j.bytt)){const B=x?cArr(x.alt).map(y=>y&&typeof y==='object'?[String(y.id),cNum(y.kg,0,300,0)]:[String(y),0]):[],a=x&&uq(B.map(y=>y[0])).filter(i=>M.has(i)&&i!==x.id).slice(0,5);if(a&&a.length&&N.some(n=>n.id===x.id)){const kg=Object.fromEntries(B.filter(([i,k])=>k>0&&a.includes(i)&&mbHasKg(EX[i])));st.rep[x.id]={a,t:cTx(x.hvorfor,160),...(Object.keys(kg).length?{kg}:{})}}}save()}catch(e){coFail(e,'bytte');ui.coE=''}ui.co=null;coAC=null;coShow()})},1500)}
 /* ---------- Claude i skadekartleggingen ----------
@@ -2864,7 +2880,7 @@ ${EXL.filter(e=>e.g!=='rehab').map(e=>e.id+'|'+e.n).join('\n')}
 Svar bare med gyldig JSON:
 {"svar":["kode|svar"],"sammendrag":"2–3 setninger: slik forstår du plagen, og hva som ser ut til å utløse den","moenstre":[{"navn":"hva det kan ligne på","tekst":"1–2 setninger om hvorfor, og hva som taler imot","neste":"hva som bør undersøkes eller prøves"}],"sporsmal":["${(K.qn||0)>=1?'høyst 2 spørsmål, og bare hvis svaret vil endre rådene dine. Ellers tom liste':'høyst 4 korte spørsmål som ville gjort bildet klarere, ett tema per spørsmål'}"],"varsel":"bare hvis personen faktisk har skrevet noe som kan være et varseltegn. Ellers tom streng, uten forklaring","status":"aktiv|vond|forsiktig|bedring","status_hvorfor":"","stopp":[{"id":"øvelse-id","hvorfor":"kort"}],"tilpass":["høyst 5 konkrete råd om belastning, bevegelsesutslag, tempo eller rekkefølge"]}
 ${cArr(K.qo).length?`Dette er alt spurt om, så ikke spør igjen: ${K.qo.join(' ')}\n`:''}Høyst 3 mønstre og 8 øvelser under "stopp", bare øvelser det er god grunn til å unngå nå. Status: aktiv = alvorlig, stopper alle øvelser som belaster stedet, vond = velges bort, forsiktig = lettere, bedring = bare råd.`}
-function injAI(i,force){if(!i||!coOn()||coSt().no||!i.n)return;const K=i.kart||(i.kart={});if((K.r||[]).length)return;const sg=injSig(i);if(!force&&K.ai&&K.ai.sg===sg||ui.injB===i.id)return;ui.injB=i.id;ui.injE='';aiIdle('#inj-list',renderInj);aiPaint();
+function injAI(i,force){if(!i||!coOn()||coSt().no||!i.n)return;if(!coCan()){if(force)gjAsk(['i|'+i.id]);return}const K=i.kart||(i.kart={});if((K.r||[]).length)return;const sg=injSig(i);if(!force&&K.ai&&K.ai.sg===sg||ui.injB===i.id)return;ui.injB=i.id;ui.injE='';aiIdle('#inj-list',renderInj);aiPaint();
   return coLock(async()=>{ui.co={one:1,tx:'Leser skaden'};try{const j=coJson(await coAsk(injPrompt(i),'complex')),y=st.inj.find(x=>x.id===i.id);if(!y)return;const k=y.kart||(y.kart={}),a=kArea(y),Q=a&&KQ[a];
       if(Q)for(const x of cArr(j.svar).map(String)){const[q,v]=x.split('|'),d=Q.q.find(z=>z[0]===q);if(!d||!d[2].some(z=>z[0]===v)||(k.no||[]).includes(x))continue;const A=k[q]||(k[q]=[]);if(A.includes(v)||q==='h'&&A.length)continue;A.push(v);k.auto=uq([...(k.auto||[]),x])}
       const ss=['aktiv','vond','forsiktig','bedring'],mer=ss.includes(j.status)&&SRK[j.status]<SRK[y.s];
@@ -2943,17 +2959,108 @@ async function nCheck(force){if(!nOn()||ui.nUse||!force&&Date.now()-nT<12e4)retu
 const nFresh=(j,nb)=>{if(j.k==='i'){const i=st.inj.find(x=>x.id===j.id);return!!i&&injSig(i)===j.sig&&!((i.kart||{}).ai&&i.kart.ai.at>nb.at)}if(j.k==='n'){const e=st.ind.log.find(x=>x.id===j.id);return!!e&&!e.ai&&e.txt===j.sig}if(j.k==='g')return gvSig()===j.sig&&!(st.gv&&st.gv.at>nb.at);
   if(j.k==='p'){const p=st.plans.find(x=>x.id===j.id),D=coSt().drafts[j.id];return!!p&&coSig()===nb.sg&&pSigN(p)===j.sig&&!(p.ai&&p.ai.at>nb.at)&&!(D&&D.at>nb.at)}
   return coSig()===nb.sg&&j.ids.every(([i,h])=>{const s=getS(i);return s&&kbH(s)===h})};
-async function nUse(nb){ui.nUse=1;const ok=[],bad=[],F=new Map(nb.jobs.map(j=>[j.n,nFresh(j,nb)]));delete coSt().part;coDraw();
-  for(const j of nb.jobs){let r='gammel';if(F.get(j.n)){r='feil';try{const s=await nRef(j.n).get(),d=s.exists?s.data():{},sv=cArr(d.svar).map(x=>typeof x==='string'?(q=>{try{return coJson(q)}catch(e){return null}})(x):x);if(sv.length&&sv.every(x=>x&&typeof x==='object')){ui.nA={k:j.k,svar:sv,txt:j.k==='n'?j.sig:null};const c=coSt().app;coSt().app=false;
+async function nUse(nb,src){ui.nUse=1;const ok=[],bad=[],F=new Map(nb.jobs.map(j=>[j.n,nFresh(j,nb)]));delete coSt().part;coDraw();
+  for(const j of nb.jobs){let r='gammel';if(F.get(j.n)){r='feil';try{const d=src?src(j.n):await nRef(j.n).get().then(s=>s.exists?s.data():{}),sv=cArr(d.svar).map(x=>typeof x==='string'?(q=>{try{return coJson(q)}catch(e){return null}})(x):x);if(sv.length&&sv.every(x=>x&&typeof x==='object')){ui.nA={k:j.k,svar:sv,txt:j.k==='n'?j.sig:null};const c=coSt().app;coSt().app=false;
           if(j.k==='s'){const I=j.ids.map(x=>x[0]);await coRev(I);r=I.some(i=>rvOf(getS(i)))?'ok':'feil'}else r=await fuStep(j,'alt');coSt().app=c}}catch(e){console.error(e)}ui.nA=null}
     (r==='ok'||r==='hopp'?ok:bad).push({k:j.k,id:j.id,navn:j.navn,r})}
-  tkF={};ui.coE='';ui.coEr={};delete coSt().err;st.natt={at:nb.at,ferdig:nb.ferdig||'',ok:uq(ok.map(x=>x.navn)),bad:bad.map(x=>({k:x.k,id:x.id,navn:x.navn,r:x.r==='gammel'?'gammel':'feil'}))};save();const u={...nb,st:'brukt'};ui.nb=u;try{await nRef().set(u)}catch(e){}
+  tkF={};ui.coE='';ui.coEr={};delete coSt().err;st.natt={at:nb.at,ferdig:nb.ferdig||'',ok:uq(ok.map(x=>x.navn)),bad:bad.map(x=>({k:x.k,id:x.id,navn:x.navn,r:x.r==='gammel'?'gammel':'feil'}))};save();if(!src){const u={...nb,st:'brukt'};ui.nb=u;try{await nRef().set(u)}catch(e){}}
   ui.nUse=0;renderInj();renderGoals();renderPlanner();coDraw();aiPaint();fuDraw()}
+/* ---------- Claude-vurdering for gjestebruker ----------
+   Gjesteutgaven har ikke Claude. Gjesten kan be appeieren om hjelp: spørsmålene lages i gjestens app, krypteres og sendes som en melding.
+   Eierens app låser opp pakken bare i minnet mens Claude svarer, viser aldri innholdet, og krypterer svaret så bare gjestens app kan åpne det.
+   Kryptering: ECDH P-256 mot eierens offentlige nøkkel (GJPUB) → HKDF → to AES-GCM-nøkler, én for pakken og én for svaret. Den private nøkkelen ligger i eierens private lagring (<mappe>gnokkel), ikke i koden.
+   Gjest: st.coach.gj = 1 når det er slått på, st.coach.gp = pakken som venter {id,at,sg,jobs,a,txt}. Eier: <mappe>gjest = {v,id,at,sum,n,enc,ans,svar}. Alt i den er kryptert, unntatt antallene i sum.
+   Svaret spilles av gjennom nUse, som kontrollerer det på samme måte som nattvurderingen. */
+const GJPUB='BIT3sfB7Zm65OEoqoD2CHi4QI3OWllV8Ai7OeBdS0Dv6yJBsA97KLGOuTHkf+OoQU2xtjyW6cpH5mJ3MNP7c6f4=',GJH={i:['skade','skader'],n:['ønske','ønsker'],g:['gang mål','ganger mål'],p:['plan','planer'],s:['gruppe økter','grupper økter']};
+const gjB=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0)),gjE=x=>new TextEncoder().encode(x);
+async function gjZip(o,inn){const S=inn?new DecompressionStream('deflate-raw'):new CompressionStream('deflate-raw'),r=new Blob([inn?o:gjE(JSON.stringify(o))]).stream().pipeThrough(S).getReader(),P=[];let n=0;for(;;){const{done,value}=await r.read();if(done)break;n+=value.length;if(n>12e6)throw'Pakken er for stor.';P.push(value)}const u=new Uint8Array(n);let i=0;for(const p of P){u.set(p,i);i+=p.length}return inn?JSON.parse(new TextDecoder().decode(u)):u}
+async function gjKeys(priv,pub,salt){const b=await crypto.subtle.deriveBits({name:'ECDH',public:pub},priv,256),h=await crypto.subtle.importKey('raw',b,'HKDF',false,['deriveBits']),f=async i=>new Uint8Array(await crypto.subtle.deriveBits({name:'HKDF',hash:'SHA-256',salt,info:gjE('takt-vurdering-'+i)},h,256));return{q:await f('pakke'),a:await f('svar')}}
+const gjAes=(raw,u)=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,[u]);
+async function gjLock(raw,o){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await gjAes(raw,'encrypt'),await gjZip(o))),u=new Uint8Array(12+c.length);u.set(iv);u.set(c,12);return u}
+async function gjUnlock(raw,u){return gjZip(new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},await gjAes(raw,'decrypt'),u.slice(12))),1)}
+/* Pakken: offentlig engangsnøkkel (65 byte) + kryptert innhold */
+async function gjSeal(o){const C={name:'ECDH',namedCurve:'P-256'},k=await crypto.subtle.generateKey(C,false,['deriveBits']),e=new Uint8Array(await crypto.subtle.exportKey('raw',k.publicKey)),K=await gjKeys(k.privateKey,await crypto.subtle.importKey('raw',gjB(GJPUB),C,false,[]),e),c=await gjLock(K.q,o),u=new Uint8Array(65+c.length);u.set(e);u.set(c,65);return{code:'TV1:'+b64(u)+':',a:b64(K.a)}}
+const gjCode=(x,t)=>{const m=String(x).replace(/\s+/g,'').match(new RegExp(t+':([A-Za-z0-9+/=]+):'));try{return m&&m[1].length<4e6?gjB(m[1]):null}catch(e){return null}};
+/* Deler en tekst: som fil når telefonen kan det (lange meldinger blir ofte kuttet), ellers som tekst eller kopi */
+async function gjShare(txt,fn){if(navigator.share){try{const f=new File([txt],fn,{type:'text/plain'});if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return'Delt som fil.'}}catch(e){if(e&&e.name==='AbortError')return'Du avbrøt delingen.'}try{await navigator.share({text:txt});return'Delt.'}catch(e){if(e&&e.name==='AbortError')return'Du avbrøt delingen.'}}return gjCopy(txt)}
+async function gjCopy(txt){try{await navigator.clipboard.writeText(txt);return'Kopiert. Lim den inn i en melding.'}catch(e){return'Kunne ikke kopiere her. Prøv «Del» i stedet.'}}
+const gjIn=(id,t)=>`<textarea id="${id}" rows="3" aria-label="${t}" placeholder="Lim inn hele meldingen her"></textarea><div class="setl"><button class="btn-acc" data-gj="${id}">Hent inn</button><button data-gj="fil|${id}">Velg fil</button></div>`;
+const gjFil=()=>new Promise(r=>{const f=document.createElement('input');f.type='file';f.accept='.txt,text/plain';f.onchange=()=>{const x=f.files[0];r(x&&x.size<5e6?x.text():'')};f.click()});
+const GJPV='Innholdet er kryptert og vises ikke til appeieren. Det behandles av Claude på eierens konto, så det kan ikke garanteres at eieren aldri kan få tilgang.';
+
+/* --- Gjest --- */
+/* Et trykk på en vurdering i gjesteutgaven åpner lista med det valgt */
+function gjAsk(K){if(coSt().gp){fuOpen();return}ui.gjP=null;ui.fuV=K.map(k=>/^[sg]\|/.test(k)?k[0]+'|alle':k);fuOpen()}
+/* Spørsmålene. Beskrivelser av skader er bare med når gjesten har huket av for det. */
+function gjBuild(K,desk){const X=fuBuild().filter(x=>K.includes(fuK(x))),D=st.inj.map(i=>i.d),J=[];const sg=coSig();
+  for(const x of X){const a={k:x.k,id:x.id,navn:cTx(fuName(x),90)};let S=null;
+    if(x.k==='i')a.sig=injSig(st.inj.find(y=>y.id===x.id));else if(x.k==='n')a.sig=(st.ind.log.find(y=>y.id===x.id)||{}).txt;else if(x.k==='g')a.sig=gvSig();else if(x.k==='p')a.sig=pSigN(st.plans.find(y=>y.id===x.id));
+    if(!desk)st.inj.forEach(i=>{i.d=''});
+    try{if(x.k==='i')S=[[a,[injPrompt(st.inj.find(y=>y.id===x.id))]]];else if(x.k==='n'){const e=st.ind.log.find(y=>y.id===x.id);S=[[a,[indPrompt(e.txt,e.src,null)]]]}else if(x.k==='g')S=[[a,[gPrompt()]]];else if(x.k==='p'){const p=st.plans.find(y=>y.id===x.id);S=coFra(p)<=pEnd(p)?[[a,nPlan(p)]]:[]}
+      else{const pl=X.filter(y=>y.k==='p').map(y=>y.id),I=fuSess().filter(i=>!pl.includes((getS(i)||{}).plan)).slice(0,28);S=[];for(let i=0;i<I.length;i+=7){const G=I.slice(i,i+7);S.push([{...a,ids:G.map(s=>[s,kbH(getS(s))])},[rvPrompt(G.map((s,n)=>['okt'+(n+1),getS(s)]))]])}}
+    }finally{st.inj.forEach((i,n)=>{i.d=D[n]})}J.push(...S)}
+  return{sg,jobs:J.map(([a],i)=>({n:i+1,...a})),sp:J.map(([,q])=>q)}}
+function gjNext(){const desk=!!ui.gjD,B=gjBuild([...ui.fuV],desk);if(!B.jobs.length){ui.gjM='Det er ikke noe å vurdere her.';fuDraw();return}ui.gjM='';ui.gjP={...B,desk};fuDraw();$('full').scrollTop=0}
+async function gjSend(){const B=ui.gjP;if(!B||ui.gjW)return;ui.gjW=1;ui.gjM='';fuDraw();try{const at=new Date().toISOString(),id=b64(crypto.getRandomValues(new Uint8Array(9))),sum={};for(const j of B.jobs)sum[j.k]=(sum[j.k]||0)+1;const S=await gjSeal({v:1,id,at,sum,jobs:B.jobs.map((j,i)=>({n:j.n,k:j.k,sp:B.sp[i]}))});
+    const txt=`Hei! Jeg vil gjerne ha en Claude-vurdering i Takt. Innholdet under er kryptert.\n\nSlik gjør du:\n1. Kopier hele denne meldingen, eller lagre fila.\n2. Åpne Takt og trykk på tannhjulet.\n3. Lim inn under «Vurdering for gjestebruker» og trykk «Hent inn».\n4. Trykk «Vurder med Claude», og send svaret tilbake til meg.\n\n${S.code}`;
+    coSt().gp={id,at,sg:B.sg,jobs:B.jobs,a:S.a,txt};ui.gjP=null;ui.fuV=null;save();coDraw()}catch(e){console.error(e);ui.gjM='Kunne ikke lage pakken i denne nettleseren.'}ui.gjW=0;fuDraw()}
+async function gjTakeA(x){const G=coSt().gp,u=gjCode(x,'TS1');if(!G)return'Du venter ikke på noe svar.';if(!u)return/TV1:/.test(x)?'Dette er pakken du sendte, ikke svaret.':'Fant ikke noe svar i teksten. Kopier hele meldingen, også den lange koden.';let j;try{j=await gjUnlock(gjB(G.a),u)}catch(e){return'Svaret hører til en annen pakke, eller så mangler det noe i teksten.'}
+  if(!j||j.v!==1||j.id!==G.id||!Array.isArray(j.svar))return'Svaret kunne ikke brukes.';const M=new Map(j.svar.map(s=>[s&&s.n,s]));$('full')?.close();$('set')?.close();delete C0().gp;save();
+  await nUse({v:1,at:G.at,sg:G.sg,jobs:G.jobs,ferdig:j.at},n=>M.get(n)||{});if(st.natt){st.natt.gj=1;save()}coDraw();renderWeek();if(ui.psub!=='uke')setTab('uke');return''}
+const C0=()=>coSt();
+/* Vinduet i gjesteutgaven: velg → se hva som sendes → send → vent på svar */
+function gjDraw(d,hd,grp){const G=coSt().gp,m=`<p class="small" role="status">${esc(ui.gjM||'')}</p>`,y=d.scrollTop;
+  if(G){d.innerHTML=hd('Venter på svar')+`<p>Pakken ble laget ${fdl(new Date(G.at))} og gjelder: <b>${esc(uq(G.jobs.map(j=>j.navn)).join(', '))}</b>.</p><div class="setl"><button class="btn-acc" data-gj="del">Send til appeier</button><button data-gj="kop">Kopier i stedet</button></div>${m}<h3 class="gjh">Har du fått svar?</h3>${gjIn('gj-svar','Svar fra appeieren')}<p class="small">Endrer du mål, skader, utstyr eller planer mens du venter, kan ikke svaret brukes.</p><button class="linkish" data-gj="avbryt">Avbryt og slett pakken</button>`;d.scrollTop=y;return}
+  if(ui.gjP){const B=ui.gjP,J=B.jobs,T=['alder, kjønn, høyde, vekt, puls og nivå','mål, frister og målinger',B.desk?'skader med status, kartlegging og beskrivelsene dine':'skader med status og kartlegging, men ikke beskrivelsene','treningslogg, smerte og dagsform de siste seks ukene','utstyr, øvelser du liker og misliker, og egne ønsker','planene og øktene som skal vurderes'];
+    d.innerHTML=hd('Dette sendes')+`<p>Claude trenger helheten for å gi gode råd. Pakken inneholder derfor:</p><ul class="gjl">${T.map(t=>`<li>${t}</li>`).join('')}</ul><p>Navnet i profilen og Garmin-kontoen er ikke med. Det du selv har skrevet i mål, ønsker og plannavn, er med slik du skrev det.</p><p class="safe">${GJPV}</p>
+    <details class="gjv"><summary>Se alt som sendes, ord for ord</summary><pre>${esc(B.sp.flat().join('\n\n----------\n\n'))}</pre></details>
+    <p class="small">Ingenting sendes før du selv deler pakken i neste steg.</p>${m}<div class="pills"><button class="btn-acc" data-gj="lag"${ui.gjW?' disabled':''}>${ui.gjW?'Krypterer …':'Ja, lag kryptert pakke'}</button><button data-gj="tilb">Tilbake</button></div>`;d.scrollTop=y;return}
+  const L=fuBuild(),V=fuPick(L);d.innerHTML=hd('Hva skal Claude vurdere?')+`<p>Appeieren sender dette gjennom sin Claude for deg. Velg gjerne alt, så ser Claude helheten.</p><div class="fuq" role="group" aria-label="Velg raskt"><button data-fu="v-alt" aria-pressed="${V.length===L.length}">Alle</button><button data-fu="v-0" aria-pressed="${!V.length}">Ingen</button></div>`+grp(L,x=>`<li><label class="fuc" data-ais="${fuSt(x)}"><input type="checkbox" data-fuv="${esc(fuK(x))}"${V.includes(fuK(x))?' checked':''}><span>${esc(fuName(x))}</span></label></li>`)
+  +(st.inj.some(i=>i.d)?`<label class="fuc gjd"><input type="checkbox" data-gjd${ui.gjD?' checked':''}><span>Ta med det jeg har skrevet om skadene. Gir bedre råd, men er mer personlig.</span></label>`:'')+m+`<div class="pills"><button class="btn-acc" data-gj="neste"${V.length?'':' disabled'}>${V.length?'Se hva som sendes':'Huk av minst én'}</button></div><p class="small">Ingenting sendes før du har sett innholdet og sagt ja.</p>`;d.scrollTop=y}
+const gjCard=()=>{const G=coSt().gp;return G?`<div class="card adc"><h3>Venter på Claude-vurdering</h3><p>${esc(uq(G.jobs.map(j=>j.navn)).join(', '))}</p><div class="pills"><button class="btn-acc" data-gj="apne">Hent inn svaret</button></div></div>`:''};
+const gjSetG=()=>{const on=coOn();return`<section><h3>Vurdering med Claude</h3><p>Claude kan vurdere skadene, målene og planene dine og foreslå forbedringer. Du sender en kryptert pakke til den som delte appen med deg, og får et svar tilbake. Du velger selv om du vil bruke forslagene.</p><p class="safe">${GJPV}</p><div class="setl"><button class="btn-acc" data-gj="apne">${on&&coSt().gp?'Hent inn svaret':'Be om vurdering'}</button>${on?'<button data-gj="av">Slå av</button>':''}</div></section>`};
+
+/* --- Eier --- */
+const gjRef=n=>db.doc(nB+n),gjClone=x=>JSON.parse(JSON.stringify(x));
+async function gjLoad(){if(LOCAL||!isOwn||!db||!nB||ui.gq!==undefined)return;ui.gq=null;try{const s=await gjRef('gjest').get();if(s.exists){const x=gjClone(s.data());if(x&&x.v===1&&x.sum)ui.gq=x}}catch(e){ui.gq=undefined}inBadge();renderSet()}
+async function gjPut(){try{await gjRef('gjest').set(gjClone(ui.gq||{v:0}))}catch(e){ui.gqM='Kunne ikke lagre. Ikke lukk appen før svaret er sendt.'}}
+async function gjOpen(u){const s=await gjRef('gnokkel').get();if(!s.exists)throw'Nøkkelen mangler i denne appen.';const C={name:'ECDH',namedCurve:'P-256'},e=u.slice(0,65),K=await gjKeys(await crypto.subtle.importKey('jwk',gjClone(s.data()).jwk,C,false,['deriveBits']),await crypto.subtle.importKey('raw',e,C,false,[]),e);return{K,j:await gjUnlock(K.q,u.slice(65))}}
+const gjValid=j=>!!j&&j.v===1&&typeof j.id==='string'&&j.id.length<40&&Array.isArray(j.jobs)&&j.jobs.length>0&&j.jobs.length<=40&&j.jobs.every(x=>x&&Number.isInteger(x.n)&&Object.hasOwn(GJH,x.k)&&Array.isArray(x.sp)&&x.sp.length>0&&x.sp.length<=2&&x.sp.every(q=>typeof q==='string'&&q.length<4e5));
+async function gjTakeQ(x){const u=gjCode(x,'TV1');if(!u)throw/TS1:/.test(x)?'Dette er et svar. Det skal hentes inn i gjesteutgaven.':/TV1:/.test(x)?'Meldingen er kuttet, så pakken kan ikke åpnes. Be om å få den som fil.':'Fant ingen pakke i teksten. Kopier hele meldingen, også den lange koden.';let r;try{r=await gjOpen(u)}catch(e){throw typeof e==='string'?e:'Pakken kunne ikke låses opp. Kopier hele meldingen, eller be om en ny.'}
+  const j=r.j;if(!gjValid(j))throw'Pakken kunne ikke brukes. Last begge appene på nytt og prøv igjen.';const sum={};for(const y of j.jobs)sum[y.k]=(sum[y.k]||0)+1;ui.gq={v:1,id:j.id,at:new Date().toISOString(),sum,n:j.jobs.length,enc:b64(u),ans:{},svar:''};await gjPut()}
+const gjSum=s=>Object.keys(GJH).filter(k=>s[k]).map(k=>k==='g'?'målene':`${s[k]} ${GJH[k][s[k]>1?1:0]}`).join(', ');
+/* Kjører spørsmålene. Innholdet finnes bare i minnet her. Hvert svar lagres kryptert, så en pause ikke koster noe. */
+async function gjRun(){const Q=ui.gq;if(!Q||Q.svar||ui.gqR||!coCan())return;ui.gqR=1;ui.gqS=0;ui.gqM='';renderSet();coHold(3e4);await coLock(async()=>{let co=null;try{const{K,j}=await gjOpen(gjB(Q.enc)),T={p:'complex',i:'complex',g:'complex',s:'default',n:'default'};
+      for(const x of j.jobs){if(ui.gqS)break;if(Q.ans[x.n])continue;co=ui.co={one:1,gj:1,tx:'Vurderer pakken fra gjestebruker'};aiPaint();renderSet();const M=[],out=[];
+        for(let q=0;q<x.sp.length;q++){M.push({role:'user',content:x.sp[q]});let a=await coAsk(M.length>1?M:x.sp[q],T[x.k]),o=null;try{o=coJson(a)}catch(e){a=await coAsk([...M,{role:'assistant',content:a.slice(0,3e4)},{role:'user',content:'Svaret var ikke gyldig JSON. Svar med hele JSON-en på nytt, uten annen tekst.'}],T[x.k]);o=coJson(a)}out.push(o);M.push({role:'assistant',content:a.slice(0,6e4)})}
+        Q.ans[x.n]=b64(await gjLock(K.a,out));await gjPut();renderSet()}
+      if(!ui.gqS){const sv=[];for(const x of j.jobs)sv.push({n:x.n,svar:await gjUnlock(K.a,gjB(Q.ans[x.n]))});Q.svar='TS1:'+b64(await gjLock(K.a,{v:1,id:j.id,at:new Date().toISOString(),svar:sv}))+':';Q.enc='';Q.ans={};await gjPut();if(!$('set')?.open){toastMsg={h:'<b>Vurderingen til gjestebrukeren er klar.</b> Send svaret under tannhjulet.'};renderToast()}}
+    }catch(e){if(!(e&&e.code))console.error('Vurdering for gjest stoppet');ui.gqM=typeof e==='string'?e:e&&(e.name==='AbortError'||e.code==='cancelled')?'Satt på pause.':coErr({code:'svar',...e})}finally{ui.co=null}});
+  ui.gqR=0;inBadge();aiPaint();renderSet()}
+const gjSvar=()=>`Hei! Her er Claude-vurderingen til Takt. Innholdet er kryptert, og bare appen din kan åpne det.\n\nSlik gjør du:\n1. Kopier hele denne meldingen, eller lagre fila.\n2. Åpne Takt og trykk «Hent inn svaret» på forsiden.\n3. Lim inn, og trykk «Hent inn».\n\n${ui.gq.svar}`;
+function gjSetE(){const Q=ui.gq,m=`<p class="small" role="status">${esc(ui.gqM||'')}</p>`,hd='<h3>Vurdering for gjestebruker</h3>';
+  if(!Q)return`<section id="set-gj">${hd}<p>Har gjestebrukeren bedt om en Claude-vurdering? Lim inn meldingen eller velg fila.</p>${gjIn('gj-pk','Pakke fra gjestebruker')}${m}<p class="small">Innholdet er kryptert og vises ikke her.</p></section>`;
+  const n=Object.keys(Q.ans||{}).length;return`<section id="set-gj">${hd}<p><b>${Q.svar?'Svaret er klart':ui.gqR?`Claude vurderer, ${n} av ${Q.n} ferdig`:n?`På pause, ${n} av ${Q.n} ferdig`:'Pakke mottatt'}</b><br>${esc(gjSum(Q.sum))}</p>${ui.gqR?`<div class="fubar" role="progressbar" aria-valuemin="0" aria-valuemax="${Q.n}" aria-valuenow="${n}"><i style="width:${Math.round(n/Q.n*100)}%"></i></div><p class="small">Du kan lukke innstillingene, men ikke appen.</p><div class="setl"><button data-gj="stopp">Sett på pause</button></div>`
+   :Q.svar?`<p>Send det tilbake til gjestebrukeren. Slett det her når det er mottatt.</p><div class="setl"><button class="btn-acc" data-gj="sdel">Send svaret</button><button data-gj="skop">Kopier i stedet</button><button data-gj="slett">Slett</button></div>`
+   :`<p class="small">Innholdet er kryptert og vises ikke her. Vurderingen bruker av din Claude-kvote.</p><div class="setl"><button class="btn-acc" data-gj="kjor"${coCan()?'':' disabled'}>${n?'Fortsett':'Vurder med Claude'}</button><button data-gj="slett">Slett pakken</button></div>`}${m}</section>`}
+document.addEventListener('change',e=>{if(e.target.matches('[data-gjd]'))ui.gjD=e.target.checked});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-gj]');if(!b)return;let[k,v]=b.dataset.gj.split('|'),x=null;
+  if(k==='fil'){x=await gjFil();if(!x)return;k=v}else if(/^gj-/.test(k))x=($(k)||{}).value||'';
+  if(k==='gj-svar'){ui.gjM='Leser svaret …';fuDraw();const r=await gjTakeA(x);ui.gjM=r;if(r)fuDraw();return}
+  if(k==='gj-pk'){ui.gqM='';try{await gjTakeQ(x)}catch(r){ui.gqM=typeof r==='string'?r:'Pakken kunne ikke leses.'}inBadge();renderSet();return}
+  if(k==='apne'){if(!LOCAL)return;coSt().gj=1;save();ui.gjM='';$('set')?.close();fuOpen();renderAll();coDraw();return}
+  if(k==='av'){delete coSt().gj;delete coSt().gp;save();renderAll();coDraw();aiPaint();renderSet();return}
+  if(k==='neste')gjNext();else if(k==='lag')gjSend();else if(k==='tilb'){ui.gjP=null;fuDraw()}
+  else if(k==='del'||k==='kop'){const G=coSt().gp;if(G){ui.gjM=await(k==='del'?gjShare(G.txt,'takt-pakke.txt'):gjCopy(G.txt));fuDraw()}}
+  else if(k==='avbryt'){delete coSt().gp;ui.gjM='';save();coDraw();fuDraw()}
+  else if(k==='kjor')gjRun();else if(k==='stopp'){ui.gqS=1;if(ui.co&&ui.co.gj&&coAC)coAC.abort()}
+  else if(k==='sdel'||k==='skop'){ui.gqM=await(k==='sdel'?gjShare(gjSvar(),'takt-svar.txt'):gjCopy(gjSvar()));renderSet()}
+  else if(k==='slett'&&!ui.gqR){ui.gq=null;ui.gqM='Slettet.';await gjPut();inBadge();renderSet()}});
 /* Kortet i Coach: bestilt, klart eller ikke gjort */
-function nCard(){if(!coOn())return'';if(ui.nUse)return`<div class="card adc">${coSpin('Henter vurderingen fra i natt')}</div>`;
+function nCard(){if(!coOn())return'';if(ui.nUse)return`<div class="card adc">${coSpin(LOCAL?'Henter inn vurderingen':'Henter vurderingen fra i natt')}</div>`;
   if(nWait())return`<div class="card adc"><h3>Bestilt til i natt</h3><p>${ui.nb.jobs.map(j=>esc(j.navn)).filter((x,i,a)=>a.indexOf(x)===i).join('<br>')}</p><p class="small">Claude starter ${nKl(nNext())}. Du kan lukke appen.</p><div class="pills"><button data-natt="na">Vurder nå i stedet</button><button data-natt="av">Avbestill</button></div></div>`;
   if(ui.nb&&ui.nb.st==='bestilt')return`<div class="card adc"><h3>Vurderingen i natt ble ikke gjort</h3><p>Dette kan skje hvis Claude-kvoten var brukt opp.</p><div class="pills"><button class="btn-acc" data-natt="na">Vurder nå</button><button data-natt="igjen">Prøv igjen i natt</button><button data-natt="av">Avbestill</button></div></div>`;
-  const N=st.natt;if(!N)return'';const D=coDr();return`<div class="card adc"><h3>${N.ok.length?'Vurderingen fra i natt er klar':'Vurderingen fra i natt kunne ikke brukes'}</h3>${N.ok.length?`<p>Vurdert: ${esc(N.ok.join(', '))}.</p>`:''}${N.bad.length?`<p>${N.bad.some(x=>x.r==='gammel')?`Endret eller vurdert etter at du bestilte: ${esc(N.bad.filter(x=>x.r==='gammel').map(x=>x.navn).join(', '))}. `:''}${N.bad.some(x=>x.r!=='gammel')?`Svaret besto ikke kontrollen: ${esc(N.bad.filter(x=>x.r!=='gammel').map(x=>x.navn).join(', '))}.`:''}</p>`:''}<div class="pills">${D.length?`<button class="btn-acc" data-co="vis">${D.length>1?'Se forslagene':'Se forslaget'}</button>`:''}${N.bad.length?'<button data-natt="rest">Velg hva som skal vurderes</button>':''}<button data-natt="ok">Lukk</button></div></div>`}
+  const N=st.natt;if(!N)return LOCAL?gjCard():'';const D=coDr();return`<div class="card adc"><h3>${N.gj||LOCAL?N.ok.length?'Vurderingen er klar':'Vurderingen kunne ikke brukes':N.ok.length?'Vurderingen fra i natt er klar':'Vurderingen fra i natt kunne ikke brukes'}</h3>${N.ok.length?`<p>Vurdert: ${esc(N.ok.join(', '))}.</p>`:''}${N.bad.length?`<p>${N.bad.some(x=>x.r==='gammel')?`Endret eller vurdert etter at du bestilte: ${esc(N.bad.filter(x=>x.r==='gammel').map(x=>x.navn).join(', '))}. `:''}${N.bad.some(x=>x.r!=='gammel')?`Svaret besto ikke kontrollen: ${esc(N.bad.filter(x=>x.r!=='gammel').map(x=>x.navn).join(', '))}.`:''}</p>`:''}<div class="pills">${D.length?`<button class="btn-acc" data-co="vis">${D.length>1?'Se forslagene':'Se forslaget'}</button>`:''}${N.bad.length?'<button data-natt="rest">Velg hva som skal vurderes</button>':''}<button data-natt="ok">Lukk</button></div></div>`}
 function nClick(t){const b=t.closest('[data-natt]');if(!b)return false;const k=b.dataset.natt,J=ui.nb?uq(ui.nb.jobs.map(j=>j.k+'|'+j.id)):[];
   if(k==='av')nStop();else if(k==='igjen')nOrder(J);else if(k==='ok'){delete st.natt;save();coDraw()}
   else if(k==='na'){nStop().then(()=>{if(ui.nb.st!=='avbestilt')return;delete coSt().full;ui.fuV=J;fuOpen();fuRun('alt')})}
@@ -2974,9 +3081,9 @@ const ukGet=m=>cArr(st.uker).find(x=>x.u===m);
 function ukCard(){const m=ukMon();if(!m)return'';const U=ukGet(m);if(U&&U.x)return'';const s=ukStat(m);if(!s.plan&&!s.min)return'';const e=addD(pd(m),6),sm=Object.entries(s.sm).filter(([,v])=>v>0).map(([i,v])=>`${esc((st.inj.find(y=>y.id===i)||{}).n)} ${v}`),b=(v,t)=>`<div><b>${v}</b><span>${t}</span></div>`;
   return`<section class="card adc uks" aria-labelledby="uk-h"><h3 id="uk-h">Uke ${isoW(m)}</h3><p class="small">${esc(rng(m,ymd(e)))}</p><div class="ukt">${b(`${s.gjort} av ${s.plan}`,'økter')}${b(s.min,'minutter')}${sm.length?b(Math.max(...Object.values(s.sm)),'mest smerte'):''}</div>
   ${s.pr.length?`<p><b>Framgang</b><br>${s.pr.map(x=>`${esc(x.n)}: ${esc(x.a)} → ${esc(x.b)}`).join('<br>')}</p>`:''}${s.ts.length?`<p><b>Tester</b><br>${s.ts.map(x=>`${esc(x.n)}: ${esc(x.v)}. ${esc(x.s)}`).join('<br>')}</p>`:''}${sm.length?`<p><b>Høyeste smerte, 0–10</b><br>${sm.join(', ')}</p>`:''}${s.ukjent?`<p class="small">${s.ukjent} ${s.ukjent===1?'økt er':'økter er'} ikke registrert.</p>`:''}
-  ${U&&U.t?`<p>${esc(U.t)}</p>${cArr(U.v).length?`<p><b>Dette virker</b><br>${U.v.map(esc).join('<br>')}</p>`:''}${U.h?`<p><b>Én endring til neste uke</b><br>${esc(U.h)}</p>`:''}${U.f?U.f.ok?`<p class="chf"><span class="done">✓ ${esc(U.f.tx)}</span></p>`:`<div class="chf"><button data-uk="gjor|${m}">${esc(U.f.tx)}</button></div>`:''}`:coOn()?ui.ukB?coSpin('Coachen ser på uka'):`${ui.ukE?`<p class="khint">${esc(ui.ukE)}</p>`:''}<div class="pills"><button class="btn-acc" data-uk="les|${m}">Få coachens vurdering</button></div>`:''}
+  ${U&&U.t?`<p>${esc(U.t)}</p>${cArr(U.v).length?`<p><b>Dette virker</b><br>${U.v.map(esc).join('<br>')}</p>`:''}${U.h?`<p><b>Én endring til neste uke</b><br>${esc(U.h)}</p>`:''}${U.f?U.f.ok?`<p class="chf"><span class="done">✓ ${esc(U.f.tx)}</span></p>`:`<div class="chf"><button data-uk="gjor|${m}">${esc(U.f.tx)}</button></div>`:''}`:coOn()&&!LOCAL?ui.ukB?coSpin('Coachen ser på uka'):`${ui.ukE?`<p class="khint">${esc(ui.ukE)}</p>`:''}<div class="pills"><button class="btn-acc" data-uk="les|${m}">Få coachens vurdering</button></div>`:''}
   <div class="pills"><button data-uk="lukk|${m}">Lukk</button></div></section>`}
-async function ukAsk(m){if(!coOn()||ui.ukB)return;ui.ukB=1;ui.ukE='';renderUk();return coLock(async()=>{ui.co={one:1,tx:'Oppsummerer uka'};const s=ukStat(m);
+async function ukAsk(m){if(!coOn()||LOCAL||ui.ukB)return;ui.ukB=1;ui.ukE='';renderUk();return coLock(async()=>{ui.co={one:1,tx:'Oppsummerer uka'};const s=ukStat(m);
   try{const j=coJson(await coAsk(`${CORE}\n\n<data>\n${JSON.stringify({...coCtx(coPlan()),de_neste_10_dagene:chDays()})}\n</data>\n\nUke ${isoW(m)}, ${m} til ${ymd(addD(pd(m),6))}, er over. Appen har regnet ut: ${JSON.stringify({planlagte_okter:s.plan,gjort:s.gjort,ikke_registrert:s.ukjent,minutter:s.min,ekstra_okter:s.ekstra,foltes_tung:s.tung,hoyeste_smerte:Object.fromEntries(Object.entries(s.sm).map(([i,v])=>[(st.inj.find(y=>y.id===i)||{}).n,v])),framgang:s.pr,tester:s.ts})}. Tallene vises for personen, så ikke gjenta dem.\n\nOppsummer uka ærlig og vennlig. Pek på det som virker, bare når loggen viser det. Velg så den ene endringen som betyr mest neste uke. Er alt bra, kan endringen være å fortsette likt. Er lite gjort, gjør uka lettere å gjennomføre, og ikke legg til mer.\nEndringen kan ha et forslag appen kan utføre. Bruk ett av disse, eller null:\n${chTypes()}\n\nJSON: {"tekst":"2–3 setninger","virker":["høyst 2 korte setninger, eller tom liste"],"endring":"1–2 setninger: hva og hvorfor","forslag":null}`,'default')),t=cTx(j.tekst,600);if(!t)throw{code:'svar'};
     st.uker=[...cArr(st.uker).filter(x=>x.u!==m),{u:m,at:new Date().toISOString(),s,t,v:cArr(j.virker).map(x=>cTx(x,200)).filter(Boolean).slice(0,2),h:cTx(j.endring,350),f:chOk(j.forslag)}].slice(-12);save()
   }catch(e){tkF['u|'+m]=coFail(e,'uke');ui.ukE=ui.coE;ui.coE=''}finally{ui.co=null;coAC=null}}).then(()=>{ui.ukB=0;renderUk();aiPaint()})}
@@ -2996,14 +3103,14 @@ const aiLeg=()=>coOn()?'<p class="aileg"><span><i data-ais="no"></i>Ikke vurdert
 /* ---------- Vurdering av mål og av økter Claude ikke har laget selv ---------- */
 const gPrompt=()=>`${CORE}\n\n${coEv()}\n\n<data>\n${JSON.stringify(coCtx(coPlan()))}\n</data>\n\nVurder hvert mål opp mot de andre målene, skadene, nivået, utstyret, tida og fristen. Si hva som skal til, hva som kan stå i veien, og om målet bør justeres eller måles på en annen måte. Mangler det tall, frist eller målemåte som ville gjort målet tydeligere, si hva.\nJSON: {"maal":[{"id":"mål-id","status":"realistisk|krevende|usikkert","tekst":"2–3 setninger","rad":"ett konkret råd, eller tom"}]}\nTa med alle målene.`.replace(/\\\n/g,'\n');
 const rvPrompt=L=>[CORE,coEv(),`<data>\n${JSON.stringify(coCtx(coPlan()))}\n</data>`,`Vurder disse øktene opp mot hele grunnlaget. Du skal ikke lage dem på nytt.\n${L.map(([k,s])=>`${k}: ${s.min} min, sted ${s.loc||'valgfritt'}: ${s.b.map(([t,it])=>`${t}: ${it.map(x=>`${EX[x[0]]?EX[x[0]].n:(exO(x[0])||{}).n||x[0]} ${x[1]}`).join(', ')}`).join('; ')}`).join('\n')}`,`JSON: {"okter":[{"k":"okt1","dom":"passer|juster|unngå","tekst":"2–3 setninger: hva økta gir for målene, hvordan den virker på skadene, og hva som eventuelt bør endres og hvorfor"}]}`].join('\n\n');
-function coGoals(){if(!coOn()||ui.gvB||!st.goals.some(g=>gName(g)))return Promise.resolve();ui.gvB=1;aiPaint();return coLock(async()=>{const sg=gvSig();ui.co={one:1,tx:'Vurderer målene'};
+function coGoals(){if(!coOn()||!coCan()||ui.gvB||!st.goals.some(g=>gName(g)))return Promise.resolve();ui.gvB=1;aiPaint();return coLock(async()=>{const sg=gvSig();ui.co={one:1,tx:'Vurderer målene'};
   try{const j=coJson(await coAsk(gPrompt(),'complex')),m={};
     for(const x of cArr(j.maal))if(x&&st.goals.some(g=>g.id===x.id))m[x.id]={s:['realistisk','krevende','usikkert'].includes(x.status)?x.status:'usikkert',t:cTx(x.tekst,500),r:cTx(x.rad,250)};if(!Object.keys(m).length)throw{code:'svar'};for(const g of st.goals)if(gName(g)&&!m[g.id])m[g.id]={s:'usikkert',t:'Claude ga ingen egen kommentar til dette målet.',r:''};st.gv={sg,at:new Date().toISOString(),m};save()
   }catch(e){tkF['g|'+sg]=coFail(e,'mål')}finally{ui.co=null;coAC=null}}).then(()=>{ui.gvB=0;aiIdle('#goal-list',renderGoals);aiPaint()})}
 const aiIdle=(q,f)=>{const a=document.activeElement;if(!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.closest(q)))f()};
 const gvHTML=x=>{const a=aiSt('g',x),r=st.gv&&st.gv.m[x.id];if(!a)return'';return`<div class="kres kai"${aiA('g',x)}><div class="aih"><h4>Vurdering fra Claude</h4></div>${r?`<p><b>${wkCap(r.s)}.</b> ${esc(r.t)}</p>${r.r?`<p>${esc(r.r)}</p>`:''}`:'<p class="small">Målet vurderes sammen med de andre målene, skadene, utstyret og tida di.</p>'}</div>`};
 /* Økter fra regler, faste økter og økter brukeren har laget selv: Claude vurderer dem, men endrer dem ikke */
-function coRev(ids){ids=ids.filter(i=>getS(i)&&!coBusy(i)).slice(0,7);if(!coOn()||!ids.length)return Promise.resolve();ui.coj=[...(ui.coj||[]),...ids];coShow();const nav=ids.map(i=>[i,kbH(getS(i))]);return coLock(async()=>{const sg=coSig();ui.co={one:1,tx:ids.length>1?'Vurderer øktene':'Vurderer økta'};
+function coRev(ids){ids=ids.filter(i=>getS(i)&&!coBusy(i)).slice(0,7);if(!coOn()||!coCan()||!ids.length)return Promise.resolve();ui.coj=[...(ui.coj||[]),...ids];coShow();const nav=ids.map(i=>[i,kbH(getS(i))]);return coLock(async()=>{const sg=coSig();ui.co={one:1,tx:ids.length>1?'Vurderer øktene':'Vurderer økta'};
   try{const L=ids.map((i,n)=>[`okt${n+1}`,getS(i)]).filter(x=>x[1]),j=coJson(await coAsk(rvPrompt(L),'default'));let n=0;
     for(const x of cArr(j.okter)){const q=L.find(y=>x&&y[0]===x.k);if(!q||!x.tekst)continue;const id=q[1].id,s=getS(id),h=(nav.find(y=>y[0]===id)||[])[1];if(!s||kbH(s)!==h)continue;const rv={h,sg,at:new Date().toISOString(),v:['passer','juster','unngå'].includes(x.dom)?x.dom:'juster',t:cTx(x.tekst,500)},i=st.saved.findIndex(y=>y.id===id);if(i>=0)st.saved[i]={...st.saved[i],rv};else{st.rv=st.rv||{};st.rv[id]=rv}n++}
     if(!n)throw{code:'svar'};save()
@@ -3011,7 +3118,7 @@ function coRev(ids){ids=ids.filter(i=>getS(i)&&!coBusy(i)).slice(0,7);if(!coOn()
 const RVN={passer:'Passer deg',juster:'Bør justeres',unngå:'Bør unngås'};
 const rvHTML=s=>{const r=!s.mini&&rvOf(s);return r&&coOn()?`<p class="hvp"><b>Claudes vurdering: ${RVN[r.v]}.</b> ${esc(r.t)}${r.sg!==sgNow()?' <i>Noe er endret siden vurderingen.</i>':''}</p>`:''};
 /* Egne ønsker som ble tolket med ordregler, tolkes på nytt av Claude */
-function coNote(e){if(!e||ui.ntB)return Promise.resolve();ui.ntB=e.id;aiPaint();return coLock(async()=>{ui.co={one:1,tx:'Leser ønsket ditt'};try{const r=await interpret(e.txt,e.src,null);if(!r.ai)throw{code:'svar'};const y=st.ind.log.find(x=>x.id===e.id);if(y){Object.assign(y,r,{fx:fxSplit(r.fx)});save()}}catch(x){tkF['n|'+e.id]=coFail(x,'ønske')}finally{ui.co=null}}).then(()=>{ui.ntB=null;aiIdle('#phil',renderPhil);aiPaint()})}
+function coNote(e){if(!e||ui.ntB||!coCan())return Promise.resolve();ui.ntB=e.id;aiPaint();return coLock(async()=>{ui.co={one:1,tx:'Leser ønsket ditt'};try{const r=await interpret(e.txt,e.src,null);if(!r.ai)throw{code:'svar'};const y=st.ind.log.find(x=>x.id===e.id);if(y){Object.assign(y,r,{fx:fxSplit(r.fx)});save()}}catch(x){tkF['n|'+e.id]=coFail(x,'ønske')}finally{ui.co=null}}).then(()=>{ui.ntB=null;aiIdle('#phil',renderPhil);aiPaint()})}
 /* ---------- Automatisk vurdering ----------
    Starter når det har vært rolig i 12 sekunder etter en endring (45 for planer). Rekkefølge: skader, mål, ønsker, planer, ukas økter. Det som er vurdert først, er med i grunnlaget for det neste.
    Høyst AIMAX poeng per dag (plan 3, ellers 1). Det som feiler, prøves ikke igjen før siden åpnes på nytt eller brukeren trykker. */
@@ -3019,7 +3126,7 @@ const AIMAX=30;
 const aiBud=n=>{const C=coSt(),t=ymd(new Date());if(!C.day||C.day.d!==t)C.day={d:t,n:0};if(C.day.n+n>AIMAX)return false;C.day.n+=n;return true};
 const aiLeft=()=>{const D=coSt().day;return!D||D.d!==ymd(new Date())||D.n<AIMAX};
 function aiTouch(){sgC=null;requestAnimationFrame(aiPaint);if(!coOn())return;/* bare brukerens endringer gir ventetid for planer, ikke det Claude selv lagrer */const sg=sgNow();if(sg!==ui.tkS){if(ui.tkS&&!ui.co)tkP=Date.now();ui.tkS=sg}clearTimeout(tkT);tkT=setTimeout(aiTick,12e3)}
-function aiTick(){if(!coOn()||!dbDone)return;const C=coSt(),later=n=>{clearTimeout(tkT);tkT=setTimeout(aiTick,n)};if(C.auto===false||C.no||tkF.stop)return;
+function aiTick(){if(!coOn()||LOCAL||!dbDone)return;const C=coSt(),later=n=>{clearTimeout(tkT);tkT=setTimeout(aiTick,n)};if(C.auto===false||C.no||tkF.stop)return;
   const a=document.activeElement;if(C.full&&C.full.st==='run'&&!ui.fuR&&!document.hidden&&!R){if(Date.now()-Date.parse(C.full.at)<864e5)return void fuRun();C.full.st='pause'}
   if(ui.fuR||document.hidden||R||ui.co||ui.con||(ui.coj||[]).length||a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=='checkbox')return later(15e3);
   if(nWait()||ui.nUse)return later(12e4);
@@ -3048,7 +3155,7 @@ async function fuStep(x,m){const t0=new Date().toISOString(),bad=()=>Object.valu
   if(x.k==='g'){if(m==='or'&&st.goals.every(g=>!gName(g)||aiSt('g',g)==='ok'))return'hopp';if(ui.gvB)await coT;await coGoals();return st.gv&&st.gv.at>=t0?'ok':bad()}
   if(x.k==='p'){const p=st.plans.find(y=>y.id===x.id);if(!p||m==='or'&&aiSt('p',p)==='ok')return'hopp';await coQueue([x.id]);await coT;const y=st.plans.find(z=>z.id===x.id),D=coSt().drafts[x.id];if(D&&D.at>=t0||y&&y.ai&&y.ai.at>=t0)return'ok';const c=(coSt().err||{}).code;return c==='slutt'?'hopp':c||'feil'}
   const T=new Set();x.n=0;x.z=fuSess().length;if(!x.z)return'hopp';for(;;){const L=fuSess().filter(i=>!T.has(i)).slice(0,7);if(!L.length)return'ok';L.forEach(i=>T.add(i));await coRev(L);if(!L.some(i=>aiSt('s',getS(i))==='ok'))return bad();x.n=Math.min(x.z,T.size);fuDraw()}}
-async function fuRun(m){if(ui.fuR||!coOn())return;const C=coSt();if(m||!C.full||C.full.st==='ferdig'){const L=fuBuild().filter(x=>!ui.fuV||ui.fuV.includes(fuK(x)));if(!L.length)return;C.full={at:new Date().toISOString(),m:'alt',L};ui.fuV=null}C.no=false;C.full.st='run';C.full.msg='';ui.fuR=1;ui.fuS=0;save();coHold(3e4);fuDraw();
+async function fuRun(m){if(ui.fuR||!coOn()||LOCAL)return;const C=coSt();if(m||!C.full||C.full.st==='ferdig'){const L=fuBuild().filter(x=>!ui.fuV||ui.fuV.includes(fuK(x)));if(!L.length)return;C.full={at:new Date().toISOString(),m:'alt',L};ui.fuV=null}C.no=false;C.full.st='run';C.full.msg='';ui.fuR=1;ui.fuS=0;save();coHold(3e4);fuDraw();
   try{for(let n=0;;n++){const F=coSt().full;if(!F||F.st!=='run'||ui.fuS)break;const x=F.L.find(y=>y.s!=='ok'&&y.s!=='hopp');if(!x){F.st='ferdig';F.at2=new Date().toISOString();break}
     x.s='run';fuDraw();const r=await fuStep(x,F.m);const G=coSt().full;if(!G)break;const y=G.L.find(q=>q.k===x.k&&q.id===x.id)||x;if(r==='ok'||r==='hopp'){y.s=r;save()}else{y.s=ui.fuS?'':'feil';G.st='pause';G.msg=ui.fuS?'Satt på pause.':coErr({code:r});break}fuDraw()}
   }catch(e){console.error(e);const F=coSt().full;if(F){F.st='pause';F.msg=coErr({code:'feil'})}}
@@ -3070,6 +3177,7 @@ function fuDraw(){aiPaint();const d=$('full');if(!d||!d.open){clearInterval(fuT)
   const X=`<button class="fux" data-fu="x" aria-label="Lukk">×</button>`,F=coOn()?coSt().full:null,run=!!ui.fuR,hd=t=>`<div class="fuh"><h2 id="fu-h">${t}</h2>${X}</div>`,y=d.scrollTop;
   if(!coOn()){d.innerHTML=hd('Claude-vurdering')+'<p>Claude er ikke tilgjengelig akkurat nå. Åpne appen fra Claude for å bruke dette.</p>';return}
   const grp=(L,row)=>`<ol class="ful">${Object.keys(FUT).filter(k=>L.some(x=>x.k===k)).map((k,n)=>`<li><b>${n+1}. ${FUT[k]}</b><ul>${L.filter(x=>x.k===k).map(row).join('')}</ul></li>`).join('')}</ol>`;
+  if(LOCAL){gjDraw(d,hd,grp);return}
   if(F){const ic={ok:'✓',hopp:'–',feil:'!'},n=F.L.filter(x=>x.s==='ok'||x.s==='hopp').length,D=coDr().length;
     d.innerHTML=hd(run?'Claude vurderer':F.st==='ferdig'?'Vurderingen er ferdig':'Vurderingen er på pause')+`<div class="fubar" role="progressbar" aria-valuemin="0" aria-valuemax="${F.L.length}" aria-valuenow="${n}"><i style="width:${Math.round(n/F.L.length*100)}%"></i></div>
     <p><b>${n} av ${F.L.length} ferdig.</b> ${run?'Du kan lukke dette og bruke hele appen imens. Bare ikke gå ut av appen eller lås skjermen.':F.st==='ferdig'?(D?'Gå gjennom forslagene til planene for å ta dem i bruk.':''):`${esc(F.msg||'')} Det som er ferdig, er tatt vare på.`}</p>`
@@ -3089,7 +3197,7 @@ b.addEventListener('contextmenu',e=>e.preventDefault());b.addEventListener('clic
 const stTxt=()=>`<p>${esc(stT)}</p>`+(!coOn()?'':ui.co?`<p>${esc(ui.co.pid?coNow():ui.co.tx)}. Du kan bruke hele appen imens.</p>`:stL.length?`<p>Ikke vurdert av Claude:</p><ul>${stL.slice(0,5).map(x=>`<li>${esc(fuName(x))}</li>`).join('')}${stL.length>5?`<li>${stL.length-5} til</li>`:''}</ul><button data-stfu>Velg og vurder</button>`:'<p>Claude har vurdert alt.</p><button data-stfu>Vurder på nytt</button>');
 document.addEventListener('click',e=>{if(e.target.closest('[data-stfu]')){const F=coSt().full;if(F&&F.st==='ferdig'&&!ui.fuR){coSt().full=null;ui.fuV=null}fuOpen()}});
 /* Trykk på symbolet: vis vurderingen når den finnes, ellers start den */
-function aiStart(k,x){const C=coSt();C.no=false;delete tkF.stop;if(k==='p')coQueue([x.id]);else if(k==='i')injAI(x,1);else if(k==='g')coGoals();else if(k==='n')coNote(x);else{const s=x.mini?getS(x.mini):x;coRev([s.id])}}
+function aiStart(k,x){if(LOCAL){gjAsk([k+'|'+x.id]);return}const C=coSt();C.no=false;delete tkF.stop;if(k==='p')coQueue([x.id]);else if(k==='i')injAI(x,1);else if(k==='g')coGoals();else if(k==='n')coNote(x);else{const s=x.mini?getS(x.mini):x;coRev([s.id])}}
 function aiClick(t,e){let b=t.closest('[data-aire]');if(b){const[k,...r]=b.dataset.aire.split('|'),x=aiGet(k,r.join('|'));toastMsg=null;renderToast();if(x)aiStart(k,x);return true}
   b=t.closest('[data-aib]');if(!b)return false;e.preventDefault();const[k,...r]=b.dataset.aib.split('|'),x=aiGet(k,r.join('|')),a=aiSt(k,x);if(!x||a==='run')return true;
   if(k==='p'&&(a==='fs'||a==='ok')){plShow(x.id);return true}
@@ -3113,7 +3221,7 @@ function coCard(){if(!coOn())return'';const n=nCard();return n+(st.natt&&!ui.nUs
 function coCard0(){const C=coSt(),p=coPlan();if(ui.co||ui.con||ui.fuR)return'';/* pågående vurdering vises rundt skyen og i planen, ikke her */
 {const D=coDr();if(D.length){const x=C.drafts[D[0].id].S.sum;return`<div class="card adc"><h3>${D.length>1?`Claude har forslag til ${D.length} planer`:`Claude foreslår endringer i ${esc(pn(D[0]))}`}</h3><p>${D.length>1?D.map(p=>esc(pn(p))).join('<br>'):esc(x.slice(0,220))+(x.length>220?' …':'')}</p><div class="pills"><button class="btn-acc" data-co="vis">${D.length>1?'Se forslagene':'Se forslaget'}</button></div></div>`}}
   if(ui.coE)return`<div class="card adc"><p>${esc(ui.coE)}</p><div class="pills"><button class="btn-acc" data-co="run">Prøv igjen</button></div></div>`;
-  if(C.no)return`<div class="card adc"><p>Claude har ikke lov til å svare i appen, så ingenting blir vurdert.</p><div class="pills"><button class="btn-acc" data-co="tillat">Prøv igjen</button></div></div>`;if(C.auto!==false&&!aiLeft())return'<p class="small aimx">Dagens automatiske vurderinger er brukt opp. Trykk på symbolet på en økt, plan, skade eller et mål for å vurdere det nå, eller hold inne på skyen for å bestille til i natt.</p>';return''}
+  if(C.no)return`<div class="card adc"><p>Claude har ikke lov til å svare i appen, så ingenting blir vurdert.</p><div class="pills"><button class="btn-acc" data-co="tillat">Prøv igjen</button></div></div>`;if(!LOCAL&&C.auto!==false&&!aiLeft())return'<p class="small aimx">Dagens automatiske vurderinger er brukt opp. Trykk på symbolet på en økt, plan, skade eller et mål for å vurdere det nå, eller hold inne på skyen for å bestille til i natt.</p>';return''}
 /* Første del vises, resten foldes ut */
 const coSec=(h,b)=>!b?'':h==='Vurdering'?`<div class="cosum">${b}</div>`:`<details class="cofd" data-key="cs-${esc(h)}"${ui.open['cs-'+h]?' open':''}><summary>${h}</summary>${b}</details>`;
 /* Eldre tekster fra Claude kan begynne med «Uke 1:», regnet fra planens start */
@@ -3158,7 +3266,7 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||t.dataset
 const NOWK='Dra en varighet til minst én dag i uka.';
 /* Planen appens regler har laget, står til Claude er ferdig. Låste planer røres ikke. */
 function coNew(id){if(id&&ui.kept&&ui.kept.id===id){const n=ui.kept.hull.length;ui.kept=null;delete tkF['h|'+id];toastMsg={h:`<b>Planen er endret.</b> ${n?`Claude lager ${n===1?'økta som mangler':`de ${n} øktene som mangler`}. Resten er beholdt.`:'Vurderingen og øktene fra Claude er beholdt.'}`};renderToast();const m=toastMsg;setTimeout(()=>{if(toastMsg===m){toastMsg=null;renderToast()}},7e3);if(n)coFill(id);return}
-  const p=st.plans.find(x=>x.id===id)||st.plans[0];if(!p||!coOn()||p.mode==='lock')return;if(ui.co&&ui.co.pid===p.id&&coAC)coAC.abort();p.aiw=1;if(ui.wA&&!id)p.wkA=1;else delete p.wkA;delete coSt().drafts[p.id];save();coLock(()=>coRun(p.id,{auto:true}))}
+  const p=st.plans.find(x=>x.id===id)||st.plans[0];if(!p||!coOn()||LOCAL||p.mode==='lock')return;if(ui.co&&ui.co.pid===p.id&&coAC)coAC.abort();p.aiw=1;if(ui.wA&&!id)p.wkA=1;else delete p.wkA;delete coSt().drafts[p.id];save();coLock(()=>coRun(p.id,{auto:true}))}
 function submitForm(){
   const f=ui.pf,m=ui.pmode,WO=m==='okt'?null:wkOpt(f.wk),msg=x=>{$('pf-msg').textContent=x},edId=ui.edit;
   if(m==='mal'){if(!gSorted().length)return msg('Legg inn minst ett mål først.');if(!f.wk.some(Boolean))return msg(NOWK);
@@ -3535,7 +3643,7 @@ function doDel(k,id){
   else if(k==='wish'){st.wish=(st.wish||[]).filter(x=>x.id!==id);ui.wishM='';save();renderPhil()}
   else if(k==='okt'){if(ui.le&&ui.le.id===id)ui.le=null;delete ui.picks[id];if(SALL.some(x=>x.id===id)){st.hid=[...(st.hid||[]),id];swapDisliked(id)}else st.saved=st.saved.filter(x=>x.id!==id);save();renderSessions();renderBar()}
   else if(k==='plan'){if(ui.edit===id)ui.edit=null;st.plans=st.plans.filter(x=>x.id!==id);st.saved=st.saved.filter(x=>x.plan!==id);save();if(ui.tab==='plan')renderPlanner();else renderPlans()}
-  else if(k==='inn'){st.inn=(st.inn||[]).filter(x=>x.id!==id);save();renderSet()}
+  else if(k==='inn'){st.inn=(st.inn||[]).filter(x=>x.id!==id);save();renderSessions()}
   else if(k==='alt'){const b0=st.base,ok=swapState({...blank(),base:b0,theme:st.theme,start:st.start});setAsk='';setMsg=ok?'Alt du hadde lagt inn, er slettet.':'Kunne ikke slette.';renderSet()}}
 /* ---------- Tabell på brede skjermer ----------
    Radene har ekstra kolonner (.dc) som bare vises fra 820 px. Mobil er uendret. */
@@ -3895,7 +4003,7 @@ function wishClick(t){
 function renderPhil(){const el=$('phil');if(!el)return;const off=PHIL.filter(x=>!phOn(x[0])).length;
   const fix=[['Skader går først','Ved «Alvorlig» stoppes øvelser som belaster stedet, med mindre du selv har tillatt dem. Ved «Vond» og «Forsiktig» velges helst andre øvelser, og du får råd. «Bedring» gir bare råd, og «Frisk» påvirker ingenting.'],['Det du liker, velges først','Mislikte øvelser brukes aldri. Trening du trives med, er lettere å holde fast ved.'],['Du bestemmer rammene','Sted, fokus, lengde, fridager og prioriteringen av målene dine går foran prinsippene.']];
   /* Tre deler: reglene brukeren styrer, hvordan Claude brukes, og litteraturen bak */
-  const T=[['reg','Prinsipper'],...(coOn()?[['ai','Claude']]:[]),['lit','Kilder']],ph=T.some(x=>x[0]===ui.phs)?ui.phs:'reg',C=coOn()?coSt():null;
+  const T=[['reg','Prinsipper'],...(coOn()&&!LOCAL?[['ai','Claude']]:[]),['lit','Kilder']],ph=T.some(x=>x[0]===ui.phs)?ui.phs:'reg',C=coOn()?coSt():null;
   const seg=`<div class="phs" role="tablist" aria-label="Treningsfilosofi">${T.map(([k,t])=>`<button role="tab" data-phs="${k}" aria-selected="${ph===k}">${t}</button>`).join('')}</div>`,end='<p class="small" style="margin:12px 2px">Rådene er generelle og erstatter ikke lege eller fysioterapeut. Stopp ved ny eller økende smerte.</p>';
   if(ph==='ai'){const sw=(k,on,t,d)=>`<div class="card ph"><h3 id="phc-${k}">${t}</h3><button class="sw2" role="switch" aria-checked="${on}" aria-labelledby="phc-${k}" data-co="${k}"></button><p>${d}</p></div>`;
     el.innerHTML=seg+sw('auto',C.auto!==false,'Vurder automatisk','Claude vurderer skader, mål, ønsker, planer og ukas økter kort tid etter en endring, mens appen er åpen. Planer vurderes også på nytt hver uke. Bruker av Claude-kvoten din, med en grense per dag.')
@@ -3921,10 +4029,10 @@ async function unpackTxt(x){x=String(x).replace(/\s+/g,'');const m=x.match(/FP([
 function takeBackup(x){const j=JSON.parse(x),d=j.data;if(j.app!=='fitness-planner'||!d||d.v!==1||!['inj','goals','saved','plans'].every(k=>Array.isArray(d[k]))||typeof d.eq!=='object'||!d.eq)throw 0;setFile={d,t:fdl(new Date(j.at))};setAsk='load';setMsg=''}
 function renderSet(){const el=$('set');if(!el||!el.open)return;const top=el.scrollTop,live=!!window.claude?.use;
   const share=isOwn?''
-   :LOCAL?`<section><h3>Dataene dine er private</h3><p class="safe">Alt du legger inn, lagres bare i denne nettleseren på denne enheten. Ingen andre kan se det, heller ikke den som delte appen med deg. Unntaket er økter og utstyrslister du selv velger å sende. Med øktene følger navnet på Garmin-kontoen og klokkemodellen.</p>
+   :LOCAL?`<section><h3>Dataene dine er private</h3><p class="safe">Alt du legger inn, lagres bare i denne nettleseren på denne enheten. Ingen andre kan se det, heller ikke den som delte appen med deg. Unntaket er økter, utstyrslister og pakker til Claude-vurdering som du selv velger å sende. Med øktene følger navnet på Garmin-kontoen og klokkemodellen.</p>
    <p>Bruk derfor alltid samme enhet og nettleser, og ta en sikkerhetskopi av og til. Tømmer du nettleserdata, forsvinner alt uten kopi. Oppdateringer av appen kommer av seg selv.</p></section>`
    :`<section><h3>Deling</h3><p class="safe"><b>Dataene dine er private.</b> Den som delte appen med deg, ser ikke profilen, skadene, målene eller planene dine.</p></section>`;
-  el.innerHTML=`<div class="seth"><h2 id="set-h">Innstillinger</h2><button data-setx aria-label="Lukk">×</button></div><div class="setb">${isOwn&&inNew()?inHTML():''}${LOCAL?share:''}
+  el.innerHTML=`<div class="seth"><h2 id="set-h">Innstillinger</h2><button data-setx aria-label="Lukk">×</button></div><div class="setb">${LOCAL?share+gjSetG():''}
   <section><h3>Visning</h3><div class="theme" id="theme" role="radiogroup" aria-label="Lysmodus"></div><p class="small">Auto følger lys- og mørkmodus på telefonen eller maskinen.</p></section>
   <section><h3>Min Garmin-klokke</h3><p>${LOCAL?'Merk økter med «Send», og trykk «Send til appeier» nederst. Den som delte appen med deg, kan da legge dem på klokka di.':'Økter du merker med «Send», gjelder bare deg og din klokke.'}</p>
    <div class="fld"><label for="w-m">Modell</label><input id="w-m" data-watch="m" value="${esc((st.watch||{}).m||'')}" placeholder="F.eks. fēnix 8" maxlength="40" autocomplete="off"></div>
@@ -3934,10 +4042,10 @@ function renderSet(){const el=$('set');if(!el||!el.open)return;const top=el.scro
    ${setAsk==='load'&&setFile?`<div class="warnb"><p><b>Bytte ut alt du har nå?</b> Fila ble laget ${esc(setFile.t)} og har ${setFile.d.plans.length} planer, ${setFile.d.goals.length} mål og ${setFile.d.inj.length} skader.</p><div class="setl" style="margin-top:8px"><button class="btn-acc" data-setloadok>Ja, bytt ut</button><button data-setno>Avbryt</button></div></div>`:''}
    ${setAsk==='del'?`<div class="warnb"><p><b>Slette alt du har lagt inn?</b> Profil, skader, mål, planer, vurderinger og prinsipper blir borte. Det kan ikke angres uten sikkerhetskopi.</p><div class="setl" style="margin-top:8px"><button class="del hold hdel" data-del="alt|" aria-label="Slett alt: hold inne i 3 sekunder">Hold inne for å slette alt</button><button data-setno>Avbryt</button></div></div>`:`<button class="del" data-setdel>Slett alle mine data</button>`}
    <p class="small" role="status" id="set-msg">${esc(setMsg)}</p></section>
-  ${isOwn&&!inNew()?inHTML():''}${LOCAL?'':share}
+  ${LOCAL?'':(isOwn?gjSetE():'')+share}
   <section><h3>Om appen</h3><p class="small">Rådene er generelle og erstatter ikke lege eller fysioterapeut. Stopp ved ny eller økende smerte. Kildene ligger under Bibliotek → Treningsfilosofi.</p></section></div>`;
   applyTheme();el.scrollTop=top}
-function setOpen(){setMsg='';innMsg='';setAsk='';setFile=null;const el=$('set');if(!el.open)el.showModal();renderSet();el.scrollTop=0}
+function setOpen(){setMsg='';innMsg='';setAsk='';setFile=null;const el=$('set');if(!el.open)el.showModal();renderSet();el.scrollTop=0;gjLoad()}
 function swapState(d){const old=JSON.parse(JSON.stringify(st));try{setState(d);if(!Array.isArray(st.saved))throw 0;ui.fb=ui.ipe=ui.iz=ui.injOpen=ui.goalOpen=ui.edit=ui.po=ui.pe=null;ui.picks={};ui.genIds=null;ui.genId=null;renderAll();renderBar();save();return true}catch(e){setState(old);renderAll();return false}}
 function setClick(t){let b;const el=$('set');
   if(t.closest('#gear')){setOpen();return true}
@@ -3974,8 +4082,8 @@ ${list.map(x=>`• ${x.n}, ${x.min} min`).join('\n')}
 
 Slik gjør du:
 1. Kopier hele denne meldingen, også koden nederst.
-2. Åpne Takt på PC-en og trykk på tannhjulet.
-3. Lim inn under «Økter fra gjestebruker», og trykk «Hent øktene».
+2. Åpne Takt på PC-en og gå til Bibliotek → Økter.
+3. Trykk «Hent økt», lim inn meldingen og trykk «Hent».
 4. Velg én av disse:
    • «Last ned til klokka»: Koble klokka mi til PC-en med kabel. Pakk ut zip-fila, og kopier .fit-filene til mappen GARMIN/NewFiles på klokka.
    • «Be Claude legge dem inn»: Jeg må være logget inn i min Garmin Connect (${W.k.trim()}) på PC-en din. Lim beskjeden inn i chatten med Claude.
@@ -3987,7 +4095,7 @@ ${code}`;
   try{await navigator.clipboard.writeText(txt);m.textContent='Meldingen er kopiert. Lim den inn i en SMS eller chat til den som delte appen med deg.'}
   catch(e){m.textContent='Marker og kopier teksten under, og send den til den som delte appen med deg:';const a=document.createElement('textarea');a.readOnly=true;a.rows=5;a.value=txt;m.append(a);a.select()}}
 /* Leser en mottatt melding. Alt kontrolleres mot appens egne øvelser; ukjent innhold avvises. */
-async function inRead(x){let j;try{j=JSON.parse(await unpackTxt(x))}catch(e){throw'Fant ingen økter i teksten. Kopier hele meldingen, også den lange koden til slutt.'}
+async function inRead(x){if(/TV1:/.test(x)){await gjTakeQ(x);setOpen();setTimeout(()=>$('set-gj')?.scrollIntoView({block:'start'}),50);throw'Dette var en pakke til Claude-vurdering. Den ligger under Innstillinger → Vurdering for gjestebruker.'}let j;try{j=JSON.parse(await unpackTxt(x))}catch(e){throw'Fant ingen økter i teksten. Kopier hele meldingen, også den lange koden til slutt.'}
   if(j&&j.app==='fitness-planner')throw'Dette er en sikkerhetskopi, ikke økter til klokka.';
   if(!j||j.app!=='fitness-planner-okter'||!Array.isArray(j.s)||!j.s.length||j.s.length>30)throw'Fant ingen økter i teksten.';
   const T=(v,n)=>String(v??'').replace(/[\u0000-\u001f]/g,' ').slice(0,n).trim();
@@ -3998,22 +4106,30 @@ async function inRead(x){let j;try{j=JSON.parse(await unpackTxt(x))}catch(e){thr
   st.inn=[{id:'n'+Date.now(),at,k,m:T(j.m,40),s},...(st.inn||[])].slice(0,20);save();return s.length}
 const inLoc=q=>q.kind==='basseng'?'basseng':'senter',inNew=()=>isOwn?(st.inn||[]).filter(x=>!x.d).length:0;
 const inSteps=q=>sessSteps(q,inLoc(q),true,null);
-function inHTML(){const L=st.inn||[];return`<section id="set-inn"><h3>Økter fra gjestebruker${inNew()?` <span class="chip acc">${inNew()} ny${inNew()>1?'e':''}</span>`:''}</h3>
-  <p>Når gjestebrukeren trykker «Send til appeier» i sin app, får du en melding med øktene. Kopier hele meldingen og lim den inn her.</p>
-  <textarea id="inn-txt" rows="3" placeholder="Lim inn meldingen her" aria-label="Melding fra gjestebruker"></textarea><div class="setl"><button class="btn-acc" data-innget>Hent øktene</button></div><p class="small" role="status">${esc(innMsg)}</p>
-  ${L.map(x=>`<div class="innc"><div class="innh"><div><b>${x.s.length} økt${x.s.length>1?'er':''} til ${esc(x.k||'ukjent konto')}</b><small>${esc(x.m||'Garmin-klokke')} · sendt ${fdl(new Date(x.at))}${x.d?` · behandlet ${fdl(pd(x.d))}`:''}</small></div>${delB('inn',x.id,'øktene','rb')}</div><p>${x.s.map(q=>`${esc(q.n)} (${q.min} min)`).join(', ')}</p>
-   <div class="setl"><button class="${x.d?'':'btn-acc'}" data-inncl="${esc(x.id)}">Be Claude legge dem inn</button>${dlNS?`<button data-inndl="${esc(x.id)}">Last ned til klokka</button>`:''}</div></div>`).join('')}
-  ${L.length?'<p class="small"><b>Claude:</b> gjestebrukeren må være logget inn i sin egen Garmin Connect på PC-en din. <b>Last ned:</b> koble klokka til gjestebrukeren med kabel og kopier filene til GARMIN/NewFiles. Da trengs ingen innlogging.</p>':''}</section>`}
+/* Ligger i Bibliotek → Økter. En mottatt økt kan lagres blant egne økter eller legges på klokka til den som sendte den. */
+function inHTML(){const L=st.inn||[];return`<section class="card innp" id="s-inn"><h3>Hent økt fra andre</h3>
+  <p>Kopier hele meldingen du har fått, og lim den inn her.</p>
+  <textarea id="inn-txt" rows="3" placeholder="Lim inn meldingen her" aria-label="Melding med økter">${esc(ui.innT||'')}</textarea><div class="setl"><button class="btn-acc" data-innget>Hent</button><button data-innx>Lukk</button></div><p class="small" role="status">${esc(innMsg)}</p>
+  ${L.map(x=>`<div class="innc"><div class="innh"><div><b>Fra ${esc(x.k||'ukjent')}</b><small>Sendt ${fdl(new Date(x.at))}</small></div>${delB('inn',x.id,'øktene','rb')}</div>
+   ${x.s.map((q,i)=>`<div class="inns"><span><b>${esc(q.n)}</b><small>${q.min} min · ${q.b.reduce((a,b)=>a+b[1].length,0)} øvelser</small></span>${(x.sv||[]).includes(i)?'<em>✓ Lagret</em>':`<button data-innsv="${esc(x.id)}|${i}" aria-label="Lagre ${esc(q.n)} i mine økter">Lagre hos meg</button>`}</div>`).join('')}
+   <details class="innw" data-key="innw-${esc(x.id)}"${ui.open['innw-'+x.id]?' open':''}><summary>Legg på klokka til ${esc(x.k||'avsenderen')}${CHV}</summary><div class="setl"><button data-inncl="${esc(x.id)}">Be Claude legge dem inn</button>${dlNS?`<button data-inndl="${esc(x.id)}">Last ned til klokka</button>`:''}</div><p class="small"><b>Claude:</b> avsenderen må være logget inn i sin egen Garmin Connect på PC-en din.${dlNS?' <b>Last ned:</b> koble klokka til avsenderen med kabel og kopier filene til GARMIN/NewFiles.':''}</p></details></div>`).join('')}</section>`}
+/* Lagres som vanlig egen økt, så appen kan bytte ut øvelser som ikke passer skadene eller utstyret her */
+function inSave(x,i){const q=x.s[i];if(!q)return;const m={B:q.b.map(([h,it])=>({p:/^oppvarm/i.test(h)?'o':/^(avslut|nedtr|uttøy)/i.test(h)?'a':'h',it:it.map(r=>({id:r[0]}))}))},fs=mbFs(m),lc=mbLoc(m),tatt=[...S,...st.saved].some(s=>s.n===q.n);
+  const s={id:'mine-'+Date.now()+i,n:tatt?nextName():q.n,t:fsName(fs),min:q.min,kind:lc==='basseng'?'basseng':'land',loc:lc,fs,mine:true,date:new Date().toLocaleDateString('nb-NO'),b:JSON.parse(JSON.stringify(q.b))};
+  st.saved.push(s);x.sv=[...(x.sv||[]),i];x.d=ymd(new Date());save();innMsg=tatt?`Lagret som ${s.n}, fordi du alt har en økt som heter ${q.n}.`:`${s.n} er lagret i øktene dine.`}
 let innMsg='';
 function inClick(t){let b;if(!isOwn)return false;const X=id=>(st.inn||[]).find(x=>x.id===id),done=x=>{x.d=ymd(new Date());save()};
-  if(t.closest('[data-innget]')){inRead($('inn-txt').value).then(n=>{innMsg=`Hentet ${n} økt${n>1?'er':''}.`}).catch(e=>{innMsg=typeof e==='string'?e:'Kunne ikke lese meldingen.'}).finally(renderSet);return true}
+  if(t.closest('[data-inno]')){ui.innO=true;innMsg='';renderSessions();$('inn-txt')?.focus({preventScroll:true});return true}
+  if(t.closest('[data-innx]')){ui.innO=false;ui.innT='';innMsg='';renderSessions();return true}
+  if(b=t.closest('[data-innsv]')){const[id,i]=b.dataset.innsv.split('|'),x=X(id);if(x&&!(x.sv||[]).includes(+i))inSave(x,+i);renderSessions();return true}
+  if(t.closest('[data-innget]')){inRead($('inn-txt').value).then(n=>{ui.innT='';innMsg=`Hentet ${n} økt${n>1?'er':''}.`}).catch(e=>{innMsg=typeof e==='string'?e:'Kunne ikke lese meldingen.'}).finally(renderSessions);return true}
   if(b=t.closest('[data-inncl]')){const x=X(b.dataset.inncl);if(!x)return true;
     const txt=`En gjestebruker av appen har sendt ${x.s.length} økt${x.s.length>1?'er':''} som skal på SIN Garmin-klokke${x.m?` (${x.m})`:''}, ikke min. Garmin Connect-kontoen heter «${x.k}». Sjekk kontonavnet i Garmin Connect før du legger inn noe, og stopp og si fra hvis det er min eller en annen konto. Lag hver økt som kondisjonsøkt (Cardio) med stegene under, i samme rekkefølge, med notatene og med hvile som egne steg, og send dem til klokka på den kontoen.\n\n${x.s.map(q=>stepsOf(q,inSteps(q),`${q.min} min`)).join('\n\n')}`;
-    navigator.clipboard.writeText(txt).then(()=>{innMsg='Beskjeden er kopiert. Lim den inn i chatten med Claude.';done(x)}).catch(()=>{innMsg='Kunne ikke kopiere her. Be Claude i chatten om å lese «Økter fra gjestebruker» i appen.'}).finally(renderSet);return true}
+    navigator.clipboard.writeText(txt).then(()=>{innMsg='Beskjeden er kopiert. Lim den inn i chatten med Claude.';done(x)}).catch(()=>{innMsg='Kunne ikke kopiere her. Bruk «Last ned til klokka» i stedet.'}).finally(renderSessions);return true}
   if(b=t.closest('[data-inndl]')){const x=X(b.dataset.inndl);if(!x||!dlNS)return true;const used=new Set(),files=x.s.map(q=>({name:fname(q.n,used),data:fitBytes(q.n,inSteps(q))}));
-    dlNS.save({filename:`okter-gjest-${ymd(new Date())}.zip`,data:zip(files)}).then(()=>{innMsg='Lastet ned. Pakk ut zip-fila og kopier .fit-filene til GARMIN/NewFiles på klokka til gjestebrukeren.';done(x)}).catch(e=>{innMsg=e&&e.code==='declined'?'Nedlastingen ble avbrutt.':'Kunne ikke laste ned her. Prøv på PC.'}).finally(renderSet);return true}
+    dlNS.save({filename:`okter-gjest-${ymd(new Date())}.zip`,data:zip(files)}).then(()=>{innMsg='Lastet ned. Pakk ut zip-fila og kopier .fit-filene til GARMIN/NewFiles på klokka til gjestebrukeren.';done(x)}).catch(e=>{innMsg=e&&e.code==='declined'?'Nedlastingen ble avbrutt.':'Kunne ikke laste ned her. Prøv på PC.'}).finally(renderSessions);return true}
   return false}
-function inBadge(){const g=$('gear'),n=inNew();if(g){g.classList.toggle('nb',n>0);g.setAttribute('aria-label',n?`Innstillinger, ${n} ny${n>1?'e':''} sending${n>1?'er':''} fra gjestebruker`:'Innstillinger')}}
+function inBadge(){}
 /* ---------- Kom i gang: fire steg for nye brukere (ikke eieren av de faste øktene). Forsvinner når alt er gjort eller lukket. ---------- */
 const GD=[['deg','Om deg','Velg hvor vant du er med å trene, så blir øktene passe harde. Har du en skade, trykk på stedet på figuren.'],['mal','Mål','Skriv hva du vil oppnå med egne ord. Appen finner ut hva som må trenes.'],['eq','Utstyr','Se over hva som finnes der du trener. Kryss av det du har, eller importer en utstyrsliste.'],['plan','Plan','Trykk «Lag plan fra målene» når du har valgt hvor du trener.']];
 const gdDone=()=>({deg:!!lvl(),mal:gSorted().length>0,eq:!!(st.gd||{}).eq,plan:st.plans.length>0});
@@ -4091,7 +4207,7 @@ document.addEventListener('click',e=>{
     $('pf-msg').textContent='';renderForm();return}
   const ov=t.closest('[data-ovr]');if(ov){const id=ov.dataset.ovr;if(st.ovr[id])delete st.ovr[id];else st.ovr[id]=true;save();renderLib();return}
   const ph=t.closest('[data-phil],[data-philreset]');if(ph){const k=ph.dataset.phil;if(k){st.phil={...(st.phil||{})};if(phOn(k))st.phil[k]=false;else delete st.phil[k]}else st.phil={};save();autoRevise();renderPhil();if(k)document.querySelector(`[data-phil="${k}"]`)?.focus({preventScroll:true});return}
-  const tl=t.closest('[data-ptl]');if(tl){const id=tl.dataset.ptl,o=!(ui.ptl===id&&ui.open['plan-'+id]);plTog(id,o);if(o)plTop(document.querySelector(`#plan-list [data-key="plan-${CSS.escape(id)}"]`),1);return}
+  const tl=t.closest('[data-ptl]');if(tl){const id=tl.dataset.ptl,f=tl.dataset.ptf,H=ui.php||(ui.php={}),op=ui.open['plan-'+id]&&ui.ptl===id,ny=f!=null&&+f!==H[id],o=!op||ny;if(ny){H[id]=+f;renderPlans()}plTog(id,o);if(o)plTop(document.querySelector(`#plan-list [data-key="plan-${CSS.escape(id)}"]`),1);return}
   const ps=t.closest('[data-psub]');if(ps){const k=ps.dataset.psub;if(k==='lag'&&!ui.edit&&ui.psub!=='lag'){const m=defMode();if(m!==ui.pmode){ui.pmode=m;renderPlanner()}}subSwap(()=>setPSub(k));return}
   const bs=t.closest('[data-bsub]');if(bs){subSwap(()=>setTab(bs.dataset.bsub));return}
   const gt=t.closest('[data-goto]');if(gt){setTab(gt.dataset.goto);return}
@@ -4436,6 +4552,7 @@ document.addEventListener('input',e=>{
   if(t.id==='pf-end'){ui.pf.end=t.value;syncDates();return}
   if(mbInput(t))return;
   if(t.id==='wish-t'){ui.wishT=t.value;$('wish-h').innerHTML=wishHitHTML(t.value);return}
+  if(t.id==='inn-txt'){ui.innT=t.value;return}
   if(t.id==='s-q'){ui.sq=t.value;renderSessions();return}
   if(t.id==='l-q'){ui.lib.q=t.value;ui.libN=40;renderLib();return}
   const ij=t.closest('[data-inj]');if(ij&&t.dataset.f&&t.tagName!=='SELECT'){st.inj.find(x=>x.id===ij.dataset.inj)[t.dataset.f]=t.value;if(t.dataset.f==='n'){const i=st.inj.find(x=>x.id===ij.dataset.inj);if(nameSide(i.n)&&areasOf(i).filter(x=>PAIR.includes(x)).length<2){delete i.sd;const q=ij.querySelector('.arl b'),h=ij.querySelector('.sds');if(q)setH(q,esc(areasOf(i).map(a=>areaTxt(i,a)).join(', '))||'Ikke valgt');if(h)setH(h,'<span class="fl">Hvilken side?</span>'+sideHTML(i))}}save();if(t.dataset.f==='n'){const i=st.inj.find(x=>x.id===ij.dataset.inj),z=i.id+JSON.stringify(injZones(i));if(ui.injZ!==z){ui.injZ=z;renderBody()}ij.querySelector('.irow.op b').textContent=i.n||'Ny skade'}return}
