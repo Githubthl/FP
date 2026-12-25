@@ -52,8 +52,8 @@ html[data-theme=day] .gen .step{border-color:var(--line)}
 html[data-theme=day] #pf-msg{color:#b03a00!important}
 html[data-theme=day] .gen .step h3{color:#111}html[data-theme=day] .gen .chk{color:#111!important}html[data-theme=day] .gen h2,html[data-theme=day] .gen h4{color:#111}
 #status{flex:none;width:34px;height:34px;min-height:0;padding:5px;border:0;border-radius:50%;background:transparent;color:#9a9ea6;display:grid;place-items:center}
-#gear{flex:none;width:40px;height:40px;min-height:0;padding:7px;border:0;border-radius:50%;background:transparent;color:#e6e7ea}#gear svg{display:block;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}#gear:hover{background:#26282c}#status{width:40px;height:40px;padding:8px}
-#status svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#status.ok{color:#3ddc7a}#status.no{color:#ff5a5f}
+#gear{flex:none;width:40px;height:40px;min-height:0;padding:7px;border:0;border-radius:50%;background:transparent;color:#e6e7ea}#gear svg{display:block;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}#gear:hover{background:#26282c}#status{width:40px;height:40px;padding:5px}
+#status .sta{stroke-width:1.7}#status .sta.no{stroke:#ff9a6e}#stx p{margin:0 0 8px}#stx ul{margin:0 0 10px;padding:0 0 0 18px;font-weight:600}#stx p:last-child{margin:0}#stx button{width:100%;min-height:44px;margin:2px 0 0;border:0;background:var(--accb);color:var(--onacc);font-weight:700}#status svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#status.ok{color:#3ddc7a}#status.no{color:#ff5a5f}
 #stx{position:absolute;right:0;top:calc(100% + 8px);z-index:70;width:max-content;max-width:min(280px,80vw);background:#fff;color:#111;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45;box-shadow:0 8px 30px rgba(0,0,0,.35)}#stx[hidden]{display:none}
 nav{display:flex;gap:4px;overflow-x:auto;margin-top:0;scrollbar-width:none}
 nav button{flex:none;background:transparent;color:#c9ccd1;border:0;border-radius:10px 10px 0 0;padding:8px 16px;min-height:42px;font-weight:500}
@@ -1008,8 +1008,14 @@ let db=null,loaded=false,saveT=null,dbDone=false,dlNS=null,myRef=null,isOwn=!LOC
 /* Lagringssymbol: grønt med hake når alt er lagret, rødt med utropstegn når noe ikke er det, grått mens data hentes */
 const CLOUD='<path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96 6 6 0 0 1 11.6 1.03A4 4 0 0 1 17.5 18.5z"/>';
 let stK='wait',stT='';
-function status(t,k='no'){if(t===stT&&k===stK&&$('status').firstChild)return;stK=k;stT=t;const b=$('status');b.className=k;b.setAttribute('aria-label',t);b.title=t;b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${CLOUD}${k==='ok'?'<path d="M9 13.6l2.2 2.2 4-4.2"/>':k==='no'?'<path d="M12 10.8v2.8M12 16v.1"/>':''}</svg>`;if(!$('stx').hidden)$('stx').textContent=stTxt();const q=document.querySelector('#set[open] #set-st');if(q)q.textContent=t}
-$('status').addEventListener('click',()=>{if(coOn()&&(ui.co||ui.con||ui.fuR)){fuOpen();return}const x=$('stx');x.hidden=!x.hidden;x.textContent=stTxt();$('status').setAttribute('aria-expanded',!x.hidden);if(stK==='no'&&loaded&&myRef&&!saving)save()});
+/* stA: '' = Claude er ikke i bruk (hake), 'no' = noe er ikke vurdert (oransje symbol), 'ok' = alt er vurdert (grønt symbol). stL = det som mangler. */
+let stA='',stL=[];
+const stFull=()=>stT+(stK!=='ok'||!stA?'':stA==='ok'?' Claude har vurdert alt.':` ${stL.length===1?'Én ting er':stL.length+' ting er'} ikke vurdert av Claude.`);
+function stDraw(){const b=$('status'),a=stK==='ok'?stA:'',t=stFull(),key=stK+a+t;if(b._k===key)return;b._k=key;b.className=stK;b.setAttribute('aria-label',t);b.title=t;b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${CLOUD}${stK==='no'?'<path d="M12 10.8v2.8M12 16v.1"/>':stK!=='ok'?'':a?`<path class="sta ${a}" d="M12.200 9.900v6.600M8.900 13.200h6.600M9.900 10.900l4.600 4.600M14.500 10.900l-4.600 4.600"/>`:'<path d="M9 13.6l2.2 2.2 4-4.2"/>'}</svg>`;if(!$('stx').hidden)$('stx').innerHTML=stTxt()}
+/* Teller det samme som lista «Hva skal Claude vurdere?» huker av */
+function stAi(){if(!dbDone||!coOn()){stA='';stL=[]}else{stL=fuBuild().filter(x=>fuSt(x)==='no');stA=stL.length?'no':'ok'}stDraw()}
+function status(t,k='no'){if(t===stT&&k===stK&&$('status').firstChild)return;stK=k;stT=t;stDraw();const q=document.querySelector('#set[open] #set-st');if(q)q.textContent=t}
+$('status').addEventListener('click',()=>{if(coOn()&&(ui.co||ui.con||ui.fuR)){fuOpen();return}const x=$('stx');x.hidden=!x.hidden;x.innerHTML=stTxt();$('status').setAttribute('aria-expanded',!x.hidden);if(stK==='no'&&loaded&&myRef&&!saving)save()});
 document.addEventListener('click',e=>{if(!e.target.closest('.hr')&&!$('stx').hidden){$('stx').hidden=true;$('status').setAttribute('aria-expanded',false)}});
 /* Lukkes siden rett etter en endring, sendes den med en gang */
 /* Mens brukeren skriver, samles lagringen til det blir en pause, så skjermen ikke tegnes for hvert tegn. Det lagres også når feltet forlates eller appen legges bort. */
@@ -1032,7 +1038,7 @@ function save(){if(txIn&&!booting){clearTimeout(txT);txT=setTimeout(txFlush,1200
   if(lsKey)try{localStorage.setItem(lsKey,JSON.stringify(st))}catch(e){}
   if(!db){status('Lagret bare i denne nettleseren, ikke på kontoen din.');return}
   if(!loaded)return;
-  if(!txQ)status('Lagrer endringene …');clearTimeout(saveT);saveT=setTimeout(pushState,500);
+  if(!txQ)status('Lagrer endringene …','wait');clearTimeout(saveT);saveT=setTimeout(pushState,500);
 }
 /* Appen åpner på Coach når brukeren har lagt inn noe om seg selv, og på Meg for helt nye */
 function startTab(){return((st.prof||{}).niva||st.inj.length||st.goals.length||st.plans.length?'uke':'skader')}
@@ -2984,7 +2990,7 @@ function ukClick(t){const b=t.closest('[data-uk]');if(!b)return false;const[k,m]
 const AIS='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="k" d="M12 3v18M3 12h18M5.600 5.600l12.800 12.800M18.400 5.600L5.600 18.400"/><path class="h" d="M5 12.500l4.500 4.500L19 7.500"/></svg>';
 const aiA=(k,x)=>{const a=aiSt(k,x);return a?` data-aik="${k}|${esc(x.id)}" data-ais="${a}"`:''};
 const aiB=(k,x,tx)=>{const a=aiSt(k,x);return a?`<button class="aib${tx?' tx':''}" data-aib="${k}|${esc(x.id)}" data-aik="${k}|${esc(x.id)}" data-ais="${a}" title="${AIT[a][1]}" aria-label="${AIT[a][1]}">${AIS}${tx?`<span>${AIT[a][0]}</span>`:''}</button>`:''};
-function aiPaint(){$('status').toggleAttribute('data-ai',!!(ui.co||ui.fuR));for(const e of document.querySelectorAll('[data-aik]')){const[k,...r]=e.dataset.aik.split('|'),a=aiSt(k,aiGet(k,r.join('|')));if(e.dataset.ais===a)continue;e.dataset.ais=a;if(e.classList.contains('aib')&&a){e.title=AIT[a][1];e.setAttribute('aria-label',AIT[a][1]);const s=e.querySelector('span');if(s)s.textContent=AIT[a][0]}}}
+function aiPaint(){$('status').toggleAttribute('data-ai',!!(ui.co||ui.fuR));stAi();for(const e of document.querySelectorAll('[data-aik]')){const[k,...r]=e.dataset.aik.split('|'),a=aiSt(k,aiGet(k,r.join('|')));if(e.dataset.ais===a)continue;e.dataset.ais=a;if(e.classList.contains('aib')&&a){e.title=AIT[a][1];e.setAttribute('aria-label',AIT[a][1]);const s=e.querySelector('span');if(s)s.textContent=AIT[a][0]}}}
 /* Forklaringen over listene */
 const aiLeg=()=>coOn()?'<p class="aileg"><span><i data-ais="no"></i>Ikke vurdert av Claude ennå</span></p>':'';
 /* ---------- Vurdering av mål og av økter Claude ikke har laget selv ---------- */
@@ -3033,7 +3039,9 @@ function aiTick(){if(!coOn()||!dbDone)return;const C=coSt(),later=n=>{clearTimeo
 const FUT={i:'Skader og helse',n:'Egne ønsker',g:'Mål',p:'Planer',s:'Økter'};
 const fuName=x=>x.k==='i'?(st.inj.find(i=>i.id===x.id)||{}).n||'Skade':x.k==='n'?cTx((st.ind.log.find(e=>e.id===x.id)||{}).txt,60)||'Ønske':x.k==='g'?'Alle målene samlet':x.k==='p'?(p=>p?pn(p):'Plan')(st.plans.find(p=>p.id===x.id)):'Økter Claude ikke har laget selv';
 const fuBuild=()=>[...st.inj.filter(i=>i.n&&aiSt('i',i)).map(i=>({k:'i',id:i.id})),...(st.ind.on===false?[]:st.ind.log.filter(e=>e.on!==false&&!e.ai).map(e=>({k:'n',id:e.id}))),...(st.goals.some(g=>gName(g))?[{k:'g',id:'alle'}]:[]),...coLive().filter(p=>p.mode!=='lock').sort((a,b)=>(a.type==='kort')-(b.type==='kort')).map(p=>({k:'p',id:p.id})),{k:'s',id:'alle'}];
-const fuSess=()=>uq([...S,...st.saved].filter(s=>s&&!sDis(s.id)&&aiSt('s',s)==='no'&&!(s.plan&&(coSt().drafts[s.plan]||!st.plans.some(p=>p.id===s.plan)))).map(s=>s.id));
+/* Økter i planer telles bare når de skal gjøres. Er planen vurdert, gjelder det bare dager uten økt fra Claude og økter brukeren selv har byttet inn. */
+function fuSess(){const PL=planLive(),t=ymd(new Date()),need=new Map(st.plans.map(p=>[p.id,new Set(aiSt('p',p)==='ok'&&!cArr((p.ai||{}).hull).length?Object.entries(p.ov||{}).filter(([d])=>d>=t).flatMap(([,o])=>Object.values(o)):[...PL].filter(([,q])=>q===p).map(([i])=>i))]));
+  return uq([...S,...st.saved].filter(s=>s&&!sDis(s.id)&&!(s.plan&&(coSt().drafts[s.plan]||!(need.get(s.plan)||new Set()).has(s.id)))&&aiSt('s',s)==='no').map(s=>s.id))}
 async function fuStep(x,m){const t0=new Date().toISOString(),bad=()=>Object.values(tkF)[0]||(coSt().err||{}).code||'feil';tkF={};
   if(x.k==='i'){const i=st.inj.find(y=>y.id===x.id);if(!i||!aiSt('i',i)||m==='or'&&aiSt('i',i)==='ok')return'hopp';if(ui.injB)await coT;await injAI(i,1);const y=st.inj.find(z=>z.id===x.id);return y&&y.kart&&y.kart.ai&&y.kart.ai.at>=t0?'ok':bad()}
   if(x.k==='n'){const e=st.ind.log.find(y=>y.id===x.id);if(!e||e.ai)return'hopp';await coNote(e);const y=st.ind.log.find(z=>z.id===x.id);return y&&y.ai?'ok':bad()}
@@ -3078,7 +3086,8 @@ document.addEventListener('change',e=>{const b=e.target.closest('[data-fuv]');if
 {const b=$('status');let t=null,held=0;const off=()=>{clearTimeout(t);t=null;b.classList.remove('hld')};
 b.addEventListener('pointerdown',e=>{if(e.button)return;held=0;b.classList.add('hld');t=setTimeout(()=>{off();held=Date.now();fuOpen()},600)});for(const n of['pointerup','pointerleave','pointercancel'])b.addEventListener(n,off);
 b.addEventListener('contextmenu',e=>e.preventDefault());b.addEventListener('click',e=>{if(held&&Date.now()-held<1500){held=0;e.stopImmediatePropagation();e.preventDefault()}},true);b.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.shiftKey){e.preventDefault();fuOpen()}})}
-const stTxt=()=>stT+(!coOn()?'':ui.co?` ${ui.co.pid?coNow():ui.co.tx}. Du kan bruke hele appen imens.`:' Hold inne på skyen for å velge hva Claude skal vurdere.');
+const stTxt=()=>`<p>${esc(stT)}</p>`+(!coOn()?'':ui.co?`<p>${esc(ui.co.pid?coNow():ui.co.tx)}. Du kan bruke hele appen imens.</p>`:stL.length?`<p>Ikke vurdert av Claude:</p><ul>${stL.slice(0,5).map(x=>`<li>${esc(fuName(x))}</li>`).join('')}${stL.length>5?`<li>${stL.length-5} til</li>`:''}</ul><button data-stfu>Velg og vurder</button>`:'<p>Claude har vurdert alt.</p><button data-stfu>Vurder på nytt</button>');
+document.addEventListener('click',e=>{if(e.target.closest('[data-stfu]')){const F=coSt().full;if(F&&F.st==='ferdig'&&!ui.fuR){coSt().full=null;ui.fuV=null}fuOpen()}});
 /* Trykk på symbolet: vis vurderingen når den finnes, ellers start den */
 function aiStart(k,x){const C=coSt();C.no=false;delete tkF.stop;if(k==='p')coQueue([x.id]);else if(k==='i')injAI(x,1);else if(k==='g')coGoals();else if(k==='n')coNote(x);else{const s=x.mini?getS(x.mini):x;coRev([s.id])}}
 function aiClick(t,e){let b=t.closest('[data-aire]');if(b){const[k,...r]=b.dataset.aire.split('|'),x=aiGet(k,r.join('|'));toastMsg=null;renderToast();if(x)aiStart(k,x);return true}
