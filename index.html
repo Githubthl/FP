@@ -124,6 +124,7 @@ section[data-p]{display:none}section[data-p].on{display:block}
 <section data-p="okter">
   <div class="subtabs two" role="tablist" aria-label="Bibliotek"><button role="tab" data-bsub="okter" aria-selected="true">Økter</button><button role="tab" data-bsub="ovelser" aria-selected="false">Øvelser</button><button role="tab" data-bsub="filosofi" aria-selected="false">Treningsfilosofi</button></div>
   <h2 class="sr">Øktbibliotek</h2>
+  <label class="lsearch"><span class="sr">Søk</span><input id="s-q" type="search" placeholder="Søk etter økt eller øvelse"></label>
   <div id="s-filter" class="flt"></div>
   <div id="s-list"></div>
 </section>
@@ -420,7 +421,7 @@ body.hasbar main{padding-bottom:150px}
 .sds{margin-top:10px;display:grid;gap:6px}.sdr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center}.sdr>span{font-size:14.5px}.inj .sds .sdr label{display:flex;flex-direction:row;align-items:center;gap:8px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;margin:0;font-size:15px;color:var(--ink)}.inj .sds .sdr label:has(:checked){border-color:var(--acc);background:var(--acc2)}.inj .sds .sdr input{flex:none;min-width:20px;padding:0;width:20px;height:20px;margin:0;accent-color:var(--acc)}
 #guide{border:1.5px solid var(--acc);background:var(--card);border-radius:14px;padding:10px 12px;margin:0 0 12px}#guide p{margin:8px 0 0;font-size:14px;line-height:1.4}.gdh{display:flex;align-items:center;gap:10px}.gdh span{flex:1;font-size:13px;color:var(--mute)}.gdh button{border:0;background:transparent;font-size:22px;line-height:1;width:40px;height:36px;min-height:0;padding:0;color:var(--mute)}
 .gds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:4px}.gds button{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;padding:6px 2px;font-size:13px;border-radius:10px}.gds i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-style:normal;font-weight:700;font-size:12.5px}.gds .ok i{background:#157347;color:#fff}.gds .cur{border-color:var(--acc);font-weight:700}.gds .cur i{background:var(--acc);color:#fff}
-.hasgd .figs svg{height:clamp(170px,calc(100dvh - 521px),440px)}.eqn{margin:10px 0 0;font-size:14px}
+.hasgd .figs svg{height:clamp(170px,calc(var(--vh,100dvh) - 521px),440px)}.eqn{margin:10px 0 0;font-size:14px}
 #gear{position:relative}#gear.nb::after{content:"";position:absolute;top:5px;right:4px;width:10px;height:10px;border-radius:50%;background:var(--acc);border:2px solid #111}
 .innc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px}.innh{display:flex;gap:8px;align-items:flex-start}.innh>div{flex:1;min-width:0}.innh small{display:block;font-size:12.5px;color:var(--mute)}#inn-txt{width:100%}
 button.hdel.hold{background-image:linear-gradient(color-mix(in srgb,var(--bad) 50%,transparent),color-mix(in srgb,var(--bad) 50%,transparent))!important;background-repeat:no-repeat!important}button.hdel.hold:not(.go){background-size:0% 100%!important}button.hdel.hold.go{background-size:100% 100%!important}
@@ -521,7 +522,7 @@ button.hdel.hold{background-image:linear-gradient(color-mix(in srgb,var(--bad) 5
 main:has(section.on[data-sub=individ]){padding-top:10px;padding-bottom:8px}main:has(section.on:is([data-p=skader],[data-p=utstyr])){padding-top:10px}section:is([data-p=skader],[data-p=utstyr]) .subtabs{margin-bottom:10px}section:is([data-p=skader],[data-p=utstyr]) .subtabs button{min-height:38px;padding-top:4px;padding-bottom:4px}
 /* Figurhøyden følger skjermen, så hele fanen får plass uten rulling */
 .figs{display:flex;justify-content:center;align-items:stretch;gap:2px}
-.figs figure{margin:0;text-align:center;position:relative}.figs svg{display:block;height:clamp(170px,calc(100dvh - 373px),440px);width:auto;max-width:min(38vw,240px);cursor:pointer;-webkit-tap-highlight-color:transparent}.figs .spot:focus-visible{outline:2px solid var(--acc)}
+.figs figure{margin:0;text-align:center;position:relative}.figs svg{display:block;height:clamp(170px,calc(var(--vh,100dvh) - 373px),440px);width:auto;max-width:min(38vw,240px);cursor:pointer;-webkit-tap-highlight-color:transparent}.figs .spot:focus-visible{outline:2px solid var(--acc)}
 .figs figcaption{position:absolute;left:0;top:0}
 .ruler{position:relative;flex:0 0 58px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:16% 0 0}.ruler::before{content:"";position:absolute;left:50%;top:4px;bottom:4px;width:10px;margin-left:-5px;border:solid var(--mute);border-width:1.5px 0;background:linear-gradient(var(--mute),var(--mute)) center/1.5px 100% no-repeat;opacity:.55}
 .mk{position:relative;min-height:34px;padding:2px 6px;border-radius:9px;font-size:12px;white-space:nowrap;background:var(--card);border:1px solid var(--line)}.mk b{font-size:14px}
@@ -550,7 +551,7 @@ main:has(section.on[data-sub=individ]){padding-top:10px;padding-bottom:8px}main:
 .mus>.mx{fill:light-dark(#b2d3f3,#2d5277)}
 .det path{fill:none;stroke:light-dark(#86b4e3,#4f7fae);stroke-width:.8;stroke-linecap:round}
 .injw{display:grid;gap:14px}.injf{padding:12px;margin:0;min-width:0}.injh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 2px 8px}.injh b{font-size:18px;flex:none;max-width:50%}.injh span{font-size:13px;line-height:1.3;color:var(--mute);text-align:right;max-width:190px}
-#inj-fig .figs{justify-content:space-evenly}/* figuren gir plass til radene under, så alle skadene vises uten rulling */#inj-fig .figs svg{height:min(88vw,clamp(200px,calc(100dvh - 292px - var(--n,3)*50px),420px));width:auto;max-width:42vw;overflow:visible}#inj-fig .spot text{font-size:17px;font-weight:700;text-anchor:middle;fill:#111;pointer-events:none}#inj-fig .spot.aktiv text,#inj-fig .spot.bra text{fill:#fff}#inj-fig .spot.dim{opacity:.5}#inj-fig .spot:focus{outline:none}#inj-fig .spot:focus-visible .core{stroke:var(--acc);stroke-width:4}#inj-fig .spot.sel .core{stroke:var(--ink);stroke-width:3}#inj-fig .ring[hidden]{display:none}#inj-fig .ring{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:6 5}
+#inj-fig .figs{justify-content:space-evenly}/* figuren gir plass til radene under, så alle skadene vises uten rulling */#inj-fig .figs svg{height:min(88vw,clamp(200px,calc(var(--vh,100dvh) - 292px - var(--n,3)*50px),420px));width:auto;max-width:42vw;overflow:visible}#inj-fig .spot text{font-size:17px;font-weight:700;text-anchor:middle;fill:#111;pointer-events:none}#inj-fig .spot.aktiv text,#inj-fig .spot.bra text{fill:#fff}#inj-fig .spot.dim{opacity:.5}#inj-fig .spot:focus{outline:none}#inj-fig .spot:focus-visible .core{stroke:var(--acc);stroke-width:4}#inj-fig .spot.sel .core{stroke:var(--ink);stroke-width:3}#inj-fig .ring[hidden]{display:none}#inj-fig .ring{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:6 5}
 #inj-ipe{display:grid;gap:10px;margin:10px 0 0;padding:12px;border-radius:12px;background:var(--bg)}#inj-ipe[hidden]{display:none}#inj-ipe p{margin:0}
 .inr{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px;color:#111;background:#f2c200}.inr.aktiv{background:#d11f25;color:#fff}.inr.vond{background:#ee6a10}.inr.bedring{background:#94c832}.inr.bra{background:#1a7f3f;color:#fff}
 .irow.ij{padding:8px 12px;min-height:46px}.injm{margin-top:4px}.irow.ij b{white-space:normal;overflow:visible;line-height:1.3;font-size:16px}.irow.ij b small{font-size:13.5px;line-height:1.4;margin-top:2px;overflow:visible}.irow.ij .ist{font-weight:600;color:var(--ink)}
@@ -602,7 +603,6 @@ main:has(section.on[data-sub=individ]){padding-top:10px;padding-bottom:8px}main:
   <button class="btn-acc" id="inj-add">Legg til skade</button></div></div>
   </div>
   <div data-ip="mal" hidden>
-  <p class="small ihint">1 er viktigst. Trykk på et mål for å endre det.</p>
   <div id="goal-list"></div>
   <button class="btn-acc" id="goal-add">Legg til mål</button>
   </div>
@@ -1008,24 +1008,31 @@ let db=null,loaded=false,saveT=null,dbDone=false,dlNS=null,myRef=null,isOwn=!LOC
 /* Lagringssymbol: grønt med hake når alt er lagret, rødt med utropstegn når noe ikke er det, grått mens data hentes */
 const CLOUD='<path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96 6 6 0 0 1 11.6 1.03A4 4 0 0 1 17.5 18.5z"/>';
 let stK='wait',stT='';
-function status(t,k='no'){stK=k;stT=t;const b=$('status');b.className=k;b.setAttribute('aria-label',t);b.title=t;b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${CLOUD}${k==='ok'?'<path d="M9 13.6l2.2 2.2 4-4.2"/>':k==='no'?'<path d="M12 10.8v2.8M12 16v.1"/>':''}</svg>`;if(!$('stx').hidden)$('stx').textContent=stTxt();const q=document.querySelector('#set[open] #set-st');if(q)q.textContent=t}
+function status(t,k='no'){if(t===stT&&k===stK&&$('status').firstChild)return;stK=k;stT=t;const b=$('status');b.className=k;b.setAttribute('aria-label',t);b.title=t;b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${CLOUD}${k==='ok'?'<path d="M9 13.6l2.2 2.2 4-4.2"/>':k==='no'?'<path d="M12 10.8v2.8M12 16v.1"/>':''}</svg>`;if(!$('stx').hidden)$('stx').textContent=stTxt();const q=document.querySelector('#set[open] #set-st');if(q)q.textContent=t}
 $('status').addEventListener('click',()=>{if(coOn()&&(ui.co||ui.con||ui.fuR)){fuOpen();return}const x=$('stx');x.hidden=!x.hidden;x.textContent=stTxt();$('status').setAttribute('aria-expanded',!x.hidden);if(stK==='no'&&loaded&&myRef&&!saving)save()});
 document.addEventListener('click',e=>{if(!e.target.closest('.hr')&&!$('stx').hidden){$('stx').hidden=true;$('status').setAttribute('aria-expanded',false)}});
 /* Lukkes siden rett etter en endring, sendes den med en gang */
+/* Mens brukeren skriver, samles lagringen til det blir en pause, så skjermen ikke tegnes for hvert tegn. Det lagres også når feltet forlates eller appen legges bort. */
+let txIn=false,txT=null,txQ=false;
+document.addEventListener('input',()=>{txIn=true;setTimeout(()=>txIn=false,0)},true);
+function txFlush(){if(!txT)return;clearTimeout(txT);txT=null;txIn=false;txQ=true;try{save()}finally{txQ=false}}
+document.addEventListener('focusout',()=>setTimeout(txFlush,0));addEventListener('pagehide',txFlush);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){txFlush();if(saveT){clearTimeout(saveT);pushState()}}});
 addEventListener('pagehide',()=>{if(saveT){clearTimeout(saveT);pushState()}});
 let saving=false,again=false;
 async function pushState(){saveT=null;if(saving){again=true;return}saving=true;
   try{do{again=false;await myRef.set(JSON.parse(JSON.stringify(st)))}while(again);if(!saveT)status('Alle endringer er lagret.','ok')}
   catch(e){status(e&&e.code==='invalid_argument'?'Ikke lagret. Du trenger redigeringstilgang. Be eieren gi deg tilgangen «Editor» under «Share».':'Endringene er ikke lagret. Trykk på symbolet for å prøve igjen.')}
   saving=false}
-function save(){try{renderGuide();inBadge()}catch(e){}
+function save(){if(txIn&&!booting){clearTimeout(txT);txT=setTimeout(txFlush,1200);return}clearTimeout(txT);txT=null;
+  try{renderGuide();inBadge()}catch(e){}
   if(dbDone)aiTouch();
   if(booting)return;
   if(LOCAL){try{const x=JSON.stringify(st);localStorage.setItem(lsKey,x);if(localStorage.getItem(lsKey)!==x)throw 0;status('Alt er lagret i denne nettleseren.','ok')}catch(e){status('Ikke lagret. Nettleseren tillater ikke lagring. Slå av privat modus, eller bruk en annen nettleser.')}return}
   if(lsKey)try{localStorage.setItem(lsKey,JSON.stringify(st))}catch(e){}
   if(!db){status('Lagret bare i denne nettleseren, ikke på kontoen din.');return}
   if(!loaded)return;
-  status('Lagrer endringene …');clearTimeout(saveT);saveT=setTimeout(pushState,500);
+  if(!txQ)status('Lagrer endringene …');clearTimeout(saveT);saveT=setTimeout(pushState,500);
 }
 /* Appen åpner på Coach når brukeren har lagt inn noe om seg selv, og på Meg for helt nye */
 function startTab(){return((st.prof||{}).niva||st.inj.length||st.goals.length||st.plans.length?'uke':'skader')}
@@ -1489,6 +1496,8 @@ function renderSessions(){
   if(!Array.isArray(ui.lens))ui.lens=[];if(!Array.isArray(ui.ffoc))ui.ffoc=[];if(!Array.isArray(ui.flocs))ui.flocs=[];
   const PL=planLive(),all=[...S.filter(x=>!(st.hid||[]).includes(x.id)),...st.saved.filter(x=>!x.plan||ui.fpl&&PL.has(x.id))],nPL=st.saved.filter(x=>x.plan&&PL.has(x.id)).length;
   const fit=s=>(!ui.lens.length||ui.lens.includes(lenB(s.min)))&&(!ui.ffoc.length||sFoc(s).some(f=>ui.ffoc.includes(f)));
+  /* Søk i navn, hva økta trener og øvelsene slik de vises */
+  const Q=wNorm(ui.sq||'').split(' ').filter(Boolean),hit=(s,p)=>{if(!Q.length)return true;const x=wNorm([s.n,s.t,sfN(s),...sFoc(s).map(k=>FOCN[k]),...p.b.flatMap(b=>b[1].map(r=>(r.e||r.from||{}).n))].filter(Boolean).join(' '));return Q.every(w=>x.includes(w))};
   const shown=[],hidden=[];
   const homeOf=s=>s.loc||(s.kind==='basseng'?'basseng':'senter');
   /* Flere steder: økta vises tilpasset det første valgte stedet der den kan gjøres */
@@ -1496,12 +1505,13 @@ function renderSessions(){
     if(!ui.flocs.length){const L=homeOf(s),p=plan(s,L);if(p)(p.miss?hidden:shown).push([s,p,L]);continue}
     let best=null,miss=null;for(const L of ui.flocs){const p=plan(s,L);if(!p)continue;if(!p.miss){best=[s,p,L];break}if(!miss)miss=[s,p,L]}
     if(best)shown.push(best);else if(miss)hidden.push(miss)}
+  if(Q.length)for(const A of[shown,hidden])A.splice(0,A.length,...A.filter(([s,p])=>hit(s,p)));
   shown.sort((a,b)=>sDis(a[0].id)-sDis(b[0].id));
   if(ui.sel){const L=[...shown,...hidden].filter(([s])=>!s.plan);for(const i of[...ui.sel])if(!L.some(([s])=>s.id===i))ui.sel.delete(i);$('s-list').innerHTML=selHTML(L,shown.length+hidden.length-L.length);renderFilter(shown.length+hidden.length);return}
   let h=shown.map(([s,p,L])=>sessCard(s,p,s.id,s.plan?`<div class="note">Hører til ${esc(pn(PL.get(s.id))||'en plan')}. Den fjernes når du sletter planen.</div>`:s.mine&&s.date?`<div class="note">Egen økt laget ${esc(tx(s.date))}.</div>`:'',L,false,null,s.plan?'<small>I plan</small>':'',libPanel(s,L),libTools(s))).join('');
   const top=`<div class="lselon"><button class="btn-acc" data-mkown>+ Lag økt selv</button>${shown.some(([s])=>!s.plan)?'<button data-lselon>Merk flere</button>':''}</div>`;
   if(nPL)h+=`<p class="hidden-note"><button data-fpl aria-pressed="${!!ui.fpl}">${ui.fpl?`Skjul øktene i planene`:`Vis også ${nPL===1?'økta':`de ${nPL} øktene`} i planene`}</button></p>`;
-  if(!shown.length)h=`<p class="empty">${all.length?'Ingen økter passer til filtrene.':'Ingen egne økter ennå. Øktene du lager selv, vises her.'}</p>${nPL?h:''}`;
+  if(!shown.length)h=`<p class="empty">${all.length?Q.length?'Ingen økter passer til søket.':'Ingen økter passer til filtrene.':'Ingen egne økter ennå. Øktene du lager selv, vises her.'}</p>${nPL?h:''}`;
   if(hidden.length)h+=`<p class="small hidden-note">${hidden.length} økt${hidden.length>1?'er':''} vises ikke fordi enkelte øvelser ikke kan erstattes her (${hidden.map(([s])=>esc(s.n)).join(', ')}).</p>`;
   if((st.hid||[]).length&&S.length)h+=`<p class="small hidden-note">${st.hid.length} fast${st.hid.length>1?'e økter':' økt'} er slettet. <button class="linkish" data-lrest>Hent tilbake</button></p>`;
   $('s-list').innerHTML=top+h;
@@ -2348,7 +2358,7 @@ function kortBody(p,today){const G=p.days.reduce((a,d)=>{const k=ymd(mon(pd(d.d)
 /* Innstillinger for planen, lukket til de trengs */
 function plSet(p,note){const I=esc(p.id),k='pin-'+p.id,R=ui.ren===p.id;return`<details class="plin" data-key="${esc(k)}"${ui.open[k]||R?' open':''}><summary>Innstillinger${CHV}</summary><p class="small">Hvor: ${esc(pLocs(p).map(LN).join(', '))}.${note?' '+esc(note):''}</p>
   ${R?`<div class="ren"><label class="small" for="ren-in">Navn på planen</label><div class="ren-row"><input id="ren-in" value="${esc(pn(p))}" maxlength="80"><button class="btn-acc" data-rensave="${I}">Lagre</button><button data-rencancel>Avbryt</button></div></div>`:`<div class="pills"><button data-rename="${I}">Gi planen nytt navn</button></div>`}
-  ${p.opt?`<div class="pills" role="group" aria-label="Oppdatering"><button data-pmod="${I}|dyn" aria-pressed="${p.mode!=='lock'}">Dynamisk</button><button data-pmod="${I}|lock" aria-pressed="${p.mode==='lock'}">Låst</button>${p.mode!=='lock'?`<button data-prev="${I}">Oppdater nå</button>`:''}</div><p class="small">${p.mode==='lock'?'Planen er låst og forblir slik den ble laget.':'Planen tilpasser kommende dager når du endrer vurderinger, utstyr, skader eller mål.'}${p.revAt||p.rev?' Sist oppdatert '+revTxt(p).replace(/:\d\d$/,'')+'.':''}</p>`:''}</details>`}
+  ${p.opt?`<div class="pills" role="group" aria-label="Oppdatering"><button data-pmod="${I}|dyn" aria-pressed="${p.mode!=='lock'}">Dynamisk</button><button data-pmod="${I}|lock" aria-pressed="${p.mode==='lock'}">Låst</button></div><p class="small">${p.mode==='lock'?'Planen er låst og forblir slik den ble laget.':coOn()&&p.ai?'Endrer du vurderinger, utstyr, skader eller mål, kan Claude vurdere planen på nytt. Trykk på Claude-symbolet i planen.':'Planen tilpasser kommende dager når du endrer vurderinger, utstyr, skader eller mål.'}${p.revAt||p.rev?' Sist oppdatert '+revTxt(p).replace(/:\d\d$/,'')+'.':''}</p>`:''}</details>`}
 function renderPlans(){
   {const b=$('s-coach');if(b)b.innerHTML=coCard()}
   autoRevise();
@@ -3478,6 +3488,7 @@ function cbOpen(inp,all){
   const key=inp.dataset.cb,q=all?'':inp.value,items=[];let h='';
   if(all)for(const[g,a]of CBL[key]){if(g)h+=`<div class="cbg" role="presentation">${esc(g)}</div>`;for(const o of a){h+=`<div class="cbo" role="option" id="cbo-${items.length}" data-cbo="${items.length}" aria-selected="false">${esc(o[0])}</div>`;items.push({o,t:o[0]})}}
   else for(const r of cbFind(key,q)){h+=`<div class="cbo" role="option" id="cbo-${items.length}" data-cbo="${items.length}" aria-selected="false">${cbMark(r.t,q)}</div>`;items.push(r)}
+  if(CB&&CB.inp===inp&&!CB.all&&!all&&items.length){setH(CB.el,h);CB.items=items;CB.idx=-1;inp.removeAttribute('aria-activedescendant');return}
   cbClose();if(!items.length)return;
   const el=document.createElement('div');el.className='cbl';el.id='cb-list';el.setAttribute('role','listbox');el.setAttribute('aria-label',all?'Alternativer':'Forslag');el.innerHTML=h;inp.parentNode.appendChild(el);inp.setAttribute('aria-expanded','true');CB={inp,el,items,idx:-1,all};
   /* Vis lista over feltet når det ikke er plass under */
@@ -3563,7 +3574,7 @@ function garHTML(g){if(!gName(g))return'';const own=(g.ar||[]).length>0,a=goalAr
   return`<div class="garb"><span class="gl">Dette trener appen for målet</span>${ui.gaiBusy===g.id?'<p class="gh" role="status">Claude leser målet …</p>':sure?'':'<p class="gh">Appen er usikker på hva du mener. Skriv litt mer, eller velg selv.</p>'}
   <div class="gacs">${a.map(k=>`<div class="gac"><span><b>${AR[k][0]}</b><small>${AR[k][3]}</small></span>${a.length>1?`<button data-gardel="${k}" aria-label="Fjern ${AR[k][0]}">×</button>`:''}</div>`).join('')}</div>
   <div class="gadd"><select data-garadd aria-label="Legg til område"><option value="">+ Legg til område</option>${Object.keys(AR).filter(k=>!a.includes(k)).map(k=>`<option value="${k}">${AR[k][0]}</option>`).join('')}</select>${own?'<button class="linkish" data-garauto>Bruk appens forslag</button>':''}</div></div>`}
-const garDraw=g=>{const e=document.querySelector(`[data-goal="${CSS.escape(g.id)}"] [data-garb]`);if(e)e.innerHTML=garHTML(g)};
+const garDraw=g=>{const e=document.querySelector(`[data-goal="${CSS.escape(g.id)}"] [data-garb]`);setH(e,garHTML(g))};
 /* Når ordreglene ikke kjenner igjen teksten, spørres Claude (der appen har tilgang). Bare måltekst og type sendes. */
 async function goalAI(g){const t=gName(g);if(!sampleNS||!t||(g.ar||[]).length||goalText(g).length||(g.ai&&g.ai.t===t)||ui.gaiBusy)return;coHold(6e4);
   ui.gaiBusy=g.id;garDraw(g);const ac=new AbortController(),to=setTimeout(()=>ac.abort(),60000);
@@ -3652,6 +3663,31 @@ function renderEq(){
 /* ---------- Faner og alt ---------- */
 const hdr=document.querySelector('header'),nav=$('tabs');
 const pin=new ResizeObserver(()=>{hdr.style.top=-(hdr.offsetHeight-nav.offsetHeight)+'px';const nh=nav.offsetHeight,sb=document.querySelector('section.on .subtabs');document.documentElement.style.setProperty('--nh',nh+'px');document.documentElement.style.scrollPaddingTop=(nh+(sb?sb.offsetHeight+12:0)+12)+'px'});pin.observe(hdr);
+/* ---------- Skjermen blir der du trykker ----------
+   1. --vh: høyden figurene regner med. Den endres ikke når tastaturet åpnes, så innholdet over feltet ikke krymper.
+   2. kpIn: når et tekstfelt får fokus og tastaturet er oppe, rulles feltet inn mellom den faste toppen og tastaturet. Avbrytes hvis brukeren ruller selv.
+   3. kpClick: tegnes siden på nytt etter et trykk, holdes det som ble trykket på, på samme sted. Ruller appen med vilje, gjelder det i stedet. */
+const isTx=e=>!!e&&(e.tagName==='TEXTAREA'||e.tagName==='INPUT'&&!/^(checkbox|radio|range|button|submit|file|date|color)$/.test(e.type));
+let kpT=0,kpF=null,kpS=0,kpW=0,kpH=0;
+function kpVh(){const w=innerWidth,h=innerHeight;if(w!==kpW||h>kpH&&!isTx(document.activeElement)&&scrollY<5){kpW=w;kpH=h;document.documentElement.style.setProperty('--vh',h+'px')}}
+kpVh();addEventListener('resize',kpVh);
+/* Nedre kant av det som ligger fast øverst over e */
+function kpTop(e){return e.closest('dialog,#run')?0:Math.max(0,...[hdr,document.querySelector('section.on .subtabs')].filter(x=>x&&x.getClientRects().length).map(x=>x.getBoundingClientRect().bottom))}
+function kpSc(e){for(let q=e.parentElement;q&&q!==document.body&&q!==document.documentElement;q=q.parentElement)if(/auto|scroll/.test(getComputedStyle(q).overflowY)&&q.scrollHeight>q.clientHeight+1)return q;return null}
+function kpShow(){const e=kpF;if(!e||!e.isConnected||document.activeElement!==e)return;const v=window.visualViewport,q=kpSc(e),b=q&&q.getBoundingClientRect(),r0=e.getBoundingClientRect(),r={top:r0.top,bottom:CB&&CB.inp===e&&!CB.el.classList.contains('up')?Math.max(r0.bottom,CB.el.getBoundingClientRect().bottom):r0.bottom},T=Math.max(kpTop(e),v?v.offsetTop:0,b?b.top:0)+34,B=Math.min(v?v.offsetTop+v.height:innerHeight,innerHeight,b?b.bottom:1e9)-14;
+  const tall=r0.bottom-r0.top>B-T,d=tall?(r.bottom<T+40||r.top>B-60?r.top-T:0):r.top<T?r.top-T:r.bottom>B?Math.min(r.bottom-B,r.top-T):0;if(Math.abs(d)>1)(q||window).scrollBy({top:d,behavior:'instant'})}
+document.addEventListener('focusin',e=>{if(!isTx(e.target)){kpF=null;return}kpF=e.target;kpT=Date.now();for(const t of[60,180,350,600])setTimeout(()=>kpF===e.target&&kpShow(),t)});
+document.addEventListener('focusout',e=>{if(isTx(e.target))kpT=Date.now()});
+const kpRe=()=>{if(kpF&&Date.now()-kpT<1500)kpShow()};addEventListener('resize',kpRe);window.visualViewport?.addEventListener('resize',kpRe);
+document.addEventListener('input',e=>{if(e.target===kpF)setTimeout(kpShow,0)});
+for(const t of['touchmove','wheel'])document.addEventListener(t,()=>{kpT=0;kpF=null},{passive:true});
+/* Bevisst rulling fra appen registreres, så den ikke motarbeides */
+for(const[o,k]of[[Element.prototype,'scrollIntoView'],[window,'scrollTo'],[window,'scrollBy']]){const g=o[k];o[k]=function(...a){kpS++;return g.apply(this,a)}}
+const kpKey=b=>[...b.attributes].filter(a=>a.name.startsWith('data-')&&!/^data-(ais|aik)$/.test(a.name)).map(a=>`[${a.name}="${CSS.escape(a.value)}"]`).join('')||(b.id?'#'+CSS.escape(b.id):'');
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,summary,select,label,a,[role=button],[role=checkbox]');if(!b||!e.isTrusted||b.closest('header,.subtabs,dialog,#run,#toast,.cbl'))return;
+  const sec=b.closest('section'),k=kpKey(b),L=k?[...document.querySelectorAll(k)].filter(x=>x.getClientRects().length):[],ix=L.indexOf(b),y=b.getBoundingClientRect().top,n=kpS,root=document.documentElement;root.style.overflowAnchor='none';
+  const fix=()=>{if(kpS!==n||sec&&!sec.getClientRects().length)return;let q=b.isConnected&&b.getClientRects().length?b:null;if(!q&&k){const M=[...document.querySelectorAll(k)].filter(x=>x.getClientRects().length);q=M[Math.min(ix,M.length-1)]}if(!q)return;const d=q.getBoundingClientRect().top-y;if(Math.abs(d)>1){scrollBy({top:d,behavior:'instant'});kpS=n}};
+  setTimeout(fix,0);requestAnimationFrame(()=>requestAnimationFrame(()=>{fix();root.style.overflowAnchor=''}))},true);
 /* Bytte av underfane: innholdet starter øverst, men de festede underfanene blir stående på samme sted */
 function subSwap(fn){const y=scrollY;fn();scrollTo(0,0);const e=document.querySelector('section.on .subtabs');if(e&&y>0)scrollTo(0,Math.min(y,Math.max(0,Math.ceil(e.getBoundingClientRect().top-nav.offsetHeight-6))))}
 /* Underfanene i Treningsplan: Ukeplan, Lag økt/plan og Mine planer. Sist brukte huskes så lenge appen er åpen. */
@@ -3987,7 +4023,7 @@ function renderAll(){renderGuide();inBadge();applyTheme();renderPhil();migrate()
 if(!Array.isArray(ui.pf.lens)||!ui.pf.lens.length)ui.pf.lens=[ui.pf.len||30];if(!Array.isArray(ui.pf.ods)||!ui.pf.ods.length)ui.pf.ods=[ui.pf.od||30];
 if(!ui.pf.locs||!ui.pf.locs.length)ui.pf.locs=[ui.pf.loc||'hjemme'];
 if(!ui.pf.start)ui.pf.start=ymd(addD(new Date(),1));
-$('l-q').value=ui.lib.q;
+$('l-q').value=ui.lib.q;$('s-q').value=ui.sq||'';
 if(!booting&&!hd?.ui)ui.tab=startTab();
 
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b){if(b.dataset.t==='plan')goPlan();else setTab(b.dataset.t)}});
@@ -4068,7 +4104,6 @@ document.addEventListener('click',e=>{
   if(t.id==='gb-claude'){claudePicks();return}
   if(t.id==='gb-clear'){ui.picks={};$('gb-msg').textContent='';renderAll();renderBar();return}
   const pmd=t.closest('[data-pmod]');if(pmd){const[id,m]=pmd.dataset.pmod.split('|');const p=st.plans.find(x=>x.id===id);if(p){p.mode=m;if(m==='dyn')p.sig='';save()}renderPlans();return}
-  const prv=t.closest('[data-prev]');if(prv){const p=st.plans.find(x=>x.id===prv.dataset.prev);if(p&&coOn()){coSt().no=false;coQueue([p.id]);return}if(p){revise(p);save()}renderPlans();return}
   const po=t.closest('[data-po]');if(po){const sc=po.closest('#s-week,#s-today')?'w':'p',mi1=ui.mini==='po|'+po.dataset.po;ui.mini=null;/* fra kort versjon: vis hele økta i stedet for å lukke */ui.po=ui.po===po.dataset.po&&ui.poIn===sc&&!mi1?null:po.dataset.po;ui.poIn=sc;ui.animNext=true;dayRefresh();ui.animNext=false;return}
   const ds=t.closest('[data-delsaved]');if(ds){st.saved=st.saved.filter(s=>s.id!==ds.dataset.delsaved);save();renderSessions();return}
   const lo2=t.closest('[data-lopen]');if(lo2){const F=ui.lf;F.open=F.open===lo2.dataset.lopen?null:lo2.dataset.lopen;renderLib();return}
@@ -4312,7 +4347,7 @@ document.addEventListener('keydown',v=>{if(!R||$('run')?.hidden)return;const j=v
   const k={' ':R.on?'pause':'play',ArrowRight:'next',ArrowLeft:'prev',Escape:'x',Enter:R.on&&R.st[R.i].t?'done':''}[v.key];if(k&&!(tg&&(v.key===' '||v.key==='Enter'))){v.preventDefault();v.stopPropagation();runAct(k);$('run')?.querySelector('.rct .p')?.focus({preventScroll:true})}},true);
 document.addEventListener('keyup',v=>{const j=(v.key===' '||v.key==='Enter')&&runHB&&runHB.dataset.rj?+runHB.dataset.rj:null;runHEnd();if(j!==null&&Date.now()-runHD<500)runTog(j)});
 document.addEventListener('visibilitychange',()=>{if(!R||R.fin)return;if(document.hidden)runKeep();else runWake(true)});
-addEventListener('resize',()=>{if(R&&!R.fin&&$('r-sc'))runSnap()});addEventListener('pagehide',runKeep);
+addEventListener('resize',()=>{if(R&&!R.fin&&$('r-sc')&&!isTx(document.activeElement)&&Date.now()-kpT>700)runSnap()});addEventListener('pagehide',runKeep);
 try{speechSynthesis?.getVoices?.()}catch(e){}
 /* Ble siden lukket midt i en økt, åpnes den på pause der du var (innen tre timer) */
 function runResume(){if(R)return;const x=runSaved();if(!x)return;if(x.hid){renderAll();runTip(x.n);return}R={...x,on:false,last:Date.now(),msg:'Økta ble avbrutt. Trykk Fortsett for å gå videre der du var.'};runOpen()}
@@ -4392,8 +4427,9 @@ document.addEventListener('input',e=>{
   if(t.id==='pf-end'){ui.pf.end=t.value;syncDates();return}
   if(mbInput(t))return;
   if(t.id==='wish-t'){ui.wishT=t.value;$('wish-h').innerHTML=wishHitHTML(t.value);return}
+  if(t.id==='s-q'){ui.sq=t.value;renderSessions();return}
   if(t.id==='l-q'){ui.lib.q=t.value;ui.libN=40;renderLib();return}
-  const ij=t.closest('[data-inj]');if(ij&&t.dataset.f&&t.tagName!=='SELECT'){st.inj.find(x=>x.id===ij.dataset.inj)[t.dataset.f]=t.value;if(t.dataset.f==='n'){const i=st.inj.find(x=>x.id===ij.dataset.inj);if(nameSide(i.n)&&areasOf(i).filter(x=>PAIR.includes(x)).length<2){delete i.sd;const q=ij.querySelector('.arl b'),h=ij.querySelector('.sds');if(q)q.textContent=areasOf(i).map(a=>areaTxt(i,a)).join(', ')||'Ikke valgt';if(h)h.innerHTML='<span class="fl">Hvilken side?</span>'+sideHTML(i)}}save();if(t.dataset.f==='n')renderBody();return}
+  const ij=t.closest('[data-inj]');if(ij&&t.dataset.f&&t.tagName!=='SELECT'){st.inj.find(x=>x.id===ij.dataset.inj)[t.dataset.f]=t.value;if(t.dataset.f==='n'){const i=st.inj.find(x=>x.id===ij.dataset.inj);if(nameSide(i.n)&&areasOf(i).filter(x=>PAIR.includes(x)).length<2){delete i.sd;const q=ij.querySelector('.arl b'),h=ij.querySelector('.sds');if(q)setH(q,esc(areasOf(i).map(a=>areaTxt(i,a)).join(', '))||'Ikke valgt');if(h)setH(h,'<span class="fl">Hvilken side?</span>'+sideHTML(i))}}save();if(t.dataset.f==='n'){const i=st.inj.find(x=>x.id===ij.dataset.inj),z=i.id+JSON.stringify(injZones(i));if(ui.injZ!==z){ui.injZ=z;renderBody()}ij.querySelector('.irow.op b').textContent=i.n||'Ny skade'}return}
   if('ipr' in t.dataset){$('ipe').querySelector('[data-prof]').value=t.value;pSet(ui.ipe,+t.value);return}
   if(t.dataset.prof){if(t.type==='number'&&t.value!==''){const r=$('ipe').querySelector('[data-ipr]');if(r)r.value=t.value;if(+t.value<+t.min||+t.value>+t.max)return}pSet(t.dataset.prof,t.type==='number'?(t.value===''?null:+t.value):t.value);return}
   if(0){const P=st.prof||(st.prof={}),k=t.dataset.prof;P[k]=t.type==='number'?(t.value===''?null:+t.value):t.value;save();const ps=$('prof-sum');if(ps)ps.textContent=profSum();return}
