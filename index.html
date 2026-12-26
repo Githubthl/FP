@@ -127,6 +127,7 @@ section[data-p]{display:none}section[data-p].on{display:block}
   <label class="lsearch"><span class="sr">Søk</span><input id="s-q" type="search" placeholder="Søk etter økt eller øvelse"></label>
   <div id="s-filter" class="flt"></div>
   <div id="s-list"></div>
+  <div id="olag" hidden><div class="olh"><h3 id="ol-h"></h3><button data-ol="x" aria-label="Lukk">×</button></div><div id="ol-f"></div><div id="g-out"></div><div id="mb" hidden></div></div>
 </section>
 
 <style>
@@ -238,7 +239,7 @@ section[data-p]{display:none}section[data-p].on{display:block}
 .sbtn[aria-expanded=true]::after{content:"\00a0▾"}
 </style>
 <section data-p="plan">
-  <div class="subtabs half" role="tablist" aria-label="Plan" id="psub" hidden><button role="tab" data-psub="mine" aria-selected="false">Mine planer</button><button role="tab" data-psub="lag" aria-selected="false">Lag økt/plan</button></div>
+  <div class="subtabs half" role="tablist" aria-label="Plan" id="psub" hidden><button role="tab" data-psub="mine" aria-selected="false">Mine planer</button><button role="tab" data-psub="lag" aria-selected="false">Lag plan</button></div>
   <div data-pp="uke">
   <h2 class="sr">Coach</h2>
   <div id="s-today"></div>
@@ -250,18 +251,16 @@ section[data-p]{display:none}section[data-p].on{display:block}
   <h3 class="wkh" id="s-week-h">Dagene som kommer</h3>
   <p class="lead" id="s-week-lead"></p>
   <div class="card" id="s-week"></div>
-  <p id="s-week-new" hidden><button class="btn-acc" data-psub="lag">Lag økt eller plan</button></p>
+  <p id="s-week-new" hidden><button class="btn-acc" data-psub="lag">Lag plan</button></p>
   </div>
   <div data-pp="lag" hidden>
-  <h2 class="sr">Lag økt eller plan</h2>
-  <div class="gen">
+  <h2 class="sr">Lag plan</h2>
+  <div id="pl-f"><div class="gen" id="pfg">
     <div class="pills" id="p-mode"></div>
     <div id="pf"></div>
     <p class="small" id="pf-msg" role="status" style="color:#ffb38a;margin:0 0 8px"></p>
-    <button class="btn-acc" id="pf-go">Lag økt</button>
-  </div>
-  <div id="g-out"></div>
-  <div id="mb" hidden></div>
+    <button class="btn-acc" id="pf-go">Lag plan</button><button id="pf-selv" data-ol="selv" hidden>Lag økta selv</button>
+  </div></div>
   </div>
   <div data-pp="mine" hidden>
   <h2 class="sr">Mine planer</h2>
@@ -621,7 +620,7 @@ main:has(section.on[data-sub=individ]){padding-top:10px;padding-bottom:8px}main:
 .eqlocs{margin-bottom:12px}.eqpanel h3{font-size:18px;margin:0 0 6px}
 .fpills.loc{grid-template-columns:repeat(3,1fr)}
 .fpills.loc .fbtn{min-height:78px}.fpills.loc .fbtn svg{width:38px;height:38px}
-#p-mode{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;flex-wrap:nowrap}
+#p-mode[hidden],#olag[hidden],.lsearch[hidden],#s-filter[hidden]{display:none!important}#olag #pf-go,#olag #pf-selv{width:calc(50% - 5px);min-height:48px;padding-inline:8px;font-weight:600;vertical-align:top}#pf-selv{margin-left:10px}#pf-selv[hidden]{display:none}#olag #pf .step:first-child{border-top:0;margin-top:0;padding-top:0}.olh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}.olh h3{margin:0;font-size:20px}.olh button{width:44px;height:44px;padding:0;font-size:22px;line-height:1;flex:none}#olag .olb{margin:0 0 10px;min-height:44px}#p-mode{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;flex-wrap:nowrap}
 #p-mode button{padding:9px 2px;font-size:clamp(12.5px,3.7vw,15px);white-space:nowrap;text-align:center;min-width:0}
 .fbtn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px 6px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:92px}
 .fbtn svg{width:44px;height:50px;overflow:visible}
@@ -1400,11 +1399,11 @@ function dkAsk(b,id){const c=b.closest('.sess[data-key]'),k=c&&c.dataset.key;if(
   if(!s||isDk(s))return;if(!q){q='lib|'+s.id;tx='Gjøre økta diskré?'}
   toastMsg={h:`<b>${esc(EX[id].n)} er merket som indiskré.</b> ${tx}`,dk:[q,ja]};renderToast();const m=toastMsg;setTimeout(()=>{if(toastMsg===m){toastMsg=null;renderToast()}},12e3)}
 function dkClick(t,ev){let b=t.closest('[data-dkx]');
-  if(b){if(b.closest('summary')&&ev)ev.preventDefault();const id=b.dataset.dkx,inS=b.closest('.sess[data-key]');st.dk={...(st.dk||{})};if(st.dk[id])delete st.dk[id];else st.dk[id]=1;ui.repD=(ui.repD||[]).filter(x=>x!==id);save();coRep();if(inS&&st.dk[id])dkAsk(b,id);if(ui.tab==='ovelser')renderLib();else if(ui.tab==='okter')renderSessions();if(ui.tab==='plan'){dayRefresh();if(ui.genIds)renderGen()}[...document.querySelectorAll(`[data-dkx="${CSS.escape(id)}"]`)].find(x=>x.getClientRects().length)?.focus({preventScroll:true});return true}
+  if(b){if(b.closest('summary')&&ev)ev.preventDefault();const id=b.dataset.dkx,inS=b.closest('.sess[data-key]');st.dk={...(st.dk||{})};if(st.dk[id])delete st.dk[id];else st.dk[id]=1;ui.repD=(ui.repD||[]).filter(x=>x!==id);save();coRep();if(inS&&st.dk[id])dkAsk(b,id);if(ui.tab==='ovelser')renderLib();else if(ui.tab==='okter'){renderSessions();olRe()}if(ui.tab==='plan')dayRefresh();[...document.querySelectorAll(`[data-dkx="${CSS.escape(id)}"]`)].find(x=>x.getClientRects().length)?.focus({preventScroll:true});return true}
   if(t.closest('[data-dkf]')){ui.lf.dk=!ui.lf.dk;ui.libN=40;renderLib();return true}
   b=t.closest('[data-dks]');if(!b)return false;if(b.closest('summary')&&ev)ev.preventDefault();const K=b.dataset.dks,[k,a,d,i]=K.split('|'),set=dkSet;if(toastMsg&&toastMsg.dk){toastMsg=null;renderToast()}
   if(k==='mb'){const m=mbD();if(m.dk)delete m.dk;else m.dk=1;save();renderMB()}
-  else if(k==='lib'){const s=getS(a);if(s){set(s,!isDk(s));save();coRep();if(ui.tab==='plan')dayRefresh();else renderSessions()}}
+  else if(k==='lib'){const s=getS(a);if(s){set(s,!isDk(s));save();coRep();if(ui.tab==='plan')dayRefresh();else{renderSessions();olRe()}}}
   else{const p=st.plans.find(x=>x.id===a),D=p&&dayOf(p,d),s=D&&getS(dayIds(p,D)[+i]);if(!s)return true;const base=getS(D.it[+i]);
     if(k==='alle'){if(base){set(base,true);if(s.dkc){delete p.ov[d][i];if(!Object.keys(p.ov[d]).length)delete p.ov[d]}}}
     else dayDk(p,d,+i,!isDk(s));
@@ -1523,12 +1522,21 @@ function selDel(){const ids=[...(ui.sel||[])].filter(id=>{const s=getS(id);retur
   st.saved=st.saved.filter(x=>!own.has(x.id));if(fx.length){st.hid=[...new Set([...(st.hid||[]),...fx])];fx.forEach(swapDisliked)}
   ui.sel=null;save();renderSessions();renderBar();toastMsg={h:`<b>${ids.length===1?'Én økt':ids.length+' økter'} er slettet.</b>${fx.length?' Faste økter kan også hentes tilbake nederst i lista.':''}`,sun:true};renderToast()}
 function selClick(t){let b;
-  if(t.closest('[data-mkown]')){ui.edit=null;ui.pmode='okt';ui.pmU=true;setTab('plan');setPSub('lag');renderPlanner();$('mb').scrollIntoView({block:'start'});$('mb').querySelector('button')?.focus({preventScroll:true});return true}
+  if(t.closest('[data-mkown]')){olOpen('app');return true}
+  {const b=t.closest('[data-ol]');if(b){const k=b.dataset.ol;if(k==='x')olClose();else olOpen(k);return true}}
   if(t.closest('[data-lselon]')){ui.sel=new Set();ui.le=null;ui.fopen=null;renderSessions();renderBar();return true}
   if(t.closest('[data-lselx]')){ui.sel=null;renderSessions();renderBar();return true}
   if(t.closest('[data-lall]')){const A=[...document.querySelectorAll('#s-list [data-lsel]')].map(x=>x.dataset.lsel),all=A.every(i=>ui.sel.has(i));A.forEach(i=>all?ui.sel.delete(i):ui.sel.add(i));renderSessions();return true}
   if(t.closest('[data-selun]')){if(selUndo){const u=JSON.parse(selUndo);selUndo=null;st.saved=u.saved;st.plans=u.plans;st.hid=u.hid;save()}toastMsg=null;renderToast();renderSessions();return true}
   return false}
+/* ---------- Lag økt (Bibliotek → Økter) ----------
+   ui.olag = 'app' (appen setter sammen økta fra rammene) eller 'selv' (brukeren velger øvelsene). Skjemaet #pfg er det samme som for planer og flyttes hit når ui.pmode er 'okt' (pfHome). */
+function pfHome(){const o=ui.pmode==='okt',h=$(o?'ol-f':'pl-f'),g=$('pfg');if(g.parentNode!==h)h.append(g);$('p-mode').hidden=o;const b=$('pf-selv');b.hidden=!o;if(o)b.textContent=mbN(mbD())?'Fortsett selv':'Lag økta selv'}
+function olShow(){const o=ui.olag;$('olag').hidden=!o;for(const e of[$('s-q').closest('label'),$('s-filter'),$('s-list')])e.hidden=!!o;if(!o)return;$('ol-h').textContent=o==='app'?'Lag økt':(st.mb||{}).edit?'Endre økta':'Lag økta selv';$('ol-f').hidden=$('g-out').hidden=o!=='app'}
+function olOpen(k){if(ui.edit){ui.edit=null;pfRes()}ui.sel=null;if(ui.pmode!=='okt')ui.pmP=ui.pmode;ui.pmode='okt';ui.olag=k;if(ui.tab!=='okter')setTab('okter');$('pf-msg').textContent='';renderForm();renderGen();renderMB();olShow();subSwap(()=>{});$('ol-h').setAttribute('tabindex','-1');$('ol-h').focus({preventScroll:true})}
+function olClose(){ui.olag=null;ui.mbp=null;ui.mbo=null;if(ui.pmode==='okt')ui.pmode=ui.pmP||defMode();olShow();renderForm();renderSessions();subSwap(()=>{});document.querySelector('[data-mkown]')?.focus({preventScroll:true})}
+/* Kortene i Lag økt tegnes på nytt når noe endres på dem */
+const olRe=()=>{if(ui.olag==='app')renderGen();else if(ui.olag)renderMB()};
 function renderSessions(){
   autoRevise();
   if(!Array.isArray(ui.lens))ui.lens=[];if(!Array.isArray(ui.ffoc))ui.ffoc=[];if(!Array.isArray(ui.flocs))ui.flocs=[];
@@ -1547,7 +1555,7 @@ function renderSessions(){
   shown.sort((a,b)=>sDis(a[0].id)-sDis(b[0].id));
   if(ui.sel){const L=[...shown,...hidden].filter(([s])=>!s.plan);for(const i of[...ui.sel])if(!L.some(([s])=>s.id===i))ui.sel.delete(i);$('s-list').innerHTML=selHTML(L,shown.length+hidden.length-L.length);renderFilter(shown.length+hidden.length);return}
   let h=shown.map(([s,p,L])=>sessCard(s,p,s.id,s.plan?`<div class="note">Hører til ${esc(pn(PL.get(s.id))||'en plan')}. Den fjernes når du sletter planen.</div>`:s.mine&&s.date?`<div class="note">Egen økt laget ${esc(tx(s.date))}.</div>`:'',L,false,null,s.plan?'<small>I plan</small>':'',libPanel(s,L),libTools(s))).join('');
-  const top=`<div class="lselon"><button class="btn-acc" data-mkown>+ Lag økt selv</button>${isOwn&&!ui.innO?`<button data-inno>Hent økt${inNew()?` <span class="chip acc">${inNew()}</span>`:''}</button>`:''}${shown.some(([s])=>!s.plan)?'<button data-lselon>Merk flere</button>':''}</div>${isOwn&&ui.innO?inHTML():''}`;
+  const top=`<div class="lselon"><button class="btn-acc" data-mkown>+ Lag økt</button>${isOwn&&!ui.innO?`<button data-inno>Hent økt${inNew()?` <span class="chip acc">${inNew()}</span>`:''}</button>`:''}${shown.some(([s])=>!s.plan)?'<button data-lselon>Merk flere</button>':''}</div>${isOwn&&ui.innO?inHTML():''}`;
   if(nPL)h+=`<p class="hidden-note"><button data-fpl aria-pressed="${!!ui.fpl}">${ui.fpl?`Skjul øktene i planene`:`Vis også ${nPL===1?'økta':`de ${nPL} øktene`} i planene`}</button></p>`;
   if(!shown.length)h=`<p class="empty">${all.length?Q.length?'Ingen økter passer til søket.':'Ingen økter passer til filtrene.':'Ingen egne økter ennå. Øktene du lager selv, vises her.'}</p>${nPL?h:''}`;
   if(hidden.length)h+=`<p class="small hidden-note">${hidden.length} økt${hidden.length>1?'er':''} vises ikke fordi enkelte øvelser ikke kan erstattes her (${hidden.map(([s])=>esc(s.n)).join(', ')}).</p>`;
@@ -1674,7 +1682,7 @@ function generate(replace){
   D.forEach((m,i)=>{const s=buildGen(l,m,f,{ar});const old=olds[i];
     s.id=old?old.id:'mine-'+Date.now()+'-'+i;s.n=old?old.n:nextName();s.mine=true;s.date=new Date().toLocaleDateString('nb-NO');
     if(old)st.saved[st.saved.indexOf(old)]=s;else st.saved.push(s);ids.push(s.id);ui.open['g-'+s.id]=D.length===1});
-  ui.genIds=ids;ui.genId=ids[0];ui.genLoc=l;save();renderGen();renderSessions();coOne(ids,l,ar,f);
+  ui.genIds=ids;ui.genId=ids[0];ui.genLoc=l;save();renderGen();renderSessions();if(ui.olag)$('g-out').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});coOne(ids,l,ar,f);
 }
 function renderGen(){
   const ids=ui.genIds||(ui.genId?[ui.genId]:[]),L=ui.genLoc||'hjemme';
@@ -2427,7 +2435,7 @@ function renderPlans(){
   {const b=$('s-coach');if(b)b.innerHTML=coCard()}
   autoRevise();
   $('plan-tl').innerHTML=planTL(ymd(new Date()));
-  if(!st.plans.length){$('plan-list').innerHTML='<p class="empty">Ingen planer ennå.</p><p><button class="btn-acc" data-psub="lag">Lag økt eller plan</button></p>';return}
+  if(!st.plans.length){$('plan-list').innerHTML='<p class="empty">Ingen planer ennå.</p><p><button class="btn-acc" data-psub="lag">Lag plan</button></p>';return}
   const today=ymd(new Date());
   /* Bare én plan åpen */
   {const O=st.plans.filter(p=>ui.open['plan-'+p.id]),k=O.find(p=>p.id===ui.ptl)||O[0];for(const p of O)if(p!==k)ui.open['plan-'+p.id]=false;if(k)ui.ptl=k.id}
@@ -2613,7 +2621,7 @@ function wkLong(p,ph,d){const W=p.wk,LD=[0,1,2,3,4,5,6].filter(i=>W[i]>MINI),pi=
       const g=buildGen(q.l,q.m,fs,{plan:true,ar,heavy:ph.name==='Styrke og volum'&&phOn('tung',p)});g.loc=q.l;g.id=p.id+'-w'+Date.now().toString(36)+pi+'x'+(c++);g.slot=q.nm;g.n=slotName(p.id,g.slot);g.plan=p.id;g.mine=true;st.saved.push(g);ph.ss.push(g.id)}
     gcPlanSessions();save()}
   const q=pick(d),L=ph.ss.map(getS);return L.find(s=>s.slot===q.nm)||L.find(s=>s.min===q.m)||L[0]}
-function renderForm(){
+function renderForm(){pfHome();
   const m=ui.pmode,f=ui.pf,FS=Object.keys(FOCN);
   const chips=(key,opts,on)=>`<div class="pills">${opts.map(([v,t])=>`<button data-pf="${key}|${esc(v)}" aria-pressed="${on(String(v))}">${esc(t)}</button>`).join('')}</div>`;
   const step=(h,b)=>`<div class="step"><h3>${h}</h3>${b}</div>`;
@@ -2645,8 +2653,8 @@ function pfSum(){const f=ui.pf,g=gpNow(),ok=g.s&&g.e&&g.e>=g.s,W=f.wk,n=W.filter
   return`<div class="pfs"><h3>Forslag til deg</h3><dl>${row('Plan',`${hv[0]}<small>${hv[1]}</small>`)}${row('Periode',ok?`${esc(rng(g.s,g.e))}<small>${esc(spanTxt(g.s,g.e))}</small>`:'Velg datoer under Tilpass')}${row('Uka',n?`${n} ${n===1?'dag':'dager'} med trening<small>${W.map((m,i)=>m?`${WKN[i].slice(0,3)} ${m}`:'').filter(Boolean).join(' · ')} min</small>`:'Ingen dager valgt')}${row('Hvor',esc(f.locs.map(LN).join(', '))+(no.length?`<small>${esc(no.map(LN).join(' og '))} har ikke noe utstyr krysset av. <button class="linkish" data-goeq="${no[0]}">Kryss av utstyr</button></small>`:''))}${row('Mål',`${L.length} ${L.length===1?'mål':'mål, etter prioritet'}<small>Først: ${esc(gName(L[0]))}</small>`)}</dl></div>`}
 document.addEventListener('toggle',e=>{if(e.target.id==='pf-x'){ui.pfX=e.target.open;tlxFix()}},true);
 function renderPlanner(){
-  setTimeout(tlxFix);autoRevise();renderWeek();
-  $('p-mode').innerHTML=[['mal','Plan fra målene'],['lang','Langtidsplan'],['kort','Korttidsplan'],['okt','Én økt']].map(([k,t])=>`<button data-pmode="${k}" aria-pressed="${ui.pmode===k}">${t}</button>`).join('');
+  setTimeout(tlxFix);autoRevise();renderWeek();if(ui.pmode==='okt'&&!(ui.tab==='okter'&&ui.olag))ui.pmode=ui.pmP||defMode();olShow();
+  $('p-mode').innerHTML=[['mal','Plan fra målene'],['lang','Langtidsplan'],['kort','Korttidsplan']].map(([k,t])=>`<button data-pmode="${k}" aria-pressed="${ui.pmode===k}">${t}</button>`).join('');
   for(const k of ['okt','kort'])if(ui.pf.link[k]&&!st.plans.some(p=>p.id===ui.pf.link[k]))ui.pf.link[k]='';
   renderForm();renderGen();renderMB();renderPlans();
 }
@@ -4068,17 +4076,17 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   setTimeout(fix,0);requestAnimationFrame(()=>requestAnimationFrame(()=>{fix();root.style.overflowAnchor=''}))},true);
 /* Bytte av underfane: innholdet starter øverst, men de festede underfanene blir stående på samme sted */
 function subSwap(fn){const y=scrollY;fn();scrollTo(0,0);const e=document.querySelector('section.on .subtabs');if(e&&y>0)scrollTo(0,Math.min(y,Math.max(0,Math.ceil(e.getBoundingClientRect().top-nav.offsetHeight-6))))}
-/* Underfanene i Treningsplan: Ukeplan, Lag økt/plan og Mine planer. Sist brukte huskes så lenge appen er åpen. */
-/* Lag økt/plan åpner alltid på Plan fra målene når brukeren har mål. Uten mål: Korttidsplan når en langtidsplan er i gang eller kommer, ellers Langtidsplan. */
+/* Underfanene i Treningsplan: Ukeplan, Lag plan og Mine planer. Sist brukte huskes så lenge appen er åpen. */
+/* Lag plan åpner alltid på Plan fra målene når brukeren har mål. Uten mål: Korttidsplan når en langtidsplan er i gang eller kommer, ellers Langtidsplan. */
 const defMode=()=>gSorted().length?'mal':st.plans.some(p=>p.type==='lang'&&p.phases.length&&pEnd(p)>=ymd(new Date()))?'kort':'lang';
 function navTop(){const c=ui.tab==='plan'&&ui.psub==='uke',top=c?'uke':['okter','ovelser','filosofi'].includes(ui.tab)?'bib':ui.tab==='utstyr'?'skader':ui.tab;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===top));$('psub').hidden=c;const s=ui.tab==='utstyr'?'utstyr':ui.isub||'individ';document.querySelectorAll('[data-isub]').forEach(b=>b.setAttribute('aria-selected',b.dataset.isub===s))}
-/* Plan i menyen: Mine planer når det finnes en plan, ellers Lag økt/plan */
+/* Plan i menyen: Mine planer når det finnes en plan, ellers Lag plan */
 function goPlan(){setTab('plan');if(ui.psub==='uke'||!ui.psub){if(st.plans.length)setPSub('mine');else{ui.pmode=defMode();renderPlanner();setPSub('lag')}}}
 function setPSub(k){ui.psub=k;navTop();document.querySelectorAll('.subtabs [data-psub]').forEach(b=>b.setAttribute('aria-selected',b.dataset.psub===k));document.querySelectorAll('[data-pp]').forEach(d=>d.hidden=d.dataset.pp!==k);if(k==='mine')tlxFix()}
 /* Etter at en plan er laget eller endret: vis den under Mine planer */
 function showPlan(id){subSwap(()=>setPSub('mine'));if(id){for(const p of st.plans)ui.open['plan-'+p.id]=p.id===id;ui.ptl=id;renderPlans()}else ui.ptl=null;ptlMark();const e=id&&document.querySelector(`#plan-list [data-key="plan-${CSS.escape(id)}"]`);if(e&&e.getBoundingClientRect().top>innerHeight*.6)e.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
 const padTop=()=>{const nh=nav.offsetHeight,sb=document.querySelector('section.on .subtabs');document.documentElement.style.scrollPaddingTop=(nh+(sb?sb.offsetHeight+12:0)+12)+'px'};
-function setTab(t){if(t==='uke'){t='plan';if(ui.tab===t&&ui.psub!=='uke')scrollTo({top:0});setPSub('uke')}if(t==='bib')t=ui.bsub||'okter';if(t!=='okter')ui.sel=null;const isB=['okter','ovelser','filosofi'].includes(t);if(isB)ui.bsub=t;if(t==='filosofi')renderPhil();if(ui.tab!==t)scrollTo({top:0});ui.tab=t;if(t==='okter'){renderSessions();renderGen()}if(t==='ovelser')renderLib();if(t==='plan')renderPlanner();if(t==='utstyr'&&dbDone&&!st.base&&!(st.gd||{}).eq){st.gd={...(st.gd||{}),eq:1};save()}navTop();document.querySelectorAll('section[data-p]').forEach(s=>s.classList.toggle('on',s.dataset.p===t));padTop()}
+function setTab(t){if(t==='uke'){t='plan';if(ui.tab===t&&ui.psub!=='uke')scrollTo({top:0});setPSub('uke')}if(t==='bib')t=ui.bsub||'okter';if(t!=='okter')ui.sel=null;const isB=['okter','ovelser','filosofi'].includes(t);if(isB)ui.bsub=t;if(t==='filosofi')renderPhil();if(ui.tab!==t)scrollTo({top:0});ui.tab=t;if(t==='okter'){if(ui.edit)ui.olag=null;if(ui.olag&&ui.pmode!=='okt'){ui.pmP=ui.pmode;ui.pmode='okt';renderForm();renderMB()}olShow();renderSessions();renderGen()}if(t==='ovelser')renderLib();if(t==='plan')renderPlanner();if(t==='utstyr'&&dbDone&&!st.base&&!(st.gd||{}).eq){st.gd={...(st.gd||{}),eq:1};save()}navTop();document.querySelectorAll('section[data-p]').forEach(s=>s.classList.toggle('on',s.dataset.p===t));padTop()}
 function pname(t,a,b){const A=pd(a),B=pd(b),f=d=>`${pad(d.getDate())}.${pad(d.getMonth()+1)}`,y=A.getFullYear()!==B.getFullYear();return`${t==='kort'?'Korttidsplan':'Langtidsplan'} ${f(A)}${y?'.'+String(A.getFullYear()).slice(2):''}–${f(B)}${y?'.'+String(B.getFullYear()).slice(2):''}`}
 /* Vektskiver hjemme: antall av hver vekt */
 /* Manualer: hvilke vekter som finnes på stedet. st.dbw = {sted:{vekt i kg:1 (én) eller 2 (par)}} */
@@ -4118,7 +4126,7 @@ const PHIL=[
  ['baer','Fokus følger med videre','Tar korttidsplaner med annet fokus minst 40 % av en fase, tas fasens fokus med inn i neste fase.','Egen regel, laget så målene dine ikke faller ut.',[]],
  ['utstyr','Bruk utstyret på stedet','Der det finnes utstyr, bruker annenhver hovedøvelse det. Av betyr fritt valg blant alt du kan gjøre.','Gjør det lettere å øke belastningen. Strikk og kroppsvekt virker også godt.',['acsm']]];
 const srcL=k=>k.map(x=>`<a href="${SRC[x][1]}" target="_blank" rel="noopener">${SRC[x][0]}</a>`).join(', ');
-/* ---------- Lag økt selv (nederst under Lag økt/plan → Én økt) ----------
+/* ---------- Lag økt selv (Bibliotek → Økter → Lag økt → Lag økta selv) ----------
    st.mb = utkastet {n, edit, B:[{p:'o'|'h'|'a', r runder, it:[{id,v,u:'s'|'min'|'rep',sd,kg}]}]}.
    Lagres som vanlig økt med man:1: øvelsene byttes aldri ut. Pause er en egen linje ('pause').
    st.own = egne øvelser [{id:'egen-…',n,d}]. De ligger i EX, men ikke i EXL, så appen velger dem aldri selv. */
@@ -4190,9 +4198,9 @@ function swSave(){const w=ui.sw,s=getS(w.sid);if(!s||!Object.keys(w.m).length)re
   ui.le=null;swClose();save();renderSessions();renderToast()}
 /* Misliker brukeren en øvelse etterpå, kan appen bytte den ut igjen */
 function unKeep(id){for(const s of st.saved)if(s.keep)s.keep=s.keep.filter(x=>x!==id)}
-function renderMB(){const el=$('mb');if(!el)return;el.hidden=ui.pmode!=='okt';if(el.hidden){el.innerHTML='';return}
+function renderMB(){const el=$('mb');if(!el)return;el.hidden=ui.olag!=='selv';if(ui.olag)olShow();if(el.hidden){el.innerHTML='';return}
   const m=mbD(),N=mbN(m),o=ui.mbo&&getS(ui.mbo),op=o&&plan(o,o.loc);
-  el.innerHTML=`<h3 class="mbh">Lag økt selv</h3><div class="card" style="padding:16px"><p class="small" style="margin:0 0 12px">Velg øvelser og pauser i den rekkefølgen du vil. Appen bytter ikke ut noe i økter du lager selv, unntatt indiskré øvelser når økta er diskré.</p>${dkSw(!!m.dk,'mb',m.dk?'Indiskré øvelser byttes ut når økta vises og startes.':'Bytter ut øvelser du har merket som indiskré.')}
+  el.innerHTML=`${m.edit?'':'<button class="olb" data-ol="app">La appen sette sammen økta</button>'}<div class="card" style="padding:16px"><p class="small" style="margin:0 0 12px">Velg øvelser og pauser i den rekkefølgen du vil. Appen bytter ikke ut noe i økter du lager selv, unntatt indiskré øvelser når økta er diskré.</p>${dkSw(!!m.dk,'mb',m.dk?'Indiskré øvelser byttes ut når økta vises og startes.':'Bytter ut øvelser du har merket som indiskré.')}
   ${m.B.map((b,i)=>`<div class="mbb"><div class="mbbh"><select data-mbv="p|${i}|0" aria-label="Del av økta">${Object.entries(MBP).map(([k,t])=>`<option value="${k}"${b.p===k?' selected':''}>${t}</option>`).join('')}</select>${b.p==='h'?`<span class="mbr"><button data-mb="r-|${i}" aria-label="Færre runder"${b.r>1?'':' disabled'}>−</button><b>${b.r} ${b.r===1?'runde':'runder'}</b><button data-mb="r+|${i}" aria-label="Flere runder"${b.r<20?'':' disabled'}>+</button></span>`:''}${m.B.length>1?`<button class="linkish" data-mb="rb|${i}">Fjern delen</button>`:''}</div>
    ${b.it.length?`<ol class="mbol">${b.it.map((x,j)=>mbRow(x,i,j,b.it.length)).join('')}</ol>`:'<p class="empty">Ingen øvelser ennå.</p>'}
    ${ui.mbp&&ui.mbp.at!=='sw'&&ui.mbp.b===i&&ui.mbp.r===undefined?mbPick():`<div class="mba"><button data-mb="open|${i}">+ Legg til øvelser</button><button data-mb="ps|${i}">+ Pause</button></div>`}</div>`).join('')}
@@ -4208,7 +4216,7 @@ function mbSave(){const m=mbD();if(!mbN(m)){ui.mbM='Legg til minst én øvelse f
   const own={};m.B.forEach(b=>b.it.forEach(x=>{if(EX[x.id].k==='egen')own[x.id]={n:EX[x.id].n,d:EX[x.id].d}}));const mn=mbMin(m),old=m.edit&&st.saved.find(s=>s.id===m.edit);
   const s={id:old?old.id:'mine-'+Date.now(),n:m.n.trim()||(old?old.n:nextName()),t:'Egen økt · '+LN(l),min:mn,kind:l==='basseng'?'basseng':'land',man:1,mine:true,date:new Date().toLocaleDateString('nb-NO'),loc:l,fs:mbFs(m),...(m.dk?{dk:1}:{}),...(Object.keys(own).length?{own}:{}),b:m.B.filter(b=>b.it.length).map(b=>[b.p==='o'?'Oppvarming':b.p==='a'?'Avslutning':b.r>1?b.r+' runder':'Hoveddel',b.it.map(x=>[x.id,mbDose(x)])]),mbB:JSON.parse(JSON.stringify(m.B.filter(b=>b.it.length)))};
   if(old)st.saved[st.saved.indexOf(old)]=s;else st.saved.push(s);st.mb=mbNew();ui.mbo=s.id;ui.mbp=null;ui.mbM='';ui.open['m-'+s.id]=true;save();renderMB();$('mb').querySelector('.note')?.scrollIntoView({block:'center'})}
-function mbEdit(id){const s=getS(id);if(!s||!s.mbB)return;s.mbB.forEach(b=>b.it.forEach(x=>{if(!EX[x.id]&&s.own&&s.own[x.id])EX[x.id]=ownEx(x.id,s.own[x.id])}));st.mb={n:s.n,edit:id,B:JSON.parse(JSON.stringify(s.mbB)),...(s.dk?{dk:1}:{})};ui.mbo=null;ui.mbp=null;ui.mbM='';ui.pmode='okt';ui.pmU=true;ui.edit=null;save();setTab('plan');setPSub('lag');renderPlanner();$('mb').scrollIntoView({block:'start'})}
+function mbEdit(id){const s=getS(id);if(!s||!s.mbB)return;s.mbB.forEach(b=>b.it.forEach(x=>{if(!EX[x.id]&&s.own&&s.own[x.id])EX[x.id]=ownEx(x.id,s.own[x.id])}));st.mb={n:s.n,edit:id,B:JSON.parse(JSON.stringify(s.mbB)),...(s.dk?{dk:1}:{})};ui.mbo=null;ui.mbp=null;ui.mbM='';save();olOpen('selv')}
 function ownSave(at){const n=$('ow-n').value.trim(),d=$('ow-d').value.trim(),o=ui.ow;if(!n){ui.ow={...o,n,d};ui.owM='Skriv et navn.';return false}
   st.own=st.own||[];let id=o.id;if(id){const x=st.own.find(y=>y.id===id);if(x){x.n=n;x.d=d}}else{id='egen-'+Date.now().toString(36);st.own.push({id,n,d})}
   regOwn();st.saved.forEach(s=>{if(s.own&&s.own[id])s.own[id]={n,d}});ui.ow=null;ui.owM='';if(at==='mb'&&ui.mbp&&ui.mbp.at==='sw')swPick(id);else if(at==='mb'&&ui.mbp&&ui.mbp.r!==undefined)mbSwap(id);else if(at==='mb'&&ui.mbp){mbD().B[ui.mbp.b].it.push(mbItem(id));ui.mbp.last=id}save();return true}
@@ -4217,7 +4225,7 @@ function mbSwap(id){const{b,r}=ui.mbp,I=mbD().B[b].it;if(I[r])I[r]=swItem(id,mbD
 function mbClick(t){let b;
   if(b=t.closest('[data-ow]')){const[k,v]=b.dataset.ow.split('|'),v0=ui.mbp&&ui.mbp.at==='sw'&&b.closest('.swl')?'sw':'',row0=v0&&`[data-swr="${ui.mbp.r}"]`;if(k==='new'){ui.ow={at:v,id:'',n:'',d:''};ui.owM=''}else if(k==='ed'){const o=(st.own||[]).find(x=>x.id===v);if(o)ui.ow={at:'lib',...o}}else if(k==='save')ownSave(v);else{ui.ow=null;ui.owM=''}
     if(v0==='sw'){swRender(ui.mbp?`[data-swr="${ui.mbp.r}"]`:row0);if(ui.ow)$('ow-n')?.focus({preventScroll:true});return true}
-    if(ui.tab==='plan')renderMB();else renderOwn();if(ui.ow)$('ow-n')?.focus({preventScroll:true});return true}
+    if(ui.tab==='ovelser')renderOwn();else renderMB();if(ui.ow)$('ow-n')?.focus({preventScroll:true});return true}
   if(!(b=t.closest('[data-mb]')))return false;const[k,x,y]=b.dataset.mb.split('|'),m=mbD(),B=m.B[+x];ui.mbM='';let foc='';
   if((k==='open'||k==='swap')&&ui.sw){/* bare én øvelsesvelger om gangen, ellers går søket til den som er skjult */swClose();if(ui.pe){ui.pe=null;sedRender()}if(ui.le){ui.le=null;renderSessions()}}
   if(k==='open'||k==='swap'){ui.mbp={b:+x,q:'',c:'',eq:false,...(k==='swap'?{r:+y}:{})};ui.ow=null;foc='#mb-q'}else if(k==='close'){ui.mbp=null;ui.ow=null}
@@ -4226,7 +4234,7 @@ function mbClick(t){let b;
   else if(k==='up'||k==='dn'){const i=+y,j=i+(k==='up'?-1:1);if(B.it[j]){[B.it[i],B.it[j]]=[B.it[j],B.it[i]];foc=`[data-mb="${k}|${x}|${j}"]`}}
   else if(k==='r+'||k==='r-'){B.r=clamp(B.r+(k==='r+'?1:-1),1,20);foc=`[data-mb="${k}|${x}"]`}
   else if(k==='nb'){m.B.push({p:m.B.some(b=>b.p==='o')?'a':'o',r:1,it:[]});if(m.B[m.B.length-1].p==='o')m.B.unshift(m.B.pop());ui.mbp=null}
-  else if(k==='rb'){m.B.splice(+x,1);ui.mbp=null}else if(k==='reset'){st.mb=mbNew();ui.mbp=null;ui.mbo=null}else if(k==='save'){mbSave();return true}
+  else if(k==='rb'){m.B.splice(+x,1);ui.mbp=null}else if(k==='reset'){const e=st.mb.edit;st.mb=mbNew();ui.mbp=null;ui.mbo=null;if(e){save();olClose();return true}}else if(k==='save'){mbSave();return true}
   if(['rm','up','dn','rb','nb'].includes(k)&&ui.mbp&&ui.mbp.r!==undefined)ui.mbp=null;save();const s=k==='add'&&ui.mbp?$('mb-hits').querySelector('.mbl').scrollTop:0,pos=k==='add'?b.getBoundingClientRect().top:0;renderMB();
   if(k==='add'&&ui.mbp){const n=$('mb').querySelector(foc),l=$('mb-hits').querySelector('.mbl');if(l)l.scrollTop=s;if(n)scrollBy(0,n.getBoundingClientRect().top-pos)}
   if(foc)$('mb').querySelector(foc)?.focus({preventScroll:true});return true}
@@ -4425,7 +4433,7 @@ document.addEventListener('click',e=>{
   const r=t.closest('[data-rate]');
   if(r&&r.classList.contains('hold'))return;
   if(r){const id=r.dataset.rate,v=+r.dataset.v;if(v===0)delete st.r[id];else st.r[id]=v;if(v===-1)unKeep(id);save();
-    if(ui.tab==='okter')renderSessions();else if(ui.tab==='plan')renderPlanner();else renderLib();return}
+    if(ui.tab==='okter'){renderSessions();olRe()}else if(ui.tab==='plan')renderPlanner();else renderLib();return}
   if(setClick(t))return;
   const th=t.closest('[data-theme]');if(th&&th.closest('#theme')){st.theme=th.dataset.theme;save();applyTheme();return}
   const fo=t.closest('[data-fopen]');if(fo){ui.fopen=ui.fopen===fo.dataset.fopen?null:fo.dataset.fopen;renderSessions();return}
@@ -4468,8 +4476,8 @@ document.addEventListener('click',e=>{
   const ph=t.closest('[data-phil],[data-philreset]');if(ph){const k=ph.dataset.phil;if(k){st.phil={...(st.phil||{})};if(phOn(k))st.phil[k]=false;else delete st.phil[k]}else st.phil={};save();autoRevise();renderPhil();if(k)document.querySelector(`[data-phil="${k}"]`)?.focus({preventScroll:true});return}
   const tl=t.closest('[data-ptl]');if(tl){const id=tl.dataset.ptl,f=tl.dataset.ptf,H=ui.php||(ui.php={}),op=ui.open['plan-'+id]&&ui.ptl===id,ny=f!=null&&+f!==H[id],o=!op||ny;if(ny){H[id]=+f;renderPlans()}plTog(id,o);if(o)plTop(document.querySelector(`#plan-list [data-key="plan-${CSS.escape(id)}"]`),1);return}
   const ps=t.closest('[data-psub]');if(ps){const k=ps.dataset.psub;if(k==='lag'&&!ui.edit&&ui.psub!=='lag'){const m=defMode();if(m!==ui.pmode){ui.pmode=m;renderPlanner()}}subSwap(()=>setPSub(k));return}
-  const bs=t.closest('[data-bsub]');if(bs){subSwap(()=>setTab(bs.dataset.bsub));return}
-  const gt=t.closest('[data-goto]');if(gt){setTab(gt.dataset.goto);return}
+  const bs=t.closest('[data-bsub]');if(bs){if(bs.dataset.bsub==='okter'&&ui.tab==='okter'&&ui.olag){olClose();return}subSwap(()=>setTab(bs.dataset.bsub));return}
+  const gt=t.closest('[data-goto]');if(gt){if(gt.dataset.goto==='okter'&&ui.olag){olClose();return}setTab(gt.dataset.goto);return}
   const pm=t.closest('[data-pmode]');if(pm){if(ui.edit&&pm.dataset.pmode!==ui.pmode){ui.edit=null;pfRes()}ui.pmode=pm.dataset.pmode;ui.pmU=true;renderPlanner();return}
   const pht=t.closest('[data-phase]');if(pht){const[id,i]=pht.dataset.phase.split('|');const H=ui.php||(ui.php={}),ny=id==='ny',off=ny&&H[id]===+i;if(off)delete H[id];else H[id]=+i;if(ny)renderForm();else renderPlans();tlxFix();document.querySelector(`[data-phase="${CSS.escape(id)}|${i}"]`)?.focus({preventScroll:true});
     if(ny&&!off)document.querySelector(`[data-ph="${CSS.escape(id)}|${i}"]`)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'});return}
@@ -4792,7 +4800,7 @@ let holdT=null,holdB=null,holdLock=false;
 let tipT=null,tipB=null;
 function tipOff(){clearTimeout(tipT);if(tipB){tipB.innerHTML=tipB.dataset.txt;tipB.classList.remove('tip');tipB=null}}
 function holdStart(b){holdEnd();tipOff();holdB=b;b.dataset.txt=b.innerHTML;/* Knappen utvider seg til «Hold inne i 3 s» med en gang og beholder størrelsen til den slippes (tip), så den aldri krymper mens den holdes. */{const q=b.getBoundingClientRect();b.style.minWidth=q.width+'px';b.style.minHeight=q.height+'px'}if(b.dataset.del||b.classList.contains('thb')){b.textContent='Hold inne i 3 s';b.classList.add('tip')}else if(b.textContent.trim())b.textContent='Hold …';void b.offsetWidth;b.classList.add('go');
-  holdT=setTimeout(()=>{const id=b.dataset.rate;holdT=null;holdB=null;holdLock=true;if(b.dataset.del){const[k,...r]=b.dataset.del.split('|');doDel(k,r.join('|'));return}st.r[id]=-1;unKeep(id);save();if(ui.tab==='okter')renderSessions();else if(ui.tab==='plan')renderPlanner();else renderLib()},3000)}
+  holdT=setTimeout(()=>{const id=b.dataset.rate;holdT=null;holdB=null;holdLock=true;if(b.dataset.del){const[k,...r]=b.dataset.del.split('|');doDel(k,r.join('|'));return}st.r[id]=-1;unKeep(id);save();if(ui.tab==='okter'){renderSessions();olRe()}else if(ui.tab==='plan')renderPlanner();else renderLib()},3000)}
 function holdEnd(){if(holdT){clearTimeout(holdT);holdT=null}if(holdB){const b=holdB;holdB=null;b.classList.remove('go');if(b.dataset.del||b.classList.contains('thb')){/* for kort trykk: si hvordan */b.textContent='Hold inne i 3 s';b.classList.add('tip');tipB=b;tipT=setTimeout(tipOff,1600)}else if(b.dataset.txt)b.innerHTML=b.dataset.txt}}
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.hold');if(b&&e.button===0){e.preventDefault();if(holdB!==b){holdLock=false;holdStart(b)}}});
 document.addEventListener('pointerup',holdEnd);
