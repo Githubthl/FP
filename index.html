@@ -205,7 +205,7 @@ section[data-p]{display:none}section[data-p].on{display:block}
 .askf{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}.askf textarea{min-height:48px;max-height:160px;resize:none;border-radius:12px;line-height:1.4;field-sizing:content}.askf button{min-height:48px;margin:0}.askw{position:relative;min-width:0}.askw textarea{display:block;width:100%;margin:0;padding-right:48px;box-sizing:border-box}.askb{position:absolute;right:2px;bottom:2px;width:44px;min-height:44px!important;padding:0;border:0;background:transparent;display:grid;place-items:center}.askb[aria-expanded=true] .chv{transform:rotate(180deg)}.askx{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 4px);background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18);overflow:hidden}.askx[hidden]{display:none}.askx button{display:block;width:100%;margin:0;min-height:48px;padding:8px 14px;text-align:left;font-size:15px;font-weight:400;border:0;border-radius:0;background:transparent}.askx button+button{border-top:1px solid var(--line)}
 .chq{margin:0 0 8px;padding:9px 12px;border-radius:12px;background:var(--bg);font-size:15px;line-height:1.4;overflow-wrap:anywhere}.cha{margin:0 0 10px;font-size:16px;line-height:1.5;overflow-wrap:anywhere}.chf{display:grid;gap:8px;margin:0 0 12px}.chf button{margin:0;min-height:48px;text-align:left}.chf .done{color:var(--ok);font-weight:600;font-size:15px}.ask details{margin:0 0 12px}.ask summary{font-size:14px;color:var(--mute);cursor:pointer;padding:6px 0}
 .spq p{margin:0 0 10px}.spq .qq{font-size:17px;font-weight:600;line-height:1.4}.spq textarea{margin:0 0 10px;min-height:48px;field-sizing:content}.spq .sph{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute);margin:0 0 6px}
-.wkh{margin:22px 0 4px;font-size:18px}
+#s-week .wkh{margin:0 0 4px;font-size:16px;line-height:1.3;min-height:0}#s-week .wkh+.day{border-top:0}#s-week .wkh+.wsrc{border-top:0;padding-top:0}
 .tod{border-top:5px solid var(--ink);padding:14px 16px 16px;margin:0 0 14px}.todh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.todh h3{margin:0;font-size:24px}.todh span{color:var(--mute);font-size:15px}
 .tod .day{display:block;border:0;padding:6px 0 0;background:transparent}.tod .day .dd{display:none}.tod .day:has(.dayx){margin-top:8px;padding:8px 8px 14px 4px}.tod .dayx{margin-top:12px}.tod .wsrc{display:none}
 .todw{margin:10px 0 0;font-size:16px;line-height:1.5}.tods{margin:6px 0 0;font-size:14px;color:var(--mute)}.todg{width:100%;min-height:54px;margin-top:14px;font-size:18px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px}.todg svg{width:20px;height:20px;fill:currentColor}
@@ -249,7 +249,6 @@ section[data-p]{display:none}section[data-p].on{display:block}
   <div id="s-busy"></div>
   <div id="s-spm"></div>
   <div id="s-mt"></div>
-  <h3 class="wkh" id="s-week-h">Dagene som kommer</h3>
   <div class="card" id="s-week"></div>
   <p class="wkx" id="s-week-x"><button class="linkish" data-gdo="okt">Hent økt fra Garmin</button><button class="linkish" data-gdo="kal">Legg øktene i kalenderen</button><button class="linkish" data-hx="vis">Gjennomførte økter</button></p>
   <p id="s-week-new" hidden><button class="btn-acc" data-psub="lag">Lag plan</button></p>
@@ -2477,7 +2476,7 @@ function renderWeek(){
   if(used.length===1)h=h.replace(/<div class="wsrc">[^<]*<\/div>/,'');
   /* Hvilken plan dagene bygger på, og forklaringen av Claude-rammen, står nederst i kortet */const lead=used.length>1?'':real.length?'Basert på '+(real.length===1?real[0]:real.slice(0,-1).join(', ')+' og '+real[real.length-1]):goalAreas().length?'Ingen plan ennå. Forslagene bygger på målene dine.':'Ingen plan ennå.';
   {const a=document.activeElement,q=a&&a.dataset&&a.dataset.csi;$('s-busy').innerHTML=dbDone?effHTML()+csHTML()+busyHTML():'';if(q){const y=document.querySelector(`[data-csi="${CSS.escape(q)}"]`);y&&y.focus({preventScroll:true})}}renderMt();if(ui.psub==='hist'&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#hx-list')))renderHx();
-  $('s-today').innerHTML=dbDone?tod:'';if(dbDone){renderUk();renderAsk();renderSpm()}$('s-week').innerHTML=h+(lead?`<p class="wkl" id="s-week-lead">${esc(lead)}</p>`:'')+(dbDone?aiLeg():'');$('s-week-new').hidden=st.plans.length>0;{const tom=!st.plans.length&&!goalAreas().length;for(const k of['s-week','s-week-h'])$(k).hidden=tom}
+  $('s-today').innerHTML=dbDone?tod:'';if(dbDone){renderUk();renderAsk();renderSpm()}$('s-week').innerHTML='<h3 class="wkh" id="s-week-h">Dagene som kommer</h3>'+h+(lead?`<p class="wkl" id="s-week-lead">${esc(lead)}</p>`:'')+(dbDone?aiLeg():'');$('s-week-new').hidden=st.plans.length>0;{const tom=!st.plans.length&&!goalAreas().length;$('s-week').hidden=tom}
 }
 const pEnd=p=>p.type==='kort'?p.days[p.days.length-1].d:p.phases[p.phases.length-1].e;
 function editPlan(id){
