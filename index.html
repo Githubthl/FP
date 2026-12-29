@@ -2328,6 +2328,14 @@ function catchUp(){const today=ymd(new Date()),p=winnerAt(today);if(!p)return;co
         let s=st.saved.find(y=>y.plan===p.id&&y.min===MINI&&y.loc===l&&(y.ar||[]).join()===k&&!sDis(y.id));if(!s){s=buildGen(l,MINI,[AR[k][1]],{plan:true,ar:[k]});s.id=p.id+'-cu'+Date.now().toString(36)+k;s.slot='Innhenting '+k+' '+l;s.n=slotName(p.id,s.slot);s.plan=p.id;s.mine=true;s.loc=l;st.saved.push(s)}
         N[c[0]]={...(N[c[0]]||{}),[c[1]]:s.id}}}}
   p.cu=N;if(JSON.stringify(N)!==old){gcPlanSessions();save();const X=st.saved.filter(x=>x.plan===p.id&&String(x.id).includes('-cu')&&!x.ai&&!coBusy(x.id)),C=coSt();if(X.length&&coOn()&&C.auto!==false&&C.cu!==today){C.cu=today;for(const l of uq(X.map(x=>x.loc))){const Y=X.filter(x=>x.loc===l);setTimeout(()=>coOne(Y.map(x=>x.id),l,uq(Y.flatMap(x=>x.ar||[])),null,{p,info:`Korte økter for å hente inn områder som har fått lite trening siste uke: ${Y.map((x,i)=>`okt${i+1}: ${arName(x.ar)}`).join('; ')}.`}),0)}}}}
+/* Peker en plan på økter som ikke finnes, lages de dagene på nytt. Resten av planen røres ikke. Var planen vurdert, kan Claude lage øktene etterpå (hull). */
+function helPlan(){const T=ymd(new Date()),bort=i=>!getS(i);let n=0;const V=(p,K)=>{for(const k of K)for(const[t,o]of Object.entries(p[k]||{})){if(k==='mv'){if(bort(o)){delete p[k][t];n++}continue}for(const j of Object.keys(o))if(bort(o[j])){delete o[j];n++}if(!Object.keys(o).length)delete p[k][t]}};
+  for(const p of st.plans){V(p,['ov','cu','mv']);const hull=new Set();
+    if(p.type==='kort'){const ok=d=>d.d>=T&&!(d.d===T&&((p.done||{})[T]||(p.log||{})[T]))&&d.it.some(bort),X=p.days.filter(ok);if(!X.length)continue;n++;
+      if(p.opt){const a=X[0].d,{days,made}=shortCore({...p.opt,start:a,days:nDays(a,pEnd(p))},p.id),M=new Map(days.map(d=>[d.d,d])),u=new Set();for(const d of X){const y=M.get(d.d),k=d.it.filter(i=>!bort(i));d.it=y&&y.it.length?[...y.it]:k;d.r=!d.it.length;d.it.forEach(i=>u.add(i));hull.add((pd(d.d).getDay()+6)%7)}st.saved.push(...made.filter(s=>u.has(s.id)))}else for(const d of X){d.it=d.it.filter(i=>!bort(i));d.r=!d.it.length}}
+    else{const nu=p.phases.find(h=>T>=h.s&&T<=h.e);for(const h of p.phases){if(h.e<T)continue;for(const k of['ss','sh'])if(cArr(h[k]).some(bort)){delete h[k];delete h[k+'k'];n++}for(const w of Object.keys(h.wd||{}))if(bort(h.wd[w])){delete h.wd[w];n++;if(h===nu)hull.add(+w)}}}
+    if(p.ai&&hull.size&&p.mode!=='lock'){const W=coWk(p),H=uq([...cArr(p.ai.hull),...hull]).filter(w=>W[w]);if(H.length){p.ai.hull=H;p.ai.av=W.filter(Boolean).length;p.ai.n=Math.max(0,p.ai.av-H.length)}}}
+  return n}
 /* Kortene øverst i Ukeplan */
 /* Hvordan føltes økta? Lagres som e i loggen (1 lett, 2 passe, 3 tung, 0 hoppet over) og brukes av Claude. */
 function effHTML(){const L=[];for(let i=0;i<=2;i++){const t=ymd(addD(new Date(),-i));for(const p of st.plans)for(const[j,x]of Object.entries((p.log||{})[t]||{}))if(ciNew(x))L.push([p,t,j,x])}
@@ -2550,7 +2558,7 @@ function feilN(n,e){console.error(n,e);const m=String(e&&e.message||e).replace(/
 const trygg=(n,f)=>{try{const v=f();return v===undefined?'':v}catch(e){feilN(n,e);return''}};
 const feilHTML=()=>feilL.size?`<div class="card adc" id="s-feil"><h3>En del av siden kunne ikke vises</h3><p>Resten virker som vanlig. Send denne koden til den som lager appen, så blir det rettet:</p><p><b>${[...feilL].map(esc).join('<br>')}</b></p></div>`:'';
 function renderWeek(){feilL.clear();
-  curScope='w';const today=ymd(new Date());if(dbDone){const n=st.plans.filter(p=>!p.from).length;st.plans.forEach(pFrom);const c=trygg('oppgjør',settle);trygg('innhenting',catchUp);if(c||n||stFut())save()}let h='',tod='',last=null;const used=[];const once=t=>{const n=t.split(' · ')[0];if(!used.includes(n))used.push(n);if(t===last)return'';last=t;return t};
+  curScope='w';const today=ymd(new Date());if(dbDone){const n=st.plans.filter(p=>!p.from).length;st.plans.forEach(pFrom);const hl=trygg('økter som mangler',helPlan);const c=trygg('oppgjør',settle);trygg('innhenting',catchUp);if(c||n||hl||stFut())save()}let h='',tod='',last=null;const used=[];const once=t=>{const n=t.split(' · ')[0];if(!used.includes(n))used.push(n);if(t===last)return'';last=t;return t};
   for(let i=0;i<7;i++)try{
     const d=addD(new Date(),i),t=ymd(d);
     const wn=winnerAt(t),kp=wn&&wn.type==='kort'?wn:null;
@@ -5000,13 +5008,16 @@ function koMrg(b,l,r,lw){const J=offJ,jl=J(l),jr=J(r);if(jl===jr)return l;const 
     const[sl,sr,sb]=[l,r,B].map(a=>new Set(a.map(J)));return[...r.filter(x=>sl.has(J(x))||!sb.has(J(x))),...l.filter(x=>!sr.has(J(x))&&!sb.has(J(x)))]}
   if(l===undefined||r===undefined)return l===undefined?r:l;/* slettet ett sted, endret et annet: endringen beholdes */
   return lw?l:r}
+/* Planen kan komme fra den ene enheten mens øktene den bruker, er byttet ut på den andre. Da hentes øktene tilbake dit de finnes. */
+function plIds(s){const u=new Set(),V=o=>Object.values(o||{}).forEach(x=>u.add(x));for(const p of cArr(s.plans)){for(const o of Object.values(p.ov||{}))V(o);for(const o of Object.values(p.cu||{}))V(o);V(p.mv);if(p.type==='kort')cArr(p.days).forEach(d=>cArr(d.it).forEach(i=>u.add(i)));else cArr(p.phases).forEach(h=>{cArr(h.ss).forEach(i=>u.add(i));cArr(h.sh).forEach(i=>u.add(i));V(h.wd)})}cArr((s.fri||{}).days).forEach(d=>cArr(d.it).forEach(i=>u.add(i)));for(const o of Object.values((s.fri||{}).ov||{}))V(o);return u}
+function koHel(m,K){const h=new Set(cArr(m.saved).map(s=>s.id)),N=[];for(const i of plIds(m)){if(h.has(i))continue;for(const k of K){const s=k&&cArr(k.saved).find(x=>x.id===i);if(s){N.push(s);h.add(i);break}}}return N.length?{...m,saved:[...cArr(m.saved),...N]}:m}
 /* --- Synkronisering --- */
 const koOpptatt=()=>{const a=document.activeElement;return!!R||ui.nUse||a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=='checkbox'&&a.type!=='range'||document.querySelector('.gob.drg')};
 function koSkitn(){if(!koPa())return;koEndr=Date.now();clearTimeout(koT);koT=setTimeout(koSynk,5e3)}
 const koRen=()=>JSON.parse(JSON.stringify(st)),koBase=v=>{if(v===undefined){try{return JSON.parse(offGet(KOB)||'null')}catch(e){return null}}offSet(KOB,v?JSON.stringify(v):null)};
 async function koSynk(){if(!koPa()||!dbDone||koVelg)return;if(koRun){koIgjen=true;return}clearTimeout(koT);koRun=true;let ok=false;try{for(let n=0;n<4;n++){const f=await koLes('synk/data.txt');let r=null;if(f)try{r=await gjUnlock(gjB(ko.k),gjB(f.x))}catch(e){throw'Dataene i området kan ikke åpnes med nøkkelen på denne enheten. Koble til på nytt med koblingskoden.'}
       const b=koBase(),l=koRen();let m=l;if(r){if(!r.st||r.st.v!==1)throw'Dataene i området kunne ikke leses.';if(!b&&!koTom()&&offH(r.st)!==offH(l)){koVelg={st:r.st,at:r.at};koTegn();return}
-        m=!b?r.st:koMrg(b,l,r.st,koEndr>Date.parse(r.at));if(offH(m)!==offH(l)){if(koOpptatt()){koT=setTimeout(koSynk,15e3);return}if(offH(koRen())!==offH(l))continue;koBruk(m);m=koRen()}
+        m=!b?r.st:koHel(koMrg(b,l,r.st,koEndr>Date.parse(r.at)),[l,r.st,b]);if(offH(m)!==offH(l)){if(koOpptatt()){koT=setTimeout(koSynk,15e3);return}if(offH(koRen())!==offH(l))continue;koBruk(m);m=koRen()}
         if(offH(m)===offH(r.st)){koBase(m);ok=true;break}}
       try{await koSkriv('synk/data.txt',b64(await gjLock(gjB(ko.k),{v:1,at:new Date().toISOString(),d:ko.d,st:m})),f&&f.sha);koBase(m);ok=true;break}catch(e){if(e&&(e.s===409||e.s===422)){await new Promise(q=>setTimeout(q,400*(n+1)));continue}throw e}}
     if(ok){koSist=Date.now();koFeil='';status('Alt er lagret på enheten og synkronisert.','ok')}}
