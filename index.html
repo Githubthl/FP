@@ -873,7 +873,7 @@ const X=[
 ['fwdlunge','Utfall framover','Forward lunge','bein','','','Stå i hoftebredde. Ta et langt steg fram og senk til begge knærne er i ca. 90° og bakre kne er like over gulvet. Skyv tilbake. Annenhver side.','0dcsmwiSny8','utfall'],
 ['walklunge','Gående utfall','Walking lunge','bein','','','Ta lange steg framover med føttene i hoftebredde. Senk til begge knærne er i ca. 90°, reis deg og gå rett inn i neste steg. Rett overkropp.','','utfall'],
 ['sidelunge','Sideutfall','Side lunge','bein','','','Ta et langt steg ut til siden med tærne fram. Sett hofta bak og ned på det beinet, mens det andre er strakt. Skyv tilbake.','','utfall'],
-['bulgarsk','Bulgarsk utfall','Bulgarian split squat','bein','benk','','Bakre vrist på benken og fremre fot ca. 60–70 cm foran. Senk rett ned til fremre lår er omtrent vannrett, og press opp gjennom hele foten.','DeCnHqrN22U','utfall'],
+['bulgarsk','Bulgarsk utfall','Bulgarian split squat','bein','benk','','Bakre vrist på benken. Sett fremre fot så langt fram at kneet er omtrent 90° nederst, og ikke går langt foran tærne. Senk rett ned til fremre lår er omtrent vannrett, og press opp gjennom hele foten.','DeCnHqrN22U','utfall'],
 ['stepup','Step-ups med manualer','Step-up','bein','step db','','Kassen skal ikke være høyere enn at kneet er i ca. 90°. Hele foten på kassen, reis deg til beinet er strakt, og senk rolig. Ikke dytt fra med det bakre beinet. Bytt bein.','','utfall'],
 ['trap','Markløft med trap bar','Hex bar deadlift','bein','trap','rygg','Stå midt i stanga med føttene i hoftebredde. Bøy hofter og knær, ta tak i håndtakene med strake armer, og hold ryggen rett. Reis deg ved å strekke knær og hofter samtidig. Senk rolig.','u0XL46Cnzm8','hoftebøy'],
 ['rdl','Rumensk markløft med manualer','Romanian deadlift','bein','db','rygg','Stå i hoftebredde med lett bøyde knær. Skyv hofta bak og la manualene følge lårene ned til midt på leggen, eller til det strammer bak på låret. Rett rygg. Reis deg.','7j-2w4-P14I','hoftebøy'],
@@ -1089,7 +1089,7 @@ const hd=window.claude?.hot?.data;if(hd&&hd.ui)ui=Object.assign(ui,hd.ui);
 window.claude?.hot?.snapshot?.(()=>({ui}));
 
 /* ---------- Lagring ---------- */
-const VER=202612291909;/* settes av nettbygget */
+const VER=202612292132;/* settes av nettbygget */
 let db=null,loaded=false,saveT=null,dbDone=false,dlNS=null,myRef=null,isOwn=!LOCAL&&!window.claude?.use,booting=!LOCAL&&!!window.claude?.use;
 /* Lagringssymbol: grønt med hake når alt er lagret, rødt med utropstegn når noe ikke er det, grått mens data hentes */
 const CLOUD='<path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96 6 6 0 0 1 11.6 1.03A4 4 0 0 1 17.5 18.5z"/>';
@@ -1861,6 +1861,8 @@ function buildGen(l,dur,f,o={}){
   const wpool=pool?ok.filter(x=>x.g==='v-gang'):ok.filter(x=>x.k==='oppvarming'||x.g==='gang'||(x.g==='puls'&&!x.x.length));
   const cpool=pool?ok.filter(x=>x.g==='v-mob'):ok.filter(x=>x.k==='mobilitet');
   for(let i=0;i<(long?3:2);i++){const a=pick(wpool,used);if(a)wu.push(a);const b=pick(cpool,used);if(b)cd.push(b)}
+  /* Apparat i oppvarmingen: hele oppvarmingen når det er tid til minst 3 minutter, ellers uten */
+  {const a=wu.find(apE);if(a){if(dur>=30)wu.splice(0,wu.length,a);else{const r=wu.filter(e=>!apE(e)),x=pick(wpool.filter(e=>!apE(e)),used);wu.splice(0,wu.length,...r,...(x&&!r.includes(x)?[x]:[]));if(!wu.length)wu.push(a)}}}
   /* «Nedvarming med innhold»: aldri rolig gange alene, men litt gange med høye kneløft, armstrekk og mobilitet */
   if(I.mix){const has=id=>ok.find(e=>e.id===id),u=pool?['v-gange','v-armstrekk'].map(has).filter(Boolean):[],r=cd.filter(e=>!u.includes(e));cd.length=0;cd.push(...u,...r);const n=pool?4:3;while(cd.length<n){const q=pick(cpool.filter(e=>!cd.includes(e)),used);if(!q||cd.includes(q))break;cd.push(q)}}
   if(ar.length&&RUNA.includes(ar[0])&&dur>=30&&!pool){const q=buildRun(l,dur,ar[0],all,5,5);
@@ -1871,7 +1873,7 @@ function buildGen(l,dur,f,o={}){
   const cdD=e=>TDS.has(e.id)&&SDH.has(e.id)&&phOn('toy')?'45 s per side':I.cd||I.mix?mmss(cdMin*60/cd.length):long?'80 s':'60 s',cdK=[...cd];while(cdK.length>1&&cdK.reduce((a,e)=>a+itSec(cdD(e))+10,0)>cdMin*60*1.35)cdK.pop();
   const dose=e=>timed(e)?`${work} s`:(e.g==='utfall'||e.id==='dbrow'?clamp((LV==='ny'?8:10)+I.reps,4,18)+' per side':e.id==='pull'||e.id==='chinup'?String(clamp(5+Math.trunc(I.reps/2),2,9)):o.heavy&&!syRo()&&LV!=='ny'&&!e.x.some(hurt)&&e.eq.some(q=>LOADED.includes(q))?'8 tungt':String((LV==='ny'?10:12)+I.reps));
   return{id:'gen',n:'Ny økt',fs:[...fs],...(ar.length?{ar}:{}),t:`${ar.length&&!pool?arName(ar):fsName(fs)} · ${LN(l)}`,min:dur,kind:pool?'basseng':'land',
-    b:[[`Oppvarming · ca. ${wuMin} min`,wu.map(e=>[e.id,I.wu?mmss(wuMin*60/wu.length):long?'2 min':'90 s'])],
+    b:[[`Oppvarming · ca. ${wuMin} min`,wu.map(e=>[e.id,apE(e)?`${Math.max(3,wuMin)} min`:I.wu?mmss(wuMin*60/wu.length):long?'2 min':'90 s'])],
       ...Array.from({length:blocks},(_,k)=>[`${blocks>1?`Blokk ${k+1} · `:''}${rounds} runder · ${rest} s pause mellom øvelsene${blocks>1&&k<blocks-1?' · 2 min pause etter blokka':''}`,main.slice(k*N,(k+1)*N).map(e=>[e.id,dose(e)])]).filter(x=>x[1].length),
       [`Avslutning · ca. ${cdMin} min`,cdK.map(e=>[e.id,cdD(e)])]]};
 }
@@ -1998,7 +2000,7 @@ function revise(p){
 function shortsOnly(p){p.sv=2;if(p.opt.daily===false)return;const today=ymd(new Date()),isF=d=>d.d>=today&&!(d.d===today&&(p.done[today]||(p.log||{})[today])),fut=p.days.filter(isF);if(!fut.length)return;
   const M=new Map(fut.map(d=>[d.d,d.it.map(getS).filter(x=>x&&x.min>15)[0]||null])),{days,made}=shortCore({...p.opt,start:fut[0].d,days:fut.length,fixLong:t=>M.get(t)||null},p.id);
   st.saved.push(...made);p.days=[...p.days.filter(d=>!isF(d)),...days];gcPlanSessions();p.revAt=new Date().toISOString()}
-function autoRevise(){if(!dbDone)return;if(trygg('grunnplan',gpFix))save();coRep();settle();const sg=sigNow();let n=0;for(const p of st.plans)if(p.mode!=='lock'&&p.opt&&p.type==='kort'&&!p.sv&&p.sig===sg){shortsOnly(p);n++}for(const p of st.plans)if(p.mode!=='lock'&&p.opt&&p.sig!==sg){if(p.ai){p.sig=sg;}else{revise(p);n++}}if(n)save()}
+function autoRevise(){if(!dbDone)return;if(trygg('grunnplan',gpFix))save();if(trygg('tid per økt',tmAlle))save();coRep();settle();const sg=sigNow();let n=0;for(const p of st.plans)if(p.mode!=='lock'&&p.opt&&p.type==='kort'&&!p.sv&&p.sig===sg){shortsOnly(p);n++}for(const p of st.plans)if(p.mode!=='lock'&&p.opt&&p.sig!==sg){if(p.ai){p.sig=sg;}else{revise(p);n++}}if(n)save()}
 /* ---------- Individuelt fokus: konkrete områder som bygges av målene ----------
    Teksten i et mål tolkes til ett eller flere områder i AR (GR = ordregler). g.ar = brukerens egen rettelse,
    g.ai = Claudes tolkning når ordreglene ikke kjenner igjen teksten. Hvert område har øvelser som trener akkurat det.
@@ -2262,7 +2264,10 @@ let curScope='p';
    p.from = første dag som regnes med. p.led = det en langtidsplan hadde satt opp på passerte dager.
    p.cu = innhenting {dato:{nr:økt-id}}, p.mv = flyttet hovedøkt {dato:økt-id}, p.adj = tap da brukeren sist tok stilling. */
 const MINI=15,isMain=s=>!!s&&s.min>MINI;
-const itSec=d=>{d=String(d);let m;if(m=d.match(/^(\d+):(\d\d)/))return+m[1]*60+ +m[2];if(m=d.match(/^(\d+)(?:[–-](\d+))?\s*min/))return+(m[2]||m[1])*60*(/per side/.test(d)?2:1);if(m=d.match(/^(\d+)\s*×\s*(\d+)\s*s\b/))return m[1]*m[2];if(m=d.match(/^(\d+)(?:[–-](\d+))?\s*s\b/))return+(m[2]||m[1])*(/per side/.test(d)?2:1);if(/lengde/.test(d))return 40;m=d.match(/^(\d+)(?:\s*×\s*(\d+))?/);return m?Math.min(120,m[1]*(m[2]||1)*3*(/per (side|arm|bein)|hver vei|av hver/.test(d)?2:1)):40};
+/* Tid per repetisjon: 4 s (rolig og kontrollert), til appen har målt nok. st.rs = sekunder per repetisjon fra dashbordet, de siste 60. Medianen gjelder fra 20 målinger. */
+const repS=()=>{const L=Array.isArray(st.rs)?st.rs:[];if(L.length<20)return 4;const s=[...L].sort((a,b)=>a-b);return clamp(Math.round(s[s.length>>1]*2)/2,3,6)},repN=()=>String(repS()).replace('.',',');
+function repMal(x,ms){if(!x||x.t===0||x.t===2||x.rest||x.prep||/lengde/.test(x.dose))return;const m=String(x.dose).match(/^(\d+)(?!\d|\s*(?:s|min)\b|:)(?:\s*[×x]\s*(\d+))?/),n=m?m[1]*(m[2]||1)*(/per (side|bein|arm)|hver vei|av hver/.test(x.dose)?2:1):0,v=ms/1000/n;if(n<5||!(v>=1.5&&v<=9))return;st.rs=[...(Array.isArray(st.rs)?st.rs:[]),Math.round(v*10)/10].slice(-60)}
+const itSec=d=>{d=String(d);let m;if(m=d.match(/^(\d+):(\d\d)/))return+m[1]*60+ +m[2];if(m=d.match(/^(\d+)(?:[–-](\d+))?\s*min/))return+(m[2]||m[1])*60*(/per side/.test(d)?2:1);if(m=d.match(/^(\d+)\s*×\s*(\d+)\s*s\b/))return m[1]*m[2];if(m=d.match(/^(\d+)(?:[–-](\d+))?\s*s\b/))return+(m[2]||m[1])*(/per side/.test(d)?2:1);if(/lengde/.test(d))return 40;m=d.match(/^(\d+)(?:\s*×\s*(\d+))?/);return m?Math.min(180,m[1]*(m[2]||1)*repS()*(/per (side|arm|bein)|hver vei|av hver/.test(d)?2:1)):40};
 function miniOf(id){const s=getS(id.slice(5));if(!s||s.min<=MINI)return undefined;
   const E=/^(oppvarming|avslutning)/i,W=s.b.filter(b=>/^oppvarming/i.test(b[0])).flatMap(b=>b[1]).filter(x=>x[0]!=='pause'),C=s.b.filter(b=>/^avslutning/i.test(b[0])).flatMap(b=>b[1]).filter(x=>x[0]!=='pause'),H=s.b.filter(b=>!E.test(b[0])),seen=new Set(),A=H.flatMap(b=>b[1]).filter(x=>EX[x[0]]&&x[0]!=='pause'&&!seen.has(x[0])&&seen.add(x[0])),ar=(s.ar||[]).filter(k=>AR[k]);
   const base={id,mini:s.id,n:s.n+' (kort)',t:s.t,min:MINI,kind:s.kind,fs:[...sFoc(s)],...(ar.length?{ar:[...ar]}:{}),...(s.loc?{loc:s.loc}:{}),...(s.plan?{plan:s.plan}:{}),...(s.keep?{keep:s.keep}:{}),...(s.own?{own:s.own}:{}),...(isDk(s)?{dk:1}:{})};
@@ -2276,8 +2281,8 @@ function miniOf(id){const s=getS(id.slice(5));if(!s||s.min<=MINI)return undefine
   for(const x of A)if(P.length<4&&!P.some(y=>EX[y[0]].k===EX[x[0]].k))add(x);for(const x of A)if(P.length<4)add(x);
   const D=P.map(([i,d])=>[i,String(d).split(/, så /)[0]]).map(([i,d])=>[i,big([i,d])?String(d).replace(/^(\d+:\d\d|[\d–-]+\s*min)/,'2 min'):itSec(d)>70&&/\bs\b/.test(d)&&!/side/.test(d)?'45 s':d]),rest=lvl()==='ny'?20:15,sum=L=>L.reduce((a,x)=>a+itSec(x[1])+rest,0);
   let L=D;while(L.length>2&&sum(L)*2>760)L=L.slice(0,-1);const n=clamp(Math.round(690/sum(L)),1,5);
-  const wu=W.filter(x=>!big(x)).slice(0,2),cd=C.find(x=>!big(x));
-  return{...base,b:[['Oppvarming · ca. 2 min',wu.length>1?wu.map(x=>[x[0],'60 s']):[[w0[0],'2 min · rolig']]],[`${n>1?n+' runder':'1 runde'} · ${rest} s pause mellom øvelsene`,L],...(cd?[['Avslutning · ca. 1 min',[[cd[0],'60 s']]]]:[])]}}
+  const wu=W.filter(x=>!big(x)&&!apE(EX[x[0]])).slice(0,2),cd=C.find(x=>!big(x)&&!apE(EX[x[0]]));
+  return{...base,b:[['Oppvarming · ca. 2 min',wu.length>1?wu.map(x=>[x[0],'60 s']):[[w0[0],apE(EX[w0[0]])?'3 min · rolig':'2 min · rolig']]],[`${n>1?n+' runder':'1 runde'} · ${rest} s pause mellom øvelsene`,L],...(cd?[['Avslutning · ca. 1 min',[[cd[0],'60 s']]]]:[])]}}
 /* Løping og tung styrke får ikke plass på 15 minutter */
 const HARDAR=['utholdenhet','intervall','tung'],miniNote=s=>(s.ar||[]).some(k=>HARDAR.includes(k))?'Den holder vanen i gang, men erstatter ikke hele økta når målet er løping eller tung styrke.':'Den har de viktigste øvelsene fra økta, så målet er det samme.';
 /* Øktene som gjelder en dag: planens, endrede, innhentede og flyttede */
@@ -3411,7 +3416,7 @@ Regler:
 - Velg øvelser, rekkefølge, sett, repetisjoner, pauser og belastning ut fra målene, ikke ut fra vane. Det viktigste og mest krevende først, mens personen er uthvilt.
 - Blokker: "o" oppvarming, "h" hoveddel, "a" avslutning. En hoveddel med én øvelse og "r":4 er fire sett. Flere øvelser i samme blokk er en runde. "p" er pause i sekunder etter hver øvelse.
 - Mengde: "v" med "u" "s", "min" eller "rep". "side":1 når den gjøres per side. "kg" bare når øvelsen bruker vekt og du har grunnlag for et forsiktig startnivå, og bare vekter personen har. Stang: stangas egen vekt pluss like mange skiver på hver side. Vektskiver kan også brukes alene, som i knebøy med vektskive. Ellers skriv i "n", for eksempel "2 reps igjen". "n" er en kort merknad på høyst 30 tegn, for eksempel fart.
-- Tid: hver repetisjon tar 3 sekunder. Regn i tillegg 10 sekunder for å komme i stilling når pausen er kortere enn det, og 15 sekunder per sett for å stille og bytte vekter. Summen, ganget med runder, skal bli mellom 88 og 100 prosent av øktas minutter.
+- Tid: hver repetisjon tar ${repN()} sekunder. Regn i tillegg 10 sekunder for å komme i stilling når pausen er kortere enn det, og 15 sekunder per sett for å stille og bytte vekter. Summen, ganget med runder, skal bli mellom 88 og 100 prosent av øktas minutter.
 ${TDR()}
 - Samme øvelse høyst én gang per økt, unntatt løping og gange i intervaller. Fordel belastningen, så samme muskelgruppe ikke trenes hardt to dager på rad.
 - En økt har bare ett sted. På et sted med utstyr kan den godt blande øvelser med og uten utstyr. Velg den beste øvelsen for hensikten, enten den bruker utstyr eller ikke. ${phOn('utstyr')?'Er to øvelser like gode, velger du den med utstyr, for personen kan ha mange dager med bare kroppsvekt. Er det flere steder å velge mellom, legger du styrkeøktene og de fleste lengre øktene der det er utstyr.':''} Er utendørs et av stedene, får utendørs egne økter: helst løping og intervaller, og ellers øvelser som passer ute. Vannøvelser bare i basseng, og er basseng valgt, skal minst én økt være der.
@@ -3422,28 +3427,39 @@ JSON:
 {"okter":[{"k":"${slots[0].k}","loc":"sted-id","omrader":["område-id, 1–3"],"hensikt":"1–2 setninger: hvorfor denne økta fører mot målene","b":[{"t":"o","p":0,"r":1,"it":[{"id":"","v":60,"u":"s"}]},{"t":"h","navn":"kort navn","r":4,"p":90,"it":[{"id":"","v":6,"u":"rep","side":0,"kg":null,"n":""}]},{"t":"a","r":1,"p":0,"it":[]}]${slots.some(s=>s.min>MINI&&!s.ik)?',"kort":{"hensikt":"hva som er beholdt, og hvorfor","b":[samme oppsett, 15 min]}':''}}]${o.uker?`,"uker":[nøyaktig ${o.uker} elementer, ett per uke: {"rep":0,"sek":0,"kg":0,"lett":false,"tekst":"kort: hva som er nytt denne uka, uten ukenummer"}]`:''}}
 Områder (id: navn): ${Object.entries(AR).map(([k,v])=>`${k}: ${v[0]}`).join(', ')}
 ${o.uker?'"uker" legges til grunnmengden: rep -3 til 5, sek -15 til 30, kg 0 til 15. "lett" tar bort én runde. Øk gradvis, og legg inn lette uker der det trengs.':''}`}
-const TDR=()=>`- Bruk "rep" bare på øvelser med vekter, tung kroppsvekt (som pullups og dips), tester og øvelser personen har et repetisjonsmål for. Oppvarming, mobilitet, kjerne, balanse og lett kroppsvekt i sirkel går på tid.${phOn('toy')?' Tøying som holdes: minst 45 sekunder per side etter økta, 60 når bevegelighet er et mål. Heller få stillinger lenge enn mange korte.':''}`;
+const TDR=()=>`- Bruk "rep" bare på øvelser med vekter, tung kroppsvekt (som pullups og dips), tester og øvelser personen har et repetisjonsmål for. Oppvarming, mobilitet, kjerne, balanse og lett kroppsvekt i sirkel går på tid.${phOn('toy')?' Tøying som holdes: minst 45 sekunder per side etter økta, 60 når bevegelighet er et mål. Heller få stillinger lenge enn mange korte.':''}
+- Tredemølle, sykkel, romaskin, ellipse og andre apparater som må startes og stoppes, brukes minst 3 minutter sammenhengende, helst 4–6. Er det ikke plass til det, velger du en oppvarming eller øvelse uten apparat. Det gjelder ikke intervaller der hele blokka er på apparatet.`;
+/* Apparater som må startes: under 3 minutter er ikke verdt bryet. Unntatt når hoveddelen er på samme apparat. */
+const apQ=['molle','roer','sykkel','ellipse','trappe','airbike','skierg'],apE=e=>!!e&&(e.eq||[]).some(q=>apQ.includes(q)),apMin=180;
+/* Beregnet tid for en ferdig økt, og retting av økter som ble laget med for kort tid per repetisjon */
+function tmSec(b){return b.reduce((a,[h,it])=>{const n=tiN([h])||1,m=h.match(/(\d+)\s*(s|min)\s*pause(?!\s*etter blokka)/),p=m?m[1]*(m[2]==='s'?1:60):0,each=/mellom øvelsene/.test(h),e=h.match(/(\d+)\s*(s|min)\s*pause etter blok/);return/EMOM|AMRAP/.test(h)?a+tiSec([h,it]):a+n*(coBSec(it.map(x=>[x[0],String(x[1]).split(/,?\s+så\s+/)[0]]),each?p:0,1)+it.reduce((q,x)=>q+String(x[1]).split(/,?\s+så\s+/).slice(1).reduce((r,y)=>r+itSec(y),0),0)+(each?0:p))+(e?e[1]*(e[2]==='s'?1:60):0)},0)}
+function tmFix(s){if(!s||!s.b||s.man||s.mini||!s.ai&&!s.plan||s.tv===2||!(s.min>=10))return 0;s.tv=2;const j0=JSON.stringify(s.b),W=/^(oppvarming|avslutning)/i,H=s.b.filter(b=>!W.test(b[0])),paa=new Set(H.filter(b=>b[1].every(x=>apE(EX[x[0]]))).flatMap(b=>b[1].flatMap(x=>EX[x[0]].eq)));
+  for(const b of s.b){const w=W.test(b[0]);for(const x of b[1]){const e=EX[x[0]];if(!apE(e)||!w&&(b[1].length<2||!e.eq.includes('molle'))||e.eq.some(q=>paa.has(q)))continue;const v=itSec(x[1]);if(v<apMin&&/^[\d:]+\s*(s|min)?\b/.test(x[1]))x[1]=String(x[1]).replace(/^[\d:]+\s*(s|min)?/,'3 min')}}
+  const M=s.min*60,A=s.b.filter(b=>/^avslutning/i.test(b[0]));for(let i=0;i<16&&tmSec(s.b)>Math.max(M*1.05,M+75);i++){/* lang avslutning kortes før hoveddelen */const a=A.find(b=>b[1].length>1&&tmSec([b])>Math.max(150,M*.2));if(a){a[1].pop();continue}const c=H.filter(b=>tiN(b)>1&&!/drag|EMOM|AMRAP/i.test(b[0])).sort((a,b)=>tmSec([b])-tmSec([a])).find(c=>tmSec(s.b)-tmSec([c])/tiN(c)>=M*.85);if(c){tiSet(c,tiN(c)-1);continue}/* en runde er for mye: ta ut den siste øvelsen i den lengste blokka */const q=H.filter(b=>b[1].length>3).sort((a,b)=>tmSec([b])-tmSec([a]))[0];if(!q||tmSec(s.b)<M*1.1)break;q[1].pop()}
+  for(const b of s.b)b[0]=b[0].replace(/ca\. [\d–-]+ min/,()=>'ca. '+Math.max(1,Math.round(tmSec([b])/60))+' min');return JSON.stringify(s.b)!==j0?1:0}
+function tmAlle(){const L=st.saved.filter(s=>s.tv!==2&&(s.ai||s.plan)&&!(s.plan&&(st.plans.find(p=>p.id===s.plan)||{}).mode==='lock'));let n=0;if(R||!L.length)return 0;for(const s of L)n+=tmFix(s);return L.length}
 /* ---------- Kontroll av svaret ---------- */
 const coJson=x=>{const t=spFix(String(x||''));try{return JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1))}catch(e){throw{code:'svar'}}};
-const coItSec=d=>itSec(d),tdRaw=(x,r)=>TDS.has(x[0])&&tdDose(EX[x[0]],x[1],r>1?'2 runder':'Avslutning',3,false)||x[1],coBSec=(b,p,r)=>r*b.reduce((a,x)=>{const d=tdRaw(x,r);return a+coItSec(d)+p+tdBy(x[0],d,p)},0);
+const coItSec=d=>itSec(d),tdRaw=(x,r,p,n)=>EX[x[0]]&&tdDose(EX[x[0]],x[1],r>1?`${r} runder · ${p||0} s pause`:TDS.has(x[0])?'Avslutning':'Hoveddel',n||3,false)||x[1],coBSec=(b,p,r)=>r*b.reduce((a,x)=>{const d=tdRaw(x,r,p,b.length);return a+coItSec(d)+p+tdBy(x[0],d,p)},0);
 function coCheckSess(q,slot,errs){const E0=errs.length,k=slot.k,loc=slot.locs.includes(q.loc)?q.loc:slot.locs.length===1?slot.locs[0]:null;if(!loc){errs.push(`${k}: ukjent sted «${cTx(q.loc,20)}»`);return null}
   const E=eqFor(loc),pool=loc==='basseng',seen=new Set(),B=[];let bad=0,tot=0;
   for(const b of cArr(q.b).slice(0,10)){const T=b&&b.t,it=[],r=T==='h'?Math.round(cNum(b.r,1,10,1)):1,p=Math.round(cNum(b.p,0,300,0)/5)*5;
     for(const x of cArr(b&&b.it).slice(0,12)){tot++;const id=String(x&&x.id),e=Object.hasOwn(EX,id)&&EX[id];if(!e||e.g==='rehab'||why(e,E,pool)||!lvOk(e)){bad++;errs.push(`${k}: «${cTx(id,30)}» kan ikke brukes på ${loc}`);continue}
       const cyc=e.k==='kondisjon'||['lop','gang','v-lop','v-gang','v-puls'].includes(e.g);if(seen.has(id)&&!cyc){bad++;continue}seen.add(id);
-      const u=['s','min','rep'].includes(x.u)?x.u:'rep',v=Math.round(cNum(x.v,1,u==='s'?600:u==='min'?120:60,0));if(!v){bad++;errs.push(`${k}: ${id} mangler mengde`);continue}if(u==='rep'&&(['lop','gang','v-lop','v-gang'].includes(e.g)||e.eq.some(q=>['molle','roer','sykkel','ellipse','trappe','airbike'].includes(q)))){bad++;errs.push(`${k}: ${id} må ha tid, ikke repetisjoner`);continue}
+      let u=['s','min','rep'].includes(x.u)?x.u:'rep',v=Math.round(cNum(x.v,1,u==='s'?600:u==='min'?120:60,0));if(!v){bad++;errs.push(`${k}: ${id} mangler mengde`);continue}if(u==='rep'&&(['lop','gang','v-lop','v-gang'].includes(e.g)||e.eq.some(q=>['molle','roer','sykkel','ellipse','trappe','airbike'].includes(q)))){bad++;errs.push(`${k}: ${id} må ha tid, ikke repetisjoner`);continue}
+      if(apE(e)&&(T!=='h'||cArr(b.it).length>1&&e.eq.includes('molle'))&&(u==='s'?v:v*60)<apMin&&!cArr(q.b).some(y=>y&&y.t==='h'&&cArr(y.it).length&&cArr(y.it).every(z=>z&&Object.hasOwn(EX,z.id)&&EX[z.id].eq.some(q=>e.eq.includes(q))))){v=3;u='min'}
       let kgv=mbHasKg(e)?cNum(x.kg,0,250,0):0;if(kgv){const mx=(st.prof||{}).vekt||75;kgv=Math.min(kgv,e.x.some(hurt)?mx*.6:mx*1.5);const WL=kgW(e,loc);if(WL)kgv=kgNaer(WL,kgv);else kgv=Math.round(kgv*2)/2}
       const n=cTx(x.n,34).replace(/[·"]/g,'').replace(/\bså\b/g,'og').trim();
       it.push([id,mbDose({id,v,u,sd:x.side?1:0,kg:kgv||0})+(n?' · '+n:'')])}
     if(it.length)B.push({t:['o','h','a'].includes(T)?T:'h',r,p,n:cTx(b.navn,28).replace(/\d+\s*-?\s*(minutters?|sekunders?|min|sek|s)\b\.?/gi,'').replace(/\d+|EMOM|AMRAP|oppvarming|avslutning|mobilitet|runder|drag|pause/gi,'').replace(/\s+/g,' ').replace(/^[\s\-–·,x×]+|[\s\-–·,x×]+$/g,'').trim(),it})}
   const H=B.filter(b=>b.t==='h');if(!H.length){errs.push(`${k}: mangler hoveddel`);return null}if(tot&&bad/tot>.34){errs.push(`${k}: for mange øvelser falt ut`);return null}
   /* Tida skal stemme: runder i hoveddelen justeres før økta avvises */
-  const sec=()=>B.reduce((a,b)=>a+coBSec(b.it,b.p,b.r),0),M=slot.min*60;for(let i=0;i<24;i++){const s=sec();if(s>M*1.1){const c=H.filter(b=>b.r>1).sort((a,b)=>coBSec(b.it,b.p,b.r)-coBSec(a.it,a.p,a.r))[0];if(!c)break;c.r--}else if(s<M*.82){const c=H.filter(b=>b.r<8&&s+coBSec(b.it,b.p,1)<=M*1.1).sort((a,b)=>a.r-b.r||coBSec(b.it,b.p,1)-coBSec(a.it,a.p,1))[0];if(!c)break;c.r++}else break}
+  const sec=()=>B.reduce((a,b)=>a+coBSec(b.it,b.p,b.r),0),M=slot.min*60;for(let i=0;i<24;i++){const s=sec();if(s>M*1.03){const c=H.filter(b=>b.r>1).sort((a,b)=>coBSec(b.it,b.p,b.r)-coBSec(a.it,a.p,a.r))[0];if(!c)break;c.r--}else if(s<M*.82){const c=H.filter(b=>b.r<8&&s+coBSec(b.it,b.p,1)<=M*1.03).sort((a,b)=>a.r-b.r||coBSec(b.it,b.p,1)-coBSec(a.it,a.p,1))[0];if(!c)break;c.r++}else break}
   const s=sec();if(s>M*1.2||s<M*.65){errs.push(`${k}: økta tar ${Math.round(s/60)} min, men skal ta ${slot.min} min`);return null}
   const ar=uq(cArr(q.omrader).map(String)).filter(a=>Object.hasOwn(AR,a)).slice(0,3);
   if(ar.length&&ar.every(a=>a==='ro')&&B.some(b=>b.it.some(x=>!calmF(EX[x[0]])))){errs.push(`${k}: skal bare ha rolig mobilitet og tøying`);return null}
   const T=b=>{const m=Math.max(1,Math.round(coBSec(b.it,b.p,1)/60)),ps=b.p?` · ${b.p} s pause mellom øvelsene`:'';return b.t==='o'?`Oppvarming · ca. ${m} min`:b.t==='a'?`Avslutning · ca. ${m} min`:b.r>1?`${b.n?b.n+' · ':''}${b.r} runder${ps}`:(b.n||'Hoveddel')+ps};
-  const O={o:0,h:1,a:2};return{min:slot.min,loc,kind:pool?'basseng':'land',ar,hv:cTx(q.hensikt,320),b:[...B].sort((a,b)=>O[a.t]-O[b.t]).map(b=>[T(b),b.it]),ok:errs.length===E0}}
+  const O={o:0,h:1,a:2};return{tv:2,min:slot.min,loc,kind:pool?'basseng':'land',ar,hv:cTx(q.hensikt,320),b:[...B].sort((a,b)=>O[a.t]-O[b.t]).map(b=>[T(b),b.it]),ok:errs.length===E0}}
 function coStrat(j,p){const W=coWk(p),G=new Set(st.goals.map(g=>g.id)),out={sum:cTx(j.vurdering,900),maal:cArr(j.maal).filter(x=>x&&G.has(x.id)).map(x=>({id:x.id,s:['realistisk','krevende','usikkert'].includes(x.status)?x.status:'usikkert',t:cTx(x.tekst,400)})),konf:cArr(j.konflikter).map(x=>cTx(x,300)).filter(Boolean).slice(0,5),hens:cArr(j.hensyn).filter(x=>x&&x.tekst).map(x=>({s:cTx(x.sted,40),t:cTx(x.tekst,350)})).slice(0,6),kild:cArr(j.kilder).filter(x=>x&&evOf(x.id)).map(x=>({id:x.id,v:Math.round(cNum(x.vekt,1,3,1)),t:cTx(x.tekst,260)})).sort((a,b)=>b.v-a.v).slice(0,6),egen:cTx(j.egen_kunnskap,400),mang:cArr(j.mangler).map(x=>cTx(x,200)).filter(Boolean).slice(0,5)};
   if(!out.sum)throw{code:'svar'};
   const w=j.uke&&cArr(j.uke.wk).map(Number);if(w&&w.length===7&&w.every(m=>m===0||LENS.includes(m))&&w.some(Boolean)&&w.join()!==W.join())out.uke={wk:w,t:cTx(j.uke.hvorfor,300)};
@@ -3818,7 +3834,7 @@ const rvPrompt=L=>{const lo=s=>s.loc||(s.kind==='basseng'?'basseng':ui.loc),locs
 - Endre så lite som mulig. Behold øvelser, rekkefølge og mengde som fungerer, og endre bare det du skriver om i "tekst". Samme sted og samme antall minutter.
 - Blokker: "o" oppvarming, "h" hoveddel, "a" avslutning. "r" er runder, "p" er pause i sekunder etter hver øvelse. "v" er mengde med "u" "s", "min" eller "rep". "side":1 når den gjøres per side. "kg" bare når økta alt har det eller du har grunnlag. "n" er en merknad på høyst 30 tegn, for eksempel fart eller hvor langt ned.
 ${TDR()}
-- Hver repetisjon tar 3 sekunder. Regn i tillegg 10 sekunder for å komme i stilling når pausen er kortere enn det, og 15 sekunder per sett for å stille og bytte vekter. Summen ganget med runder skal bli 88–100 prosent av øktas minutter. Samme øvelse høyst én gang, unntatt løping og gange i intervaller.${D.length?`\n- Disse øktene skal være diskré: ${D.join(', ')}. Ikke bruk ${Object.keys(st.dk||{}).filter(i=>EX[i]).join(', ')} i dem.`:''}`,
+- Hver repetisjon tar ${repN()} sekunder. Regn i tillegg 10 sekunder for å komme i stilling når pausen er kortere enn det, og 15 sekunder per sett for å stille og bytte vekter. Summen ganget med runder skal bli 88–100 prosent av øktas minutter. Samme øvelse høyst én gang, unntatt løping og gange i intervaller.${D.length?`\n- Disse øktene skal være diskré: ${D.join(', ')}. Ikke bruk ${Object.keys(st.dk||{}).filter(i=>EX[i]).join(', ')} i dem.`:''}`,
 `JSON: {"okter":[{"k":"okt1","dom":"passer|juster|unngå","tekst":"2–3 setninger: hva økta gir for målene, hvordan den virker på skadene, og hva som eventuelt bør endres og hvorfor","ny":{"omrader":["område-id, 1–3"],"hensikt":"1–2 setninger","b":[{"t":"o","r":1,"p":0,"it":[{"id":"","v":60,"u":"s"}]},{"t":"h","navn":"kort navn","r":3,"p":60,"it":[{"id":"","v":8,"u":"rep","side":0,"kg":null,"n":""}]},{"t":"a","r":1,"p":0,"it":[]}]}}]}\nUtelat "ny" når dommen er "passer".\nOmråder (id: navn): ${Object.entries(AR).map(([k,v])=>`${k}: ${v[0]}`).join(', ')}`].join('\n\n')};
 function coGoals(){if(!coOn()||!coCan()||ui.gvB||!st.goals.some(g=>gName(g)))return Promise.resolve();ui.gvB=1;aiPaint();return coLock(async()=>{const sg=gvSig();ui.co={one:1,tx:'Vurderer målene'};
   try{const j=coJson(await coAsk(gPrompt(),'complex')),m={};
@@ -4870,7 +4886,7 @@ const mbD=()=>st.mb&&Array.isArray(st.mb.B)&&st.mb.B.length?st.mb:(st.mb=mbNew()
 const MBP={o:'Oppvarming',h:'Hoveddel',a:'Avslutning'},mbHasKg=e=>e.eq.some(q=>['skiver','db','bb','kb','kabel','maskin','trap','smith','ez','medball','vest'].includes(q));
 const mbDose=x=>x.id==='pause'?`${x.v} ${x.u==='min'?'min':'s'}`:(x.u==='rep'?String(x.v):`${x.v} ${x.u==='min'?'min':'s'}`)+(x.sd?' per side':'')+(x.kg?` · ${String(x.kg).replace('.',',')} kg`:'');
 const mbItem=id=>{const e=EX[id];return id==='pause'?{id,v:30,u:'s'}:e.g==='lop'?{id,v:5,u:'min'}:['kondisjon','mobilitet','oppvarming','kjerne','basseng','egen'].includes(e.k)?{id,v:40,u:'s'}:{id,v:10,u:'rep'}};
-const mbSec=x=>x.u==='rep'?x.v*3*(x.sd?2:1):x.v*(x.u==='min'?60:1)*(x.sd?2:1);
+const mbSec=x=>x.u==='rep'?x.v*repS()*(x.sd?2:1):x.v*(x.u==='min'?60:1)*(x.sd?2:1);
 const mbTot=m=>m.B.reduce((a,b)=>a+(b.p==='h'?b.r:1)*b.it.reduce((s,x)=>s+mbSec(x),0),0);
 const mbMin=m=>Math.max(1,Math.round(mbTot(m)/60)),mbN=m=>m.B.reduce((a,b)=>a+b.it.filter(x=>x.id!=='pause').length,0);
 /* Stedet økta hører til: basseng når det er med vannøvelser, ellers første sted som har alt utstyret */
@@ -4965,7 +4981,7 @@ function renderMB(){const el=$('mb');if(!el)return;el.hidden=ui.olag!=='selv';if
   <p class="small" id="mb-tot">${mbTxt(m)}</p><p class="khint" role="status">${esc(ui.mbM||'')}</p>
   <div class="pills"><button class="btn-acc" data-mb="save|">${m.edit?'Lagre endringene':'Lagre økta'}</button>${N||m.edit?`<button data-mb="reset|">${m.edit?'Avbryt endringen':'Tøm'}</button>`:''}</div></div>
   ${op?`<div class="note" style="margin:12px 0 8px"><b>${esc(o.n)} er lagret</b> i Øktbibliotek. <button data-goto="okter">Gå til Øktbibliotek</button></div>${sessCard(o,op,'m-'+o.id,'',o.loc)}`:''}`}
-const mbTxt=m=>mbN(m)?`${mbN(m)} øvelse${mbN(m)===1?'':'r'}, omtrent ${mbMin(m)} min. Repetisjoner er regnet som 3 sekunder hver.`:'';
+const mbTxt=m=>mbN(m)?`${mbN(m)} øvelse${mbN(m)===1?'':'r'}, omtrent ${mbMin(m)} min. Repetisjoner er regnet som ${repN()} sekunder hver.`:'';
 function mbSave(){const m=mbD();if(!mbN(m)){ui.mbM='Legg til minst én øvelse først.';renderMB();return}
   const l=mbLoc(m),bad=m.B.flatMap(b=>b.it).some(x=>!EX[x.id]);if(bad){ui.mbM='Fjern øvelsen som er slettet.';renderMB();return}
   if(l==='basseng'&&m.B.some(b=>b.it.some(x=>!['basseng','pause','egen'].includes(EX[x.id].k)))){ui.mbM='Øvelser i vann og på land kan ikke være i samme økt.';renderMB();return}
@@ -5665,7 +5681,7 @@ function runDose(x){const d=x.dose;if(x.rest||x.prep)return{big:'',tail:''};
   if(x.t===0){if(/hvil resten|per (side|bein|arm)|^\d+\s*×/.test(d))return{big:'',tail:d};return{big:'',tail:d.replace(/^[\d:,–-]+\s*(min|s)?(?![a-zæøå])[\s,·]*/i,'')}}
   const m=d.match(/^(\d+(?:\s*[–-]\s*\d+)?(?:\s*[×x]\s*\d+)?)\s*(.*)$/);if(!m)return{big:'',tail:d||'til du er ferdig'};
   return{big:m[1],tail:/^lengde/.test(m[2])?m[2]:('repetisjoner '+m[2].replace(/^rep\b\s*/,'').replace(/^per (side|bein|arm)/,(_,q)=>q==='arm'?'med hver arm':q==='bein'?'med hvert bein':'på hver side')).trim()}}
-const runEst=x=>{if(x.t===0)return x.v;if(x.t===2)return 30000;const n=(x.dose.match(/^(\d+)(?:\s*[×x]\s*(\d+))?/)||[]),k=(+n[1]||x.v||1)*(+n[2]||1);return/lengde/.test(x.dose)?k*30000:k*3000*(/per (side|bein|arm)|hver vei|av hver/.test(x.dose)?2:1)+(EX[x.id]?(mbHasKg(EX[x.id])?20000:5000):0)};
+const runEst=x=>{if(x.t===0)return x.v;if(x.t===2)return 30000;const n=(x.dose.match(/^(\d+)(?:\s*[×x]\s*(\d+))?/)||[]),k=(+n[1]||x.v||1)*(+n[2]||1);return/lengde/.test(x.dose)?k*30000:k*repS()*1000*(/per (side|bein|arm)|hver vei|av hver/.test(x.dose)?2:1)+(EX[x.id]?(mbHasKg(EX[x.id])?20000:5000):0)};
 function runLeft(){let ms=0,ca=false;for(let i=R.i;i<R.st.length;i++){const x=R.st[i];if(x.prep)continue;
     if(x.am){if(i===x.am.a||i===R.i)ms+=Math.max(0,x.am.lim-(i===R.i||R.i>=x.am.a?R.am:0));i=x.am.z;continue}
     if(x.t)ca=true;ms+=Math.max(0,runEst(x)-(i===R.i?R.e:0))}return{ms,ca}}
@@ -6178,7 +6194,7 @@ function ciClick(b){const[a,d,i,op,v,n]=b.dataset.ci.split('|'),run=a==='run',hh
   if(p&&p.ai){const m=ciMax(T[0]),nm=m&&(st.inj.find(i=>i.id===m[0])||{}).n;if(m&&!p.ai.stale&&p.ai.at.slice(0,10)<ymd(addD(new Date(),-2)))p.ai.stale=`Du meldte smerte ${m[1]} av 10 (${nm}) etter ${(l||h).n}.`;else if(!m&&/^Du meldte smerte/.test(p.ai.stale||''))delete p.ai.stale}
   save()}
 /* Går til et steg. ok = steget som forlates, er gjennomført */
-function runGo(i,ok,over=0){const x=R.st[R.i];if(ok&&!x.prep){R.ok[R.i]=1;setRec(x,R.i)}
+function runGo(i,ok,over=0){const x=R.st[R.i];if(ok&&i===R.i+1)repMal(x,R.e);if(ok&&!x.prep){R.ok[R.i]=1;setRec(x,R.i)}
   if(ok&&x.am&&i>x.am.z&&R.am<x.am.lim){i=x.am.a;R.amr++}
   i=Math.max(0,i);if(i<=R.i&&!(x.am&&i>=x.am.a))for(const k in R.ok)if(+k>=i)delete R.ok[k];
   R.xo=null;if(i>=R.st.length){runFinish();return}
