@@ -6369,7 +6369,7 @@ const setTx=L=>{const f=[...new Set(L.map(x=>x[1]??''))],rp=L.some(x=>x[0]!=null
 const KOF={v:['km/t','Fart',.5,30],g:['%','Stigning',.5,40],k:['km','Distanse',.1,100],w:['watt','Watt',5,1500]},kjM=id=>{const e=EX[id];if(!e||e.k!=='kondisjon')return'';const q=e.eq||[];return q.includes('molle')?'vg':q.some(x=>['roer','sykkel','airbike','skierg','ellipse'].includes(x))?'w':['lop','drag','gang'].includes(e.g)?'k':''};
 const kjOk=x=>!!(x&&!x.rest&&!x.prep&&x.id&&x.t===0&&kjM(x.id)&&!/^(oppvarming|avslutning)/i.test(x.b)),kjN=(f,n)=>clamp(Math.round(n*(f==='k'?100:f==='w'?1:10))/(f==='k'?100:f==='w'?1:10),0,KOF[f][3]);
 const kjLast=id=>{const H=hiA();for(let i=H.length-1;i>=0;i--){const q=cArr(H[i].ko).find(y=>y[0]===id&&cArr(y[1]).some(z=>[...'vgkw'].some(f=>z[f]!=null)));if(q)return{h:H[i],d:H[i].d,L:q[1]}}return null};
-/* Det planen sier: laveste tall i «13–13,5 km/t» */
+/* Det planen sier: laveste tall i «10–11 km/t» */
 function kjPl(d){const n=re=>{const m=String(d).match(re);return m?+m[1].replace(',','.'):null};return{v:n(/(\d+(?:[.,]\d+)?)(?:\s*[–-]\s*\d+(?:[.,]\d+)?)?\s*km\/t/),g:n(/(\d+(?:[.,]\d+)?)(?:\s*[–-]\s*\d+(?:[.,]\d+)?)?\s*%/),k:n(/(\d+(?:[.,]\d+)?)\s*km\b(?!\/)/),w:n(/(\d+)(?:\s*[–-]\s*\d+)?\s*(?:watt|W)\b/)}}
 /* Startverdiene for et drag: forrige drag i økta, så planen, så forrige gang */
 function kjNy(id,dose,s,b){const P=kjPl(dose),l=b?null:kjLast(id),z=l&&l.L[l.L.length-1],lik=z&&z.s&&Math.abs(z.s-s)<=s*.25,o={s:Math.round(s)};for(const f of kjM(id))o[f]=b?f==='k'&&b.s!==o.s?null:b[f]??null:P[f]??(z&&(f!=='k'||lik)?z[f]??null:null)??(f==='g'&&/^molle-(jogg|tempo|intervall)$/.test(id)?1:null);return o}
