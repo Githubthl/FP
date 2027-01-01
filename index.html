@@ -1188,8 +1188,8 @@ const hd=window.claude?.hot?.data;if(hd&&hd.ui)ui=Object.assign(ui,hd.ui);
 window.claude?.hot?.snapshot?.(()=>({ui}));
 
 /* ---------- Lagring ---------- */
-const VER=202701011304;/* settes av nettbygget */
-const APPV='1.302',APPD='2027-01-01';/* versjonen som vises i innstillingene: økes ved hver oppdatering, samme tall som reservekopien */
+const VER=202701011327;/* settes av nettbygget */
+const APPV='1.303',APPD='2027-01-01';/* versjonen som vises i innstillingene: økes ved hver oppdatering, samme tall som reservekopien */
 let db=null,loaded=false,saveT=null,dbDone=false,dlNS=null,myRef=null,isOwn=!LOCAL&&!window.claude?.use,booting=!LOCAL&&!!window.claude?.use;
 /* Lagringssymbol: grønt med hake når alt er lagret, rødt med utropstegn når noe ikke er det, grått mens data hentes */
 const CLOUD='<path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96 6 6 0 0 1 11.6 1.03A4 4 0 0 1 17.5 18.5z"/>';
@@ -5608,8 +5608,16 @@ Element.prototype.scrollIntoView=function(o){kpS++;const e=this,k=o&&o.block||(o
   if(h>P||k==='start')d=k==='nearest'&&r.top>=T&&r.top<T+P*.4?0:r.top-T;else if(k==='center')d=r.top-(T+(P-h)/2);else if(k==='end')d=r.bottom-B;else d=r.top<T?r.top-T:r.bottom>B?r.bottom-B:0;
   if(Math.abs(d)>1){(q||window).scrollBy({top:d,behavior:o&&o.behavior==='smooth'?'smooth':'instant'});if(q){/* vinduet selv kan ligge utenfor når siden bak ruller */const y=e.getBoundingClientRect(),z=visPlass(q);if(!q.closest('dialog,#run')&&(y.top<z.T||y.bottom>z.B&&h<z.B-z.T))window.scrollBy({top:y.top<z.T?y.top-z.T:y.bottom-z.B,behavior:'instant'})}}};
 const kpKey=b=>[...b.attributes].filter(a=>a.name.startsWith('data-')&&!/^data-(ais|aik)$/.test(a.name)).map(a=>`[${a.name}="${CSS.escape(a.value)}"]`).join('')||(b.id?'#'+CSS.escape(b.id):'');
+/* «Vis flere»: knappen skal ikke følge med ned forbi det nye. Siden blir stående, så det første nye kommer der knappen var. Var det langt nede på skjermen, rulles det så vidt opp, så noen av de nye synes. */
+const FLRQ='#lib-more,[data-hx=mer],[data-mb^="nn|"],.mer[data-fas][aria-expanded=false]';
+function flrVis(b,y,dl,av){const S=dl&&kpSc(b.closest('.mbl')||b)||null,top=()=>S?S.scrollTop:scrollY,ned=(v,m)=>S?S.scrollTo({top:v,behavior:m}):scrollTo({top:v,behavior:m}),s0=top(),U=b.matches('[data-mb]')&&b.previousElementSibling,i=U&&U.matches('.mbl')?[U.children.length,U.scrollTop]:null,
+    myk=matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',t0=Date.now();
+  const sta=()=>{if(Math.abs(top()-s0)>1)ned(s0,'instant')};
+  setTimeout(sta,0);requestAnimationFrame(()=>requestAnimationFrame(()=>{av();if(nyR>t0)return;sta();
+    if(i){const u=[...document.querySelectorAll('.mbl')].find(x=>x.getClientRects().length&&x.children.length>i[0]);if(u){u.scrollTop=i[1];const c=u.children[i[0]];u.scrollTo({top:u.scrollTop+c.getBoundingClientRect().top-u.getBoundingClientRect().top-u.clientHeight*.3,behavior:myk})}return}
+    const d=y-innerHeight*.45;if(y>innerHeight*.6)ned(s0+d,myk)}))}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,summary,select,label,a,[role=button],[role=checkbox]');if(!b||!e.isTrusted||b.closest('header,.subtabs,#guide,#run,#toast,.cbl')||b.matches('dialog a'))return;
-  const dl=b.closest('dialog'),sc=dl&&kpSc(b),sec=dl||b.closest('section'),k=kpKey(b),L=k?[...document.querySelectorAll(k)].filter(x=>x.getClientRects().length):[],ix=L.indexOf(b),y=b.getBoundingClientRect().top,n=kpS,root=document.documentElement;root.style.overflowAnchor='none';
+  const dl=b.closest('dialog'),sc=dl&&kpSc(b),sec=dl||b.closest('section'),k=kpKey(b),L=k?[...document.querySelectorAll(k)].filter(x=>x.getClientRects().length):[],ix=L.indexOf(b),y=b.getBoundingClientRect().top,n=kpS,root=document.documentElement;root.style.overflowAnchor='none';if(b.matches(FLRQ)){flrVis(b,y,dl,()=>{root.style.overflowAnchor=''});return}
   const fix=()=>{if(kpS!==n||sec&&!sec.getClientRects().length)return;let q=b.isConnected&&b.getClientRects().length?b:null;if(!q&&k){const M=[...document.querySelectorAll(k)].filter(x=>x.getClientRects().length);q=M[Math.min(ix,M.length-1)]}if(!q)return;const d=q.getBoundingClientRect().top-y;if(Math.abs(d)>1){const u=dl?kpSc(q)||sc:null;if(u){u.scrollBy({top:d,behavior:'instant'});return}if(dl)return;scrollBy({top:d,behavior:'instant'});kpS=n}};
   setTimeout(fix,0);requestAnimationFrame(()=>requestAnimationFrame(()=>{fix();root.style.overflowAnchor=''}))},true);
 /* Svar på et trykk skal synes: beskjeder som dukker opp eller endres (feil, status, spørsmål) de neste sekundene, rulles fram hvis de ligger utenfor.
