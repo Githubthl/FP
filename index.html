@@ -1188,8 +1188,8 @@ const hd=window.claude?.hot?.data;if(hd&&hd.ui)ui=Object.assign(ui,hd.ui);
 window.claude?.hot?.snapshot?.(()=>({ui}));
 
 /* ---------- Lagring ---------- */
-const VER=202701011449;/* settes av nettbygget */
-const APPV='1.304',APPD='2027-01-01';/* versjonen som vises i innstillingene: økes ved hver oppdatering, samme tall som reservekopien */
+const VER=202701011510;/* settes av nettbygget */
+const APPV='1.305',APPD='2027-01-01';/* versjonen som vises i innstillingene: økes ved hver oppdatering, samme tall som reservekopien */
 let db=null,loaded=false,saveT=null,dbDone=false,dlNS=null,myRef=null,isOwn=!LOCAL&&!window.claude?.use,booting=!LOCAL&&!!window.claude?.use;
 /* Lagringssymbol: grønt med hake når alt er lagret, rødt med utropstegn når noe ikke er det, grått mens data hentes */
 const CLOUD='<path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96 6 6 0 0 1 11.6 1.03A4 4 0 0 1 17.5 18.5z"/>';
@@ -2171,7 +2171,7 @@ function shortCore0(o,pid){
   const RD=[].concat(o.rest??[]).map(Number).filter(x=>x>=0),av=[0,1,2,3,4,5,6].filter(d=>!RD.includes(d)),nL=Math.min(o.nLong||0,av.length);
   const pat=[...Array(nL)].map((_,i)=>av[Math.floor(i*av.length/nL)]);
   /* Individuelt fokus: prioriteten på målene avgjør hvor ofte hvert område kommer */
-  const SL=A?arSlots(A):[],mem={},nextL=A&&byWeight(SL.map(q=>Math.max(...q.map(wOf)))),nextS=A&&(o.daily||o.wk)?byWeight(A.slice(0,cap).map(wOf)):null;let ln=0;
+  const SL=A?arSlots(A):[],mem={},nextL=A&&(()=>{if(!o.wk)return byWeight(slVekt(SL,wOf));const D=[];for(let i=0;i<o.days;i++){const d=addD(pd(o.start),i),m=o.wk[(d.getDay()+6)%7];if(m>MINI)D.push({t:ymd(d),m})}const R=slFordel(SL,slVekt(SL,wOf),D);let i=0;return()=>R[i++]??0})(),nextS=A&&(o.daily||o.wk)?byWeight(A.slice(0,cap).map(wOf)):null;let ln=0;
   const runS=SL.some(q=>q.some(x=>RUNA.includes(x)));const indLong=wm=>{const n=ln++,k=nextL(),l=uteL(locs,SL[k],runS,n)||LW[(n+Math.floor(n/Math.max(nL,1)))%LW.length],m=wm||LS[(n+Math.floor(n/Math.max(nL,1)))%LS.length],key=[k,l,m].join('|');
     return mem[key]||(mem[key]=mk(m,arBase(SL[k]),`Økt ${key}`,l,SL[k]))};
   const days=[];let si=0,sl=0;const s0=pd(o.start);
@@ -2203,7 +2203,9 @@ function adjFor(p,t){
   const a=p.type==='kort'?p.days[0].d:p.start,w=wkIx(a,t);if(t<a)return null;
   if(phOn('mal',p)&&st.goals.some(g=>{if(!g.f)return false;const n=Math.round((pd(g.f)-pd(t))/864e5);return n>=0&&n<=6}))return{r:0,s:0,l:1,t:'Lett uke før frist: én runde mindre'};
   {const h=p.type==='lang'?p.phases.find(x=>t>=x.s&&t<=x.e):null,U=h?h.wd&&h.uker:p.ai&&p.ai.uker,f=h?h.uf:p.ai&&p.ai.fra;if(U&&U.length&&f){if(t<f)return null;const n=Math.min(U.length-1,wkIx(f,t)),u=U[n];return u.r||u.s||u.kg||u.l?{r:u.r,s:u.s,kg:u.kg,l:u.l,ai:1,t:u.l?`Uke ${isoW(t)}: lett uke, én runde mindre`:`Uke ${isoW(t)}: ${[u.r?`${u.r>0?'+':''}${u.r} rep`:'',u.s?`${u.s>0?'+':''}${u.s} s`:'',u.kg?`+${String(u.kg).replace('.',',')} kg`:''].filter(Boolean).join(', ')}`}:null}}
-  const c=w%4;if(c===3&&phOn('lett',p))return{r:0,s:0,l:1,t:'Lett uke: én runde mindre'};
+  /* Økningen følger ukene som faktisk er trent, og lett uke trengs bare etter trening */
+  let c=w%4;if(c&&p.opt){const m=mon(pd(t)),T=ymd(mon(new Date()));let n=0;for(let i=1;i<=c;i++){const q=ymd(addD(m,-7*i));if(q>=T||ukGjort(p,q)>=.6)n++}if(c===3&&phOn('lett',p)&&!n)return null;if(c<3||!phOn('lett',p))c=n}
+  if(c===3&&phOn('lett',p))return{r:0,s:0,l:1,t:'Lett uke: én runde mindre'};
   if(c&&phOn('prog',p))return{r:c,s:c*5,l:0,t:`Uke ${isoW(t)}: inntil +${c} rep / +${c*5} s`};
   return null}
 /* Ny vekt i Claudes progresjon: høyst 5 kg mer der en skade belastes, og bare manualer man har */
@@ -2214,7 +2216,7 @@ function applyAdj(pl,a){if(!pl||!a)return pl;
     return[h,it.map(x=>{const d=String(x.dose);let m;if(a.ai){if(x.e&&x.e.k==='kondisjon'&&!/^\d+ s\b/.test(d))return x;let q=d;if(m=d.match(/^(\d+)( s)?((?: per side)?(?: · .*)?)$/))q=Math.max(m[2]?10:1,+m[1]+(m[2]?a.s:+m[1]<=6?Math.trunc(a.r/2):a.r))+(m[2]||'')+m[3];if(a.kg)q=q.replace(/· (\d+(?:,\d+)?) kg/,(_,n)=>'· '+String(kgUp(x.e,+n.replace(',','.'),a.kg)).replace('.',',')+' kg');return{...x,dose:q}}if(m=d.match(/^(\d+)( per side| tungt)?$/))return{...x,dose:(+m[1]+(+m[1]<=6?Math.floor(a.r/2):a.r))+(m[2]||'')};if(m=d.match(/^(\d+) s$/))return{...x,dose:(+m[1]+a.s)+' s'};return x})]})}}
 let balI=0;
 const LOADED=['skiver','db','bb','kabel','maskin','trap','smith','kb','ez'];
-function sigNow(){const ik=indR().k,lv=lvl(),x=JSON.stringify([...(ik?[ik]:[]),...(lv&&lv!=='middels'?['lv'+lv]:[]),st.phil||{},'f1',st.r,st.ovr,st.inj.map(i=>{const x=i.s==='bra'?'':areasOf(i).filter(a=>a!==i.tag).sort().join();return x?[i.s,i.tag,i.bl,x]:[i.s,i.tag,i.bl]}),st.eq,...(st.env?[st.env]:[]),st.goals.map(g=>[g.p,g.n,g.k,g.f,...(g.ar||g.ai?[goalAr(g).join()]:[]),...(g.asap?['asap']:[])])]);let h=0;for(let i=0;i<x.length;i++)h=(h*31+x.charCodeAt(i))|0;return String(h)}
+function sigNow(){const ik=indR().k,lv=lvl(),x=JSON.stringify([...(ik?[ik]:[]),...(lv&&lv!=='middels'?['lv'+lv]:[]),st.phil||{},'f1',st.r,st.ovr,st.inj.map(i=>{const x=i.s==='bra'?'':areasOf(i).filter(a=>a!==i.tag).sort().join();return x?[i.s,i.tag,i.bl,x]:[i.s,i.tag,i.bl]}),st.eq,...(st.env?[st.env]:[]),st.goals.map(g=>[g.p,g.n,g.k,g.f,...(g.ar||g.ai?[goalAr(g).join()]:[]),...(g.asap?['asap']:[]),...(f=>f===1?[]:['v'+f])(gFk(g))]),...(syRo()>=2?['ro']:[])]);let h=0;for(let i=0;i<x.length;i++)h=(h*31+x.charCodeAt(i))|0;return String(h)}
 function gcPlanSessions(){setTimeout(rsGc);svTa();const u=new Set([...cArr((st.fri||{}).days).flatMap(d=>d.it),...Object.values((st.fri||{}).ov||{}).flatMap(o=>Object.values(o))]);for(const p of st.plans){for(const o of Object.values(p.ov||{}))Object.values(o).forEach(i=>u.add(i));for(const o of Object.values(p.cu||{}))Object.values(o).forEach(i=>u.add(i));Object.values(p.mv||{}).flat().forEach(i=>u.add(i));if(p.type==='kort')p.days.forEach(d=>d.it.forEach(i=>u.add(i)));else p.phases.forEach(ph=>[...(ph.ss||[]),...(ph.sh||[]),...Object.values(ph.wd||{})].forEach(i=>u.add(i)))}st.saved=st.saved.filter(s=>!s.plan||u.has(s.id))}
 function revise(p){
   if(p.ai)p.ai.stale='Planen er endret siden forrige vurdering.';if(p.type==='lang'&&p.mode!=='lock'&&!(p.phases||[]).some(h=>h.wd))p.us=2;
@@ -2313,9 +2315,13 @@ const gName=g=>(g.n||'').trim(),gSorted=()=>st.goals.filter(gName).sort((a,b)=>(
 /* Alle områder fra målene med vekt: prioritet teller mest, hovedområdet mer enn støtteområdene, og en frist innen åtte uker gir et tillegg */
 /* go = egen rekkefølge i en periode: målene bytter plass i lista og får prioriteten som hører til plassen */
 const gOrd=go=>{const G=gSorted();if(!Array.isArray(go))return G;const ix=g=>{const i=go.indexOf(g.id);return i<0?99:i};return[...G].sort((a,b)=>ix(a)-ix(b))};
-function goalAreas(from,gs,go){const m=new Map(),d0=from?pd(from):new Date(),PG=gSorted().map(g=>gPri(g.p)).map((p,i,A)=>{const n=A.filter(x=>x===p).length;return n>1?p+((i-A.indexOf(p))/(n-1)-.5)*.8:p}),GO=gOrd(go);
+/* Hvor mye et mål skal telle nå: nådd eller passert frist = vedlikehold, bak ruta = litt mer */
+const gFk=g=>{const s=gStat(g),a=numOf(g.na),b=numOf(g.mal);if(a&&b&&a.x===b.x&&!!a.t===!!b.t)return .5;return s&&s.k==='ok'&&/nådd/.test(s.t)?.5:g.f&&g.f<ymd(new Date())?.6:s&&s.k==='bak'?1.25:1};
+/* Ved sykdom som krever ro: rolig kondisjon i stedet for intervaller, og vanlig beintrening i stedet for tung */
+const gRo=(k,n)=>n>=2?({intervall:'utholdenhet',tung:'bein',spenst:'balanse'})[k]||k:k;
+function goalAreas(from,gs,go){const ro=syRo();const m=new Map(),d0=from?pd(from):new Date(),PG=gSorted().map(g=>gPri(g.p)).map((p,i,A)=>{const n=A.filter(x=>x===p).length;return n>1?p+((i-A.indexOf(p))/(n-1)-.5)*.8:p}),GO=gOrd(go);
   for(const[gi,g]of GO.entries()){if(gs&&!gs.includes(g.id))continue;const pr=Array.isArray(go)?PG[gi]:gPri(g.p);const n=g.f?(pd(g.f)-d0)/864e5:-1,near=(g.asap&&!g.f||n>=0&&n<=56)&&phOn('mal')?1.4:1;
-    goalAr(g).forEach((k,i)=>{if(!m.has(k))m.set(k,{k,gs:[],w:0,p:9});const o=m.get(k);o.gs.push(g);o.p=Math.min(o.p,Math.round(pr));const w=(6-pr)*(i?i===1?.6:.4:1)*near;o.w=Math.max(o.w,w)+Math.min(o.w,w)*.2})}
+    const fk=gFk(g);uq(goalAr(g).map(k=>gRo(k,ro))).forEach((k,i)=>{if(!m.has(k))m.set(k,{k,gs:[],w:0,p:9});const o=m.get(k);o.gs.push(g);o.p=Math.min(o.p,Math.round(pr));const w=(6-pr)*(i?i===1?.6:.4:1)*near*fk;o.w=Math.max(o.w,w)+Math.min(o.w,w)*.2})}
   return[...m.values()].sort((a,b)=>a.p-b.p||b.w-a.w)}
 /* Velger etter vekt: høyere vekt kommer oftere, jevnt spredt utover */
 function byWeight(W){const c=W.map(()=>0),T=W.reduce((a,b)=>a+b,0);return()=>{let j=0;W.forEach((w,i)=>{c[i]+=w;if(c[i]>c[j]+1e-9)j=i});c[j]-=T;return j}}
@@ -2477,6 +2483,7 @@ function longShort(p,ph,di,longLoc){
       const g=buildGen(l,15,f,{plan:true,ar:PA?f:undefined});g.loc=l;g.id=p.id+'-k'+Date.now().toString(36)+pi+(n++);g.slot=nm;g.n=slotName(p.id,nm,[],g);g.plan=p.id;g.mine=true;st.saved.push(g);ph.sh.push(g.id)});
     gcPlanSessions();save()}
   const l=dayShortLoc(p.us>=2?gearSeq(locs,p):locs,longLoc,di),G=ph.sh.map(getS).filter(x=>x&&(x.loc||p.loc)===l),X=PA?G:shortMix(l,()=>G,p.loc);
+  if(PA&&p.mode!=='lock'&&X.length>1){/* etter vekt, som de lengre øktene */const v=phVekt(ph,X.map(s=>s.ar||[])),nx=byWeight(v.map(a=>Math.max(a,1e-3)));let r=0;for(let i=0;i<=Math.max(0,di)%60;i++)r=nx();return X[r]}
   return X.length?X[(multi?di+Math.floor(di/locs.length):di)%X.length]:null}
 function longDay(p,d){
   const t=ymd(d),ph=p.phases.find(x=>t>=x.s&&t<=x.e);if(!ph)return null;
@@ -2609,6 +2616,56 @@ const flVB=v=>v.b?`<button data-flb="${esc(v.b)}|${esc(flK(v.z))}">Flytt ${esc(v
 function flKort(){if(!Object.values(st.plans).some(p=>p.mv&&Object.keys(p.mv).length||p.ov))return'';const L=flVarsler();return L.length?`<div class="card adc flc"><h3>Coach om øktene du flyttet</h3>${L.slice(0,3).map(v=>`<div class="flv"><p>${v.t}</p><div class="pills">${flVB(v)}<button data-flok="${esc(v.k)}">Det er greit</button></div>${cmRd(v.k,v.t+(v.b?` Forslag: flytt ${v.z.s.n} til ${dayN(v.b)}.`:''))}</div>`).join('')}</div>`:''}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-flb],[data-flok]');if(!b)return;if(b.dataset.flok){st.flOk=[...cArr(st.flOk),b.dataset.flok].slice(-40);save();if(ui.fl){ui.fl.w=null;flTegn('[data-fl=x]')}dayRefresh();return}
   const[t,...r]=b.dataset.flb.split('|'),k=r.join('|');if(ui.fl){flGjor(k,t);return}const x=flX(k);if(!x)return;const sn=flSnap(),f=flFlytt(x,t);if(f)nToast(esc(f));else{chUn={s:sn,at:'',j:0,t:''};toastMsg={h:`<b>${esc(x.s.n)} er flyttet til ${esc(dayN(t))}.</b>`,cun:1};renderToast()}dayRefresh()});
+/* ---------- Fordeling av øktene i uka ----------
+   Gjelder øktene appens regler lager. Øktene Claude har laget, har alt en fast ukedag (h.wd).
+   slFordel: hvor ofte hvert område kommer, følger vekten fra målene (goalAreas), ikke rundgang. Innen uka legges øktene slik at to tunge ikke kommer dager på rad, og den rolige, lange økta får den lengste dagen.
+   D = [{t dato, m minutter}] i rekkefølge, v = vekt per type økt. Svarer med én type per dag. */
+const SL1=new Set('trekk grep bryst skyv kast arm bein spenst lopstyrke styrke tur svom'.split(' ')),slTung=q=>q.some(k=>k==='tung'||k==='intervall')?2:q.some(k=>SL1.has(k))?1:0,slGr=q=>uq(q.map(k=>AR[k]&&AR[k][1]));
+function slFordel(SL,v,D){const n=SL.length;if(n<2)return D.map(()=>0);const nx=byWeight(v.map(x=>Math.max(x,1e-3))),top=v.indexOf(Math.max(...v)),O=[];let i=0,pr=null;
+  while(i<D.length){const w=isoW(D[i].t);let j=i;while(j<D.length&&isoW(D[j].t)===w)j++;const U=D.slice(i,j),K=U.map(()=>nx()).sort((a,b)=>a-b),mx=Math.max(...U.map(d=>d.m));let best=null;
+    const kost=P=>{let c=0,a=pr;P.forEach((k,x)=>{const d=U[x],b={k,t:d.t};if(a){const g=nDays(a.t,d.t)-1;if(g===1){c+=[0,1,2,0,10][slTung(SL[a.k])*slTung(SL[k])]*(slTung(SL[a.k])+slTung(SL[k])===3?2:1);if(a.k===k)c+=6;else if(slGr(SL[a.k]).some(q=>slGr(SL[k]).includes(q)))c+=2}}if(d.m===mx&&mx>30&&SL[k].includes('utholdenhet'))c-=1.5;if(k===top)c+=x*.05;a=b});return c};
+    const gaa=(P,R)=>{if(!R.length){const c=kost(P);if(!best||c<best.c-1e-9)best={c,P};return}let s=-1;R.forEach((k,x)=>{if(k!==s){s=k;gaa([...P,k],[...R.slice(0,x),...R.slice(x+1)])}})};gaa([],K);
+    O.push(...best.P);pr={k:best.P[best.P.length-1],t:U[U.length-1].t};i=j}
+  return O}
+const slVekt=(SL,w)=>SL.map(q=>q.reduce((a,k)=>a+w(k),0));
+/* Vektene i en fase hentes på nytt hver mandag, så en test midt i uka ikke bytter ut dagens økt */
+function phVekt(ph,SL){const m=ymd(mon(new Date())),k=SL.map(q=>q.join('+')).join('|'),o=ph.vk;if(o&&o.k===k&&o.m>=m&&o.w.length===SL.length)return o.w;const G=new Map(goalAreas(ph.s>ymd(new Date())?ph.s:undefined).map(a=>[a.k,a.w])),lo=Math.min(2,...G.values())*.6||1;ph.vk={k,m,w:slVekt(SL,a=>G.get(a)??lo).map(x=>Math.round(x*100)/100)};return ph.vk.w}
+const phPl=new Map();
+function phPlan(p,ph,SL){const V=phVekt(ph,SL),K=[p.id,ph.s,ph.e,p.wk.join(),SL.map(q=>q.join('+')).join('|'),V.join()].join('~');let M=phPl.get(K);if(M)return M;const D=[];for(let d=pd(ph.s);ymd(d)<=ph.e;d=addD(d,1)){const m=p.wk[(d.getDay()+6)%7];if(m>MINI)D.push({t:ymd(d),m})}
+  const R=slFordel(SL,V,D),n={};M=new Map();D.forEach((d,i)=>{const q=isoW(d.t)+'|'+R[i];n[q]=(n[q]||0)+1;M.set(d.t,{r:R[i],g:(n[q]-1)%2})});if(phPl.size>60)phPl.clear();phPl.set(K,M);return M}
+/* Øktene fra Claude: bytter plass mellom dager med like mange minutter når to tunge ellers kommer dager på rad */
+function coOrden(ok,wk){const W=Object.keys(ok).map(Number).sort((a,b)=>a-b);if(W.length<2||W.length>7)return ok;const T=w=>flTung(ok[w]),ko=L=>{let c=0;for(const w of W)if(W.includes((w+1)%7)&&L[w]&&L[(w+1)%7])c++;return c},t0=Object.fromEntries(W.map(w=>[w,T(w)]));let c0=ko(t0),o=ok;if(!c0)return ok;
+  for(let r=0;r<4&&c0;r++){let b=null;for(const a of W)for(const e of W)if(a<e&&wk[a]===wk[e]&&t0[a]!==t0[e]){const t={...t0,[a]:t0[e],[e]:t0[a]},c=ko(t);if(c<c0&&(!b||c<b.c))b={a,e,c}}if(!b)break;o={...o,[b.a]:o[b.e],[b.e]:o[b.a]};[t0[b.a],t0[b.e]]=[t0[b.e],t0[b.a]];c0=b.c}return o}
+/* ---------- Coach vurderer dagens økt ----------
+   Hver dag ser appens regler på det som faktisk er gjort, og foreslår én endring når dagens økt ikke lenger er den beste:
+   1. Smerte over 3 av 10 siste tre dager, og dagens økt belaster stedet → bytt øvelsene.
+   2. Tung økt i går, og dagens økt er tung → bytt plass med en roligere økt denne uka, eller gjør den lettere når det kjennes tungt.
+   3. En viktig økt ble ikke gjort → ta neste økt med samme område i dag.
+   Ingenting flyttes uten et ja. st.flOk = nøkler brukeren har svart på. */
+function dbRaad(){const T=ymd(new Date()),P=flPlan(),d=P.find(x=>x.t===T);if(!d||!d.p||d.p.mode==='lock'||paus(T))return null;const p=d.p,L=d.X.filter(x=>!x.r&&x.s.min>MINI);if(d.X.some(x=>/[fm]/.test(x.r))||!L.length)return null;const x=[...L].sort((a,b)=>b.s.min-a.s.min)[0];if((p.df||{})[T]||((p.ov||{})[T]||{})[x.i])return null;
+  const ja=k=>cArr(st.flOk).includes(k),H=hiA().filter(h=>h.d&&h.d<T&&h.d>=ymd(addD(new Date(),-3))).sort((a,b)=>b.d.localeCompare(a.d)),n=esc(x.s.n);
+  /* 1 */for(const h of H){const m=ciMax(h);if(!m)continue;const i=st.inj.find(q=>q.id===m[0]),A=i?areasOf(i).filter(a=>ARN[a]):[],ar=A.find(a=>x.s.b.some(([t,it])=>!/^(oppvarming|avslutning)/i.test(t)&&it.some(([e])=>EX[e]&&(EX[e].z||[]).includes(a))));const k=`db|vondt|${T}|${m[0]}`;if(ar&&!ja(k))return{k,x,v:'vondt',ar,t:`Du hadde smerte ${m[1]} av 10 (${esc(i.n)}) ${esc(dayN(h.d))}, og ${n} har øvelser som belaster det samme stedet. Coach anbefaler å bytte ut de øvelsene i dag.`,b:'Bytt øvelsene'};break}
+  /* bytter som kan gjøres: samme plan, ikke gjort, om lag like lang, og uten nye hvileproblemer */
+  const U=P.filter(q=>q.t>T&&q.t<=ymd(addD(new Date(),6))&&q.p===p),F=flVar(P).length,C=U.flatMap(q=>q.X.filter(y=>!y.r&&y.s.min>MINI&&y.id!==x.id&&Math.abs(y.s.min-x.s.min)<=15&&!(x.s.loc&&y.s.loc&&x.s.loc!==y.s.loc))).filter(y=>!flNei(x,y.t,y)&&!flNei(y,T,x)),
+    etter=y=>flVar(P.map(q=>q.t===T?{...q,X:[...q.X.filter(z=>z!==x),{...y,t:T}]}:q.t===y.t?{...q,X:[...q.X.filter(z=>z!==y),{...x,t:y.t}]}:q)).length;
+  const bytt=(k,y,t)=>({k,x,y,v:'bytt',t:`${t} Coach anbefaler at du tar <b>${esc(y.s.n)}</b> i dag og ${n} ${esc(dayN(y.t))}.`,b:`Bytt med ${esc(y.s.n)}`});
+  /* 2 */const ig=ymd(addD(new Date(),-1)),G=[...P.filter(q=>q.t===ig).flatMap(q=>q.X.filter(z=>z.r==='f').map(z=>z.s)),...H.filter(h=>h.d===ig&&h.e===3).map(h=>getS(h.id)||{n:h.n,e3:1,min:0,b:[]})],g=G.find(s=>s.e3||flTung(s)),tu=H.filter(h=>h.e===3).length;
+  if(g&&flTung(x.s)){const k=`db|hvile|${T}`;if(!ja(k)){const y=C.filter(q=>!flTung(q.s)).sort((a,b)=>etter(a)-etter(b)||a.t.localeCompare(b.t))[0],t=`Du tok ${esc(g.n)} i går, og ${n} er også tung.`;if(y&&etter(y)<F)return bytt(k,y,t);if(tu>=1)return{k,x,v:'sliten',t:`${t} Den i går kjentes tung. Coach anbefaler én runde mindre i dag.`,b:'Gjør økta lettere'}}}
+  /* 3 */const W=new Map(goalAreas().map(a=>[a.k,a.w])),wt=A=>Math.max(0,...cArr(A).map(k=>W.get(k)||0)),M=dueAll(p).filter(q=>q.M>MINI&&!q.cu&&q.t>=ymd(addD(new Date(),-6))&&q.t<T&&lostOf(q)===1).sort((a,b)=>wt(b.ar)-wt(a.ar))[0];
+  if(M){const o=[...M.ar].sort((a,b)=>(W.get(b)||0)-(W.get(a)||0))[0],k=`db|tapt|${M.t}|${M.i}`;if(o&&!ja(k)&&wt(M.ar)>wt(x.s.ar)*1.15&&!cArr(x.s.ar).includes(o)&&!P.some(q=>q.t>M.t&&q.t<T&&q.X.some(z=>/[fm]/.test(z.r)&&cArr(z.s.ar).includes(o)))){const y=C.filter(q=>cArr(q.s.ar).includes(o)&&etter(q)<=F).sort((a,b)=>a.t.localeCompare(b.t))[0];if(y)return bytt(k,y,`${esc(M.n)} ble ikke gjort ${esc(dayN(M.t))}, og ${esc(AR[o][0].toLowerCase())} betyr mest for målene dine nå.`)}}
+  return null}
+function dbKort(){const r=dbRaad();return r?`<div class="card adc dbk"><h3>Coach om økta i dag</h3><p>${r.t}</p><div class="pills"><button class="btn-acc" data-db="ja">${r.b}</button><button data-db="nei">Behold som planlagt</button></div>${cmRd(r.k,r.t)}</div>`:''}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-db]');if(!b)return;const r=dbRaad();if(!r){dayRefresh();return}const ok=()=>{st.flOk=[...cArr(st.flOk),r.k].slice(-40)};
+  if(b.dataset.db==='nei'){ok();save();dayRefresh();return}
+  if(r.v==='bytt'){const sn=flSnap(),f=flFlytt(r.x,r.y.t,r.y);if(f){nToast(esc(f));return}ok();save();chUn={s:sn,at:'',j:0,t:''};toastMsg={h:`<b>${esc(r.y.s.n)} er dagens økt.</b> ${esc(r.x.s.n)} er flyttet til ${esc(dayN(r.y.t))}.`,cun:1};renderToast()}
+  else if(!dfSet(r.x.p,r.x.t,r.x.i,r.v,r.ar)){ok();save();nToast('Fant ingen øvelser å bytte til. Spør Claude under, eller velg en annen økt.')}
+  dayRefresh()});
+/* Hvor mye av treningen som er gjort i uka som starter mandag m (0–1). Uker planen ikke har gjeldt, regnes som gjort. */
+let gjM=new Map(),gjK='';
+function ukGjort(p,m){const k=ymd(new Date())+JSON.stringify(p.log||{}).length+'|'+Object.keys(p.led||{}).length+'|'+(p.from||'');if(k!==gjK){gjK=k;gjM=new Map()}const q=p.id+m;if(gjM.has(q))return gjM.get(q);const e=ymd(addD(pd(m),6)),L=dueAll(p).filter(x=>x.t>=m&&x.t<=e&&x.M>MINI&&!x.cu&&!x.mv),v=L.length?L.reduce((a,x)=>a+1-lostOf(x),0)/L.length:1;gjM.set(q,v);return v}
+/* Til Claude: andelen hvert område bør ha etter målene, og minuttene som er planlagt og gjort siste fire uker */
+function fordCx(p){if(!p)return null;const a=ymd(addD(new Date(),-28)),o={};for(const x of dueAll(p))if(x.t>=a&&x.ar.length&&!x.mv)for(const k of x.ar){const q=o[k]||(o[k]=[0,0]);q[0]+=x.M/x.ar.length;q[1]+=(x.r==='f'?x.m||x.M:x.r==='m'?MINI:0)/x.ar.length}const G=goalAreas(),T=G.reduce((s,g)=>s+g.w,0)||1;if(!Object.keys(o).length)return null;
+  return Object.fromEntries(uq([...G.map(g=>g.k),...Object.keys(o)]).map(k=>[AR[k]?AR[k][0]:k,{onsket_andel_prosent:Math.round((G.find(g=>g.k===k)||{w:0}).w/T*100),planlagt_min:Math.round((o[k]||[0])[0]),gjort_min:Math.round((o[k]||[0,0])[1])}]))}
 /* Vinduet «Flytt økter»: dra en økt til en annen dag, eller trykk på økta og så på dagen. Slippes den på en annen økt, bytter de. ui.fl = {v: valgt nøkkel, m: melding, A: [tilstand før hvert steg]} */
 const FLI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V5M4.500 8.500L8 5l3.500 3.500M16 4v15M12.500 15.500L16 19l3.500-3.500"/></svg>',flK=x=>`${x.t}|${x.id}`,flX=k=>{const[t,...r]=String(k||'').split('|');return t&&flFinn(t,r.join('|'))||null};
 const flHj=()=>'Dra en økt til en annen dag. Slipper du den på en annen økt, bytter de plass.';
@@ -2869,7 +2926,7 @@ function todHTML(p,d,row,src){const now=new Date(),real=p.id!=='fri',ids=real||p
 /* ---------- Tester og målkurver ----------
    Mål med tall testes hver fjerde uke. Første test en uke etter planstart. Hopp og kast, repetisjoner og tid får hver sin dag, med minst én dag imellom, på dager med trening.
    g.log = målinger, g.tsu = utsatt til. Mål der mange øvelser er stoppet av en alvorlig skade, får ingen testdag. */
-const tsOk=g=>{const a=numOf(g.na),b=numOf(g.mal);return!!(a&&b&&a.x!==b.x&&!!a.t===!!b.t&&!['Kroppsvekt','Puls','Smerte 0–10','Antall økter per uke'].includes(g.m))};
+const tsOk=g=>{const a=numOf(g.na),b=numOf(g.mal);return!!(a&&b&&!!a.t===!!b.t&&(a.x!==b.x||cArr(g.log).some(l=>(numOf(l.v)||b).x!==b.x))&&!['Kroppsvekt','Puls','Smerte 0–10','Antall økter per uke'].includes(g.m))};
 const tsN=g=>{const n=gName(g).replace(/^(forbedring|forbedre|bedre|økning|øke)\s+(i|av|på)?\s*/i,'');return n?n[0].toUpperCase()+n.slice(1):gName(g)};
 function tsWait(g){const k=goalAr(g)[0],E=k&&AR[k]?EXL.filter(e=>e.k!=='basseng'&&AR[k][2](e)):[];if(!E.length)return'';const B=E.map(hit).filter(h=>h&&h.s==='aktiv');return B.length/E.length>=.3?uq(B.flatMap(h=>h.a)).map(a=>AN(a).toLowerCase()).join(' og '):''}
 let tsC=null;
@@ -3093,7 +3150,7 @@ function renderWeek0(){feilL.clear();
   const real=used.filter(n=>!n.startsWith('Ingen plan'));
   if(used.length===1)h=h.replace(/<div class="wsrc">[^<]*<\/div>/,'');
   /* Hvilken plan dagene bygger på, og forklaringen av Claude-rammen, står nederst i kortet */const lead=used.length>1?'':real.length?'Basert på '+(real.length===1?real[0]:real.slice(0,-1).join(', ')+' og '+real[real.length-1]):goalAreas().length?'Ingen plan ennå. Forslagene bygger på målene dine.':'Ingen plan ennå.';
-  {const a=document.activeElement,q=a&&a.dataset&&a.dataset.csi;$('s-busy').innerHTML=dbDone?trygg('flytting',flKort)+trygg('følelse',effHTML)+trygg('test',csHTML)+trygg('råd',busyHTML):'';if(q){const y=document.querySelector(`[data-csi="${CSS.escape(q)}"]`);y&&y.focus({preventScroll:true})}}trygg('måling',renderMt);if(ui.psub==='hist'&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#hx-list')))renderHx();
+  {const a=document.activeElement,q=a&&a.dataset&&a.dataset.csi;$('s-busy').innerHTML=dbDone?trygg('dagens økt',dbKort)+trygg('flytting',flKort)+trygg('følelse',effHTML)+trygg('test',csHTML)+trygg('råd',busyHTML):'';if(q){const y=document.querySelector(`[data-csi="${CSS.escape(q)}"]`);y&&y.focus({preventScroll:true})}}trygg('måling',renderMt);if(ui.psub==='hist'&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#hx-list')))renderHx();
   $('s-today').innerHTML=dbDone?tod:'';if(dbDone){trygg('uka',renderUk);trygg('spørsmål',renderAsk);trygg('coach',renderSpm)}if(feilL.size)$('s-busy').insertAdjacentHTML('beforeend',feilHTML());$('s-week').innerHTML='<div class="wkh"><h3 id="s-week-h">Dagene som kommer</h3>'+(dbDone&&st.plans.length?`<button class="flb" data-flapne aria-label="Flytt økter mellom dager" title="Flytt økter">${FLI}</button>`:'')+'</div>'+h+(lead?`<p class="wkl" id="s-week-lead">${esc(lead)}</p>`:'')+(dbDone?aiLeg():'');$('s-week-new').hidden=st.plans.length>0;{const tom=!st.plans.length&&!goalAreas().length;$('s-week').hidden=tom}
 }
 const pEnd=p=>p.type==='kort'?p.days[p.days.length-1].d:p.phases[p.phases.length-1].e;
@@ -3690,12 +3747,12 @@ function wkSuggest(q0){const f=q0?{fs:{},...(q0.e?{start:q0.s,end:q0.e}:{})}:ui.
   if(!q0&&gpG()&&!ui.edit&&ui.pmode!=='okt')return{w:[...coWk(gpG())],t:'Samme uke som i planen.'};
   /* Har langtidsplanen perioden følger, en uke brukeren har satt opp, gjelder den også her */
   if(g&&/^fase\|/.test(g.b||'')){const L=st.plans.find(p=>p.id===g.b.split('|')[1]);if(L&&L.wk)return{w:[...L.wk],t:`Samme uke som i ${L.gp?'planen':pn(L)}.`}}
-  let n={ny:3,middels:4,erfaren:5}[v];const top=v==='ny'?4:5,long=days>84,x8=ymd(addD(pd(s),56));
+  const sr=syRo();let n=sr>=2?3:{ny:3,middels:4,erfaren:5}[v];const top=sr>=2?3:v==='ny'?4:5,long=days>84,x8=ymd(addD(pd(s),56));
   const dl=phOn('mal')?futureDl(s).filter(q=>e&&q.f<=e&&q.f<=x8&&(m==='mal'||goalAr(q).some(k=>A.includes(k)))):[];
   if(dl.length&&n<top){n++;why.push(`Én ekstra økt fordi ${dl.length>1?dl.length+' mål har':'et mål har'} frist innen åtte uker.`)}
   else if(!long&&A.length&&arSlots(A).length>n+1&&n<top){n++;why.push('Én ekstra økt fordi du har mange områder å trene.')}
   if(long&&!why.length)why.push('Rolig nok til å holde over tid.');
-  const run=A.slice(0,8).some(k=>RUNA.includes(k)||k==='fett')||fs.includes('kondisjon'),b={ny:30,middels:45,erfaren:60}[v],lo={ny:30,middels:30,erfaren:45}[v],up={ny:45,middels:60,erfaren:90}[v];
+  const run=A.slice(0,8).some(k=>RUNA.includes(k)||k==='fett')||fs.includes('kondisjon'),b=sr>=2?30:{ny:30,middels:45,erfaren:60}[v],lo={ny:30,middels:30,erfaren:45}[v],up=sr>=2?30:{ny:45,middels:60,erfaren:90}[v];if(sr>=2)why.push('Korte og rolige økter, fordi du har en sykdom eller tilstand som krever det.');
   const D={3:run?[0,2,5]:[0,2,4],4:[0,1,3,5],5:[0,1,3,4,5]}[n],S={3:run?[1,4]:[1,5],4:v==='erfaren'?[2,4]:[2],5:[2]}[n],w=[0,0,0,0,0,0,0];
   D.forEach((d,i)=>w[d]=n>4&&i%2?lo:b);S.forEach(d=>w[d]=15);if(run){w[5]=up}
   const lt={ny:'nybegynner',middels:'middels',erfaren:'erfaren'}[LV];
@@ -3773,8 +3830,8 @@ document.addEventListener('pointerup',e=>wkEnd(e,true));document.addEventListene
 document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('.wkb [data-wkt]');if(!b)return;const R=wkSr(b),i=+b.dataset.wkt,k=WKS.indexOf(wkObj(R,1).wk[i]),n={ArrowUp:k+1,ArrowRight:k+1,ArrowDown:k-1,ArrowLeft:k-1,Home:0,End:WKS.length-1}[e.key];if(n===undefined)return;e.preventDefault();wkPut(i,WKS[Math.max(0,Math.min(WKS.length-1,n))],R);wkRe(R,`[data-wkt="${i}"]`)});
 /* Hovedøkta en dag i en langtidsplan med uke: området går på rundgang, lengden følger ukedagen */
 function wkLong(p,ph,d){const W=p.wk,LD=[0,1,2,3,4,5,6].filter(i=>W[i]>MINI),pi=p.phases.indexOf(ph),fs=p.mode==='lock'?(ph.fs||[ph.f]):effFs(p,pi),PA=phAr(p,ph),SL=PA?arSlots(PA):null,LS=p.us?gearSeq(pL2(p),p):pLocs(p),rS=!!SL&&p.us>=2&&SL.some(q=>q.some(x=>RUNA.includes(x))),nv=SL?SL.length:Math.max(2,Math.min(4,LD.length)),w0=(pd(p.start).getDay()+6)%7;
-  const pick=x=>{const wd=(x.getDay()+6)%7,n=Math.floor((Math.round((x-pd(p.start))/864e5)+w0)/7)*LD.length+LD.indexOf(wd),r=n%nv,l=SL&&uteL(uq(LS),SL[r],rS,n)||LS[(n+Math.floor(n/nv))%LS.length];return{r,l,m:W[wd],nm:`Fase ${pi+1} · økt ${r+1}/${W[wd]}/${l}`}};
-  const key=(PA||fs).join('+')+'|w'+W.join()+'|'+LS.join()+(p.mode==='lock'?'':'|'+Object.keys(st.phil||{}).sort().join()+'|'+(indR().k||''));
+  const FP=SL&&p.mode!=='lock'&&W===p.wk?phPlan(p,ph,SL):null;const pick=x=>{const wd=(x.getDay()+6)%7,n=Math.floor((Math.round((x-pd(p.start))/864e5)+w0)/7)*LD.length+LD.indexOf(wd),f=FP&&FP.get(ymd(x)),r=f?f.r:n%nv,l=SL&&uteL(uq(LS),SL[r],rS,n)||LS[(n+Math.floor(n/nv))%LS.length];return{r,l,m:W[wd],nm:`Fase ${pi+1} · økt ${r+1}/${W[wd]}/${l}${f&&f.g?'/b':''}`}};
+  const key=(PA||fs).join('+')+(FP?'|f'+phVekt(ph,SL).join():'')+'|w'+W.join()+'|'+LS.join()+(p.mode==='lock'?'':'|'+Object.keys(st.phil||{}).sort().join()+'|'+(indR().k||''));
   if(!ph.ss||!ph.ss.length||!ph.ss.every(getS)||(p.mode!=='lock'&&ph.ssk!==key)){const old=(ph.ss||[]).map(getS).filter(x=>x&&sRate(x.id)===1),seen=new Set();ph.ssk=key;ph.ss=[];let c=0;
     for(let x=pd(ph.s);ymd(x)<=ph.e;x=addD(x,1)){if(W[(x.getDay()+6)%7]<=MINI)continue;const q=pick(x);if(seen.has(q.nm))continue;seen.add(q.nm);const ar=SL?SL[q.r]:undefined;
       const kp=old.find(s=>s.slot===q.nm&&s.min===q.m&&(ar?(s.ar||[]).join()===ar.join():(s.fs||[]).join()===fs.join()));if(kp){ph.ss.push(kp.id);continue}
@@ -3951,6 +4008,7 @@ function coCtx(p){
      ...(p.type==='kort'&&(o=>!o.fri&&!o.gs&&(o.ind||o.link||!(o.fs||[]).length))(p.opt||{})?(q=>q?{foelger_grunnplan:q}:{})((l=>l&&(h=>h&&{fase:h.name,omrader:h.ar||[]})(phaseAt((d=>d&&d.S.faser?{...l,phases:coPhases(l,d.S.faser)}:l)(coSt().drafts[l.id]),pd(coFra(p)))))(st.plans.find(x=>x.type==='lang'&&x.id!==p.id&&pCovers(x,coFra(p))))):{})}}:{}),
    ...(cArr(st.kl).length?{kartleggingsokt:cArr(st.kl).slice(-3).map(x=>`${x.d}: ${x.r.map(([n,v])=>`${n} ${v}`).join(', ')}`)}:{}),
    ...(cmCtx().length?{kommentarer_til_forslag:cmCtx()}:{}),
+   ...(x=>x?{fordeling_siste_4_uker:x}:{})(trygg2(()=>fordCx(p))),
    testdager:Object.entries(testPlan()).map(([t,L])=>`${t}: ${L.map(i=>tsN(st.goals.find(g=>g.id===i))).join(', ')}`),
    tester:tsCx(),
    om_testdager:'testdager er de eneste gyldige testdatoene nå, men de er ikke låst. Du kan anbefale en annen dag, sjeldnere eller hyppigere tester, eller å droppe en test, og endringen gjøres når personen sier ja i samtalen. Skriv aldri at personen må endre testene selv. Testdatoer som står andre steder, for eksempel i skader eller tidligere svar, er gamle og skal ikke brukes. Et mål med testes_tidligst skal trenes nå, men ikke testes før datoen.',
@@ -4053,7 +4111,7 @@ ${Object.entries(AR).map(([k,v])=>`${k}: ${v[0]}`).join('\n')}
 <data>
 ${JSON.stringify(coCtx(p))}
 </data>
-${rev?`\nForrige vurdering (${p.ai.at.slice(0,10)}): ${p.ai.sum}\nFaser nå: ${p.type==='lang'?p.phases.map((h,j)=>`${j+1}. ${h.name} ${h.s}–${h.e} (${(h.ar||[]).join(', ')})`).join('; '):'ingen'}\nVurder hva loggen, målingene og endringene siden sist betyr. Ikke endre fasene uten god grunn.\n`:''}
+${rev?`\nForrige vurdering (${p.ai.at.slice(0,10)}): ${p.ai.sum}\nFaser nå: ${p.type==='lang'?p.phases.map((h,j)=>`${j+1}. ${h.name} ${h.s}–${h.e} (${(h.ar||[]).join(', ')})`).join('; '):'ingen'}\nVurder hva loggen, målingene og endringene siden sist betyr. Sammenlign onsket_andel_prosent med det som er gjort i fordeling_siste_4_uker, og rett opp skjevheter som går ut over de viktigste målene. Ikke endre fasene uten god grunn.\n`:''}
 ${p.gp?'Dette er planen, som går hele tida og ikke har noen slutt. Vurder alt på nytt hver gang: mål, skader, rammer, gjennomføring, fordelingen mellom målene og øktene. Ikke hopp over noe fordi det nylig er vurdert. Legg de første 8–12 ukene konkret, og resten som en retning. Når en frist er passert, går målet over i vedlikehold, og neste mål får plassen. Varige mål uten frist skal ha en fast andel i alle faser, minst omtrent en femdel av treningen til sammen. Endre bare fasene når du mener fordelingen eller rekkefølgen bør være en annen, for det må brukeren godkjenne. Øktene kan du justere fritt. Ligger det perioder inne, er det uker der treningen er annerledes. Fordel fasene slik at de passer med dem: forkort, forleng eller flytt faser, legg krevende faser til uker med god tid og godt utstyr, og la lette uker falle sammen med travle perioder.\n':''}Oppgave: Vurder helheten og legg strategien fra ${f} til ${pEnd(p)} (${W} uker). Perioden starter i kalenderuke ${isoW(f)} og slutter i uke ${isoW(pEnd(p))}. Nevner du et ukenummer, skal det være kalenderuka, aldri «uke 1 i planen».
 ${p.type==='lang'?`Del perioden i faser på 2–8 uker. Summen av ukene skal være ${W}. Velg 2–6 områder per fase, viktigste først. Bygg mot fristene: grunnlag, oppbygging, spesifikk trening og lett uke før test. ${rev?'Skal dagens faser bestå, sett "faser" til null.':''}`:'Sett "faser" til null.'}
 ${p.wkA?`Uka med varighet per dag er bare et utgangspunkt fra appen. Vurder selv hvilken uke som passer målene, skadene, nivået og tida best, og skriv den i "uke". Hold samlet tid på høyst 125 prosent av utgangspunktet, og ha minst én fridag. Passer utgangspunktet best, sett "uke" til null.`:`Uka med varighet per dag er ${(p.opt||{}).wkM==='coach'?'anbefalt av appen, og brukeren har godtatt den':'tida brukeren har satt av. Regn den som et tak, ikke som et mål i seg selv'}. Vurder begge veier: Er det mer trening enn personen bør ha nå, ut fra nivå, restitusjon, skader, sykdom, det som faktisk er gjennomført, og hvordan øktene føltes? Eller er det for lite til å nå målene innen fristene? Er avviket stort nok til å bety noe, foreslår du en bedre uke i "uke", og forklarer i "hvorfor" om det er for mye eller for lite, hvilke mål eller hensyn det gjelder, og hva endringen gir. Bruk dagene personen alt trener så langt det går. Ha minst én fridag, og øk med høyst omtrent en tredel om gangen. Brukeren bestemmer selv, så si det som et råd. Passer uka, sett "uke" til null.`}
@@ -4189,7 +4247,7 @@ async function coRun(pid,o={}){const p=st.plans.find(x=>x.id===pid);if(!p||!coOn
     const s0=h?(h.s>f?h.s:f):f,e0=h?h.e:pEnd(p),n=clamp(Math.ceil(nDays(s0,e0)/7),1,12),left=p.type==='kort'?new Set(p.days.filter(d=>d.d>=f).map(d=>(pd(d.d).getDay()+6)%7)):null,slots=W.map((m,i)=>m&&(!left||left.has(i))?{k:WKN[i],min:m,locs:m<=MINI&&bL(p).some(l=>l!=='basseng')?bL(p).filter(l=>l!=='basseng'):bL(p),wd:i}:null).filter(Boolean);
     const Q=await coSessions(slots,{part:coSt().part,ctx:coCtx(p),uker:n,info:`Strategien din: ${S.sum}\n${h?`Fasen øktene gjelder: ${h.name}, ${s0} til ${e0}, områder: ${(h.ar||[]).join(', ')}. ${h.desc||''}`:`Øktene gjelder hele perioden ${s0} til ${e0}. Treningsuka gjentas med økningen i "uker".`}${S.hens.length?`\nHensyn: ${S.hens.map(x=>x.s+': '+x.t).join(' ')}`:''}`},(i,a,t)=>{if(ui.co){ui.co.tx=t?'Retter feil appen fant i øktene':`Setter sammen øktene${a>1?` (del ${i+1} av ${a})`:''}`;coDraw()}});
     const p2=st.plans.find(x=>x.id===pid);if(!p2)throw{code:'avbrutt'};
-    const D={pid,sg:sg0,at:new Date().toISOString(),S,ok:Object.fromEntries(slots.filter(s=>Q.okter[s.k]).map(s=>[s.wd,Q.okter[s.k]])),uker:Q.uker||[],f:s0,phs:h?h.s:'',wk:W,n:slots.length};
+    const D={pid,sg:sg0,at:new Date().toISOString(),S,ok:coOrden(Object.fromEntries(slots.filter(s=>Q.okter[s.k]).map(s=>[s.wd,Q.okter[s.k]])),W),uker:Q.uker||[],f:s0,phs:h?h.s:'',wk:W,n:slots.length};
     ui.co=null;delete coSt().part;if(o.auto)coApply(D,true);else if(o.app||p2.gp&&p2.ai&&!S.faser){adUndo=JSON.stringify({p:p2,saved:st.saved.filter(x=>x.plan===pid)});coApply(D);toastMsg={h:`<b>Claude har oppdatert ${esc(pn(p2))}.</b> Begrunnelsen står i planen.`,un:true};renderToast()}else{delete p2.aiw;delete coSt().err;coSt().drafts[pid]=D;save()}
   }catch(e){if(!(e&&e.code))console.error(e);ui.co=null;rc=(e&&e.name==='AbortError')||(e&&e.code==='cancelled')?'avbrutt':(e&&e.code)||'feil';coSt().err={at:new Date().toISOString(),pid,code:rc,msg:cTx(e&&e.message,300)};ui.coE=ui.coEr[pid]=coErr({...e,reason:e&&e.reason,code:rc});if(rc==='not_granted')coSt().no=true;if(['rate_limited','session_expired','sampling_disabled','avbrutt'].includes(rc))tkF.stop=rc;save()}
   coAC=null;coDraw();return rc}
@@ -4940,6 +4998,7 @@ function coDue(p){if(!p||pEnd(p)<ymd(new Date()))return'';if(!p.ai)return p.aiw?
 function coMerk(p){const A=p.ai,T=ymd(new Date()),d0=A.at.slice(0,10),H=hiA().filter(h=>String(h.at||'')>A.at),E=H.filter(h=>h.e),tg=E.filter(h=>h.e===3).length,lt=E.filter(h=>h.e===1).length,sm=H.filter(h=>Object.values(h.sm||{}).some(v=>+v>=5)).length;
   if(sm>=2)return'Du har hatt smerter i flere økter.';if(tg>=3&&tg/E.length>=.6)return'Flere økter har kjentes tunge.';if(lt>=4&&lt/E.length>=.8)return'Flere økter har kjentes lette.';
   const D=dueAll(p).filter(x=>x.M>MINI&&!x.cu&&x.t>d0&&lostOf(x)===1);if(D.length>=3)return`${D.length} økter er ikke gjennomført.`;
+  {const g=st.goals.find(g=>g.f&&g.f<T&&g.f>=d0);if(g)return`Fristen for ${gName(g)} er passert.`}
   return H.length>=3&&nDays(d0,T)>7?`Du har gjort ${H.length} økter siden forrige vurdering.`:''}
 const coStale=t=>{for(const p of st.plans)if(p.ai&&pEnd(p)>=ymd(new Date()))p.ai.stale=t};
 /* ---------- Visning ---------- */
@@ -5710,10 +5769,10 @@ try{if('AmbientLightSensor' in window){const ls=new AmbientLightSensor({frequenc
 const SRC={toy:['Warneke 2025','https://pubmed.ncbi.nlm.nih.gov/40513717/'],acsmt:['ACSM om tøying','https://www.acsm.org/blog-detail/acsm-certified-blog/2021/03/18/stretching-and-flexibility-guidelines-update'],acsm:['ACSM 2026','https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823'],who:['WHO 2020','https://pmc.ncbi.nlm.nih.gov/articles/PMC7719906/'],del:['Coleman 2024','https://pmc.ncbi.nlm.nih.gov/articles/PMC10809978/'],rygg:['Cochrane 2021','https://www.cochrane.org/evidence/CD009790'],alb:['JOSPT 2022','https://www.jospt.org/doi/10.2519/jospt.2022.0302'],kne:['APTA 2019','https://www.aafp.org/pubs/afp/issues/2020/1001/p442.html']};
 const PHIL=[
  ['hent','Miniøktene henter inn','Får et område med prioritet 1–3 for lite trening de siste sju dagene, kommer det først i de neste 15-minuttersøktene. Høyst to områder om gangen, så tapte økter ikke hoper seg opp.','På travle dager holder miniøktene de viktigste målene i gang.',[]],
- ['prog','Gradvis økning','Andre og tredje uke i hver fireukersrunde får 1–2 flere repetisjoner eller 5–10 sekunder mer per øvelse. Er lett uke slått av, øker også fjerde uke. Etter fire uker starter du på grunndosen igjen og øker heller vekten.','Kroppen trenger litt mer å jobbe med etter hvert.',['acsm']],
+ ['prog','Gradvis økning','Andre og tredje uke i hver fireukersrunde får 1–2 flere repetisjoner eller 5–10 sekunder mer per øvelse. Er lett uke slått av, øker også fjerde uke. Uker der under 60 % av øktene er gjort, teller ikke med. Etter fire uker starter du på grunndosen igjen og øker heller vekten.','Kroppen trenger litt mer å jobbe med etter hvert.',['acsm']],
  ['balanse','Hele kroppen hver uke','Lengre økter i planer med smalt fokus får også øvelser for områdene fokuset ikke dekker, omtrent hver tredje øvelse.','ACSM legger mer vekt på å trene alle store muskelgrupper minst to ganger i uka enn på avanserte opplegg.',['acsm']],
  ['puls','Styrke og kondisjon sammen','Lengre økter i planer får minst én kondisjonsøvelse, også når fokuset er styrke.','WHO anbefaler både kondisjonstrening og styrketrening hver uke. Appen teller ikke minuttene for deg.',['who']],
- ['lett','Lett uke hver fjerde uke','Hver fjerde uke har én runde mindre per blokk.','Et forsiktig valg for ledd og rygg, ikke fordi det gir raskere framgang. Forskningen er delt: i én studie ga en hel uke pause midt i programmet litt mindre styrkeøkning og lik muskelvekst.',['del']],
+ ['lett','Lett uke hver fjerde uke','Hver fjerde uke har én runde mindre per blokk. Har du nesten ikke trent de tre ukene før, hoppes den over.','Et forsiktig valg for ledd og rygg, ikke fordi det gir raskere framgang. Forskningen er delt: i én studie ga en hel uke pause midt i programmet litt mindre styrkeøkning og lik muskelvekst.',['del']],
  ['tung','Tyngre styrkefase','I planen har fasen «Styrke og volum» 8 tunge repetisjoner i stedet for 12 på øvelser med vekt. Øvelser som er merket for albue, rygg eller kne, holdes utenfor.','Tyngre vekter gir best effekt på maksimal styrke.',['acsm']],
  ['mal','Mål med frist styrer','De siste ukene før en frist trener du det som skal testes, og de siste sju dagene er lette.','Du blir best i det du øver på. Vanlig trenerpraksis.',[]],
  ['baer','Fokus følger med videre','Tar perioder med annet fokus minst 40 % av en fase, tas fasens fokus med inn i neste fase.','Egen regel, laget så målene dine ikke faller ut.',[]],
